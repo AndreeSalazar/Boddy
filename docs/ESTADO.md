@@ -19,7 +19,7 @@ Hardware observado: RTX 3060, 12288 MiB, controlador NVIDIA 610.74; RAM comunica
 - Autenticación local interna generada automáticamente; no es una clave de proveedor.
   Los pesos, motor, credencial y logs están en carpetas ignoradas por Git.
 - Catálogo de veinte referencias documentales; todavía son metadatos, sin corpus.
-- SUPER GRAFO: mapa, notas, posiciones y 35 nodos con estados explícitos.
+- SUPER GRAFO: mapa, notas, posiciones y 37 nodos con estados explícitos.
 - Contadores visibles de entrada, salida, caché y acumulados, velocidad, recorte
   e instantánea de VRAM del dispositivo al responder. Conteo previo por tokenizer
   del motor, con eliminación de pares antiguos para respetar el presupuesto.
@@ -62,9 +62,12 @@ Hardware observado: RTX 3060, 12288 MiB, controlador NVIDIA 610.74; RAM comunica
   guarda propuestas en data/rust-school sin compilar ni modificar proyectos.
   Perfiles nuevos conservan al padre, con transferencia explícita de pesos cuando
   cambia el corpus. Ver docs/ESCUELA-RUST.md.
-- Biblioteca Rust del host: cinco categorias, 14 fichas y relaciones documentales.
-  Ocho fichas introductorias de Rust; Babel contiene 8.276 registros IANA en 153 KB,
-  con esquemas es/en y cursos pendientes. Busqueda de registro, fragmentos con
+- Biblioteca Rust del host: cinco categorias, 22 fichas y relaciones documentales.
+  Rust core y Python core v1 tienen manifiestos versionados; Python fija sus notas
+  a la documentacion 3.15 y obtuvo 8/8 primeras posiciones en consultas propias.
+  Estas escuelas documentales no se mezclan con los pesos.
+  Ocho fichas introductorias por escuela Rust/Python; Babel contiene 8.276 registros
+  IANA en 153 KB, con esquemas es/en y cursos pendientes. Busqueda de registro, fragmentos con
   presupuesto UTF-8, referencias persistentes, relectura con hashes y exportacion
   JSON/Markdown. No modifica pesos ni se inyecta automaticamente al modelo.
 

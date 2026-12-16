@@ -140,6 +140,14 @@
     "assets/identity": [
       0,
       2175
+    ],
+    "biblioteca/01-forja/python": [
+      340,
+      580
+    ],
+    "biblioteca/01-forja/rust": [
+      340,
+      725
     ]
   },
   "desplegadas": [

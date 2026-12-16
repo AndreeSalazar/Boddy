@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "rust-core-v1",
+  "language": "rust",
+  "name": "Rust core",
+  "documentation_version": "online-book",
+  "observed_on": "2026-12-15",
+  "source": "https://doc.rust-lang.org/book/",
+  "status": "curated_introductory_notes",
+  "library_role": "documentary_knowledge_only",
+  "cards": [
+    "rust-mapa",
+    "rust-propiedad",
+    "rust-prestamos",
+    "rust-lifetimes",
+    "rust-traits",
+    "rust-errores",
+    "rust-concurrencia",
+    "rust-pruebas"
+  ],
+  "training_effect": "none"
+}

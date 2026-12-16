@@ -35,6 +35,8 @@ de la herramienta `guardar`: el ejecutable disponible aÃºn no la implementa.
 | `crates/boddy-cli` | Entrada de terminal (implemented) | boddy-app |
 | `window` | Lanzador grafico Windows sin consola (implemented) | boddy-cli |
 | `biblioteca/01-forja` | La Forja: Programacion: escuelas, fundamentos, motivos y comprobaciones (partial) |  |
+| `biblioteca/01-forja/rust` | Escuela documental rust online-book: 8 fichas; conocimiento consultable, sin afirmar entrenamiento (partial) | biblioteca-forja |
+| `biblioteca/01-forja/python` | Escuela documental python 3.15: 8 fichas; conocimiento consultable, sin afirmar entrenamiento (partial) | biblioteca-forja |
 | `biblioteca/02-babel` | Babel: Idiomas naturales: catalogo IANA y escuelas documentales ampliables (partial) |  |
 | `biblioteca/03-agora` | Agora: Razonamiento: hipotesis, evidencia y contradicciones (partial) |  |
 | `biblioteca/04-atelier` | Atelier: Creacion: problemas, alternativas y criterios de decision (partial) |  |

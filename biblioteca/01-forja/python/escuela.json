@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "python-core-v1",
+  "language": "python",
+  "name": "Python core",
+  "documentation_version": "3.15",
+  "observed_on": "2026-12-15",
+  "source": "https://docs.python.org/3.15/tutorial/",
+  "status": "curated_introductory_notes",
+  "library_role": "documentary_knowledge_only",
+  "cards": [
+    "python-mapa",
+    "python-control",
+    "python-colecciones",
+    "python-funciones",
+    "python-modulos",
+    "python-excepciones",
+    "python-clases",
+    "python-entornos"
+  ],
+  "training_effect": "none",
+  "evaluation_cases": "evals/library-python-v1-cases.json",
+  "evaluation_status": "measured_initial_cases",
+  "evaluation_result": "evals/library-python-v1.json"
+}

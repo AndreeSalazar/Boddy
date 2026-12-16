@@ -30,7 +30,17 @@ const packages = JSON.parse(result.stdout).packages;
 const names = new Set(packages.map(p=>p.name));
 const nodes = packages.map(p=>({id:p.name,path:path.relative(root,path.dirname(p.manifest_path)).replaceAll('\\','/'),purpose:descriptions[p.name],status:'implemented',no_std:fs.readFileSync(path.join(path.dirname(p.manifest_path),'src',['boddy-cli','boddy-window'].includes(p.name)?'main.rs':'lib.rs'),'utf8').includes('#![no_std]'),dependencies:p.dependencies.filter(d=>names.has(d.name)).map(d=>d.name)}));
 const categories=JSON.parse(fs.readFileSync(path.join(root,'biblioteca/categorias.json'),'utf8')).categories;
-for(const c of categories) nodes.push({id:'biblioteca-'+c.id,path:'biblioteca/'+c.path,purpose:c.name+': '+c.purpose,status:'partial',dependencies:[]});
+for(const c of categories) {
+ nodes.push({id:'biblioteca-'+c.id,path:'biblioteca/'+c.path,purpose:c.name+': '+c.purpose,status:'partial',dependencies:[]});
+ const categoryPath=path.join(root,'biblioteca',c.path);
+ for(const entry of fs.readdirSync(categoryPath,{withFileTypes:true}).filter(e=>e.isDirectory())) {
+  const manifestPath=path.join(categoryPath,entry.name,'escuela.json');
+  if(!fs.existsSync(manifestPath)) continue;
+  const school=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
+  if(school.schema!==1||!/^[a-z0-9-]+$/.test(school.id)||!school.language||!school.documentation_version||!Array.isArray(school.cards)||school.cards.length>64) throw Error('Manifiesto de escuela invalido: '+manifestPath);
+  nodes.push({id:'school-'+school.id,path:'biblioteca/'+c.path+'/'+entry.name,purpose:`Escuela documental ${school.language} ${school.documentation_version}: ${school.cards.length} fichas; conocimiento consultable, sin afirmar entrenamiento`,status:'partial',dependencies:['biblioteca-'+c.id]});
+ }
+}
 nodes.push({id:'library-data',path:'biblioteca',purpose:'Registro de fichas, relaciones documentales y catalogo IANA; contenido parcial, no pesos entrenados',status:'partial',dependencies:categories.map(c=>'biblioteca-'+c.id)});
 nodes.find(n=>n.id==='boddy-library').dependencies.push('library-data');
 nodes.push({id:'boddy-visuals',path:'assets/identity',purpose:'Arte conceptual de documentacion, prompts y procedencia; no capacidad de los modelos',status:'documentation',dependencies:[]});

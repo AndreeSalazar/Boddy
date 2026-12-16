@@ -63,6 +63,12 @@ Lanzador grafico Windows sin consola. Estado: implemented. Dependencias: boddy-c
 ## biblioteca/01-forja
 La Forja: Programacion: escuelas, fundamentos, motivos y comprobaciones. Estado: partial. Dependencias: ninguna.
 
+## biblioteca/01-forja/python
+Escuela documental python 3.15: 8 fichas; conocimiento consultable, sin afirmar entrenamiento. Estado: partial. Dependencias: biblioteca-forja.
+
+## biblioteca/01-forja/rust
+Escuela documental rust online-book: 8 fichas; conocimiento consultable, sin afirmar entrenamiento. Estado: partial. Dependencias: biblioteca-forja.
+
 ## biblioteca/02-babel
 Babel: Idiomas naturales: catalogo IANA y escuelas documentales ampliables. Estado: partial. Dependencias: ninguna.
 

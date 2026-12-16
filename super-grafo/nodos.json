@@ -232,6 +232,26 @@
       "layer": 0
     },
     {
+      "id": "school-python-core-v1",
+      "path": "biblioteca/01-forja/python",
+      "purpose": "Escuela documental python 3.15: 8 fichas; conocimiento consultable, sin afirmar entrenamiento",
+      "status": "partial",
+      "dependencies": [
+        "biblioteca-forja"
+      ],
+      "layer": 1
+    },
+    {
+      "id": "school-rust-core-v1",
+      "path": "biblioteca/01-forja/rust",
+      "purpose": "Escuela documental rust online-book: 8 fichas; conocimiento consultable, sin afirmar entrenamiento",
+      "status": "partial",
+      "dependencies": [
+        "biblioteca-forja"
+      ],
+      "layer": 1
+    },
+    {
       "id": "biblioteca-babel",
       "path": "biblioteca/02-babel",
       "purpose": "Babel: Idiomas naturales: catalogo IANA y escuelas documentales ampliables",

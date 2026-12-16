@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "suite": "library-python-v1",
+  "status": "case_specification",
+  "corpus_manifest": "biblioteca/01-forja/python/escuela.json",
+  "result": "evals/library-python-v1.json",
+  "cases": [
+    {"query": "mapa de escuelas ruta Python", "expected_card": "python-mapa"},
+    {"query": "if for while range break continue control", "expected_card": "python-control"},
+    {"query": "list tuple set dict claves colecciones", "expected_card": "python-colecciones"},
+    {"query": "def parametros return valor por defecto funcion", "expected_card": "python-funciones"},
+    {"query": "import modulo paquete nombres", "expected_card": "python-modulos"},
+    {"query": "try except raise finally excepcion", "expected_card": "python-excepciones"},
+    {"query": "class self atributo instancia objeto", "expected_card": "python-clases"},
+    {"query": "venv pip entorno virtual paquetes", "expected_card": "python-entornos"}
+  ]
+}

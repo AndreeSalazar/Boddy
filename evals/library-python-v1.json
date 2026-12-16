@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "suite": "library-python-v1",
+  "status": "measured",
+  "retrieval": "lexical metadata ranking",
+  "catalog_sha256": "3fdffb1797c729ff5878cb8144bcad5424a3a67539384cf3fd9990ca50b60ae6",
+  "catalog_cards": 22,
+  "cases": [
+    {
+      "query": "mapa de escuelas ruta Python",
+      "hit": true,
+      "matches": 9,
+      "documents_read": 0,
+      "first_card": "python-mapa",
+      "expected_card": "python-mapa"
+    },
+    {
+      "query": "if for while range break continue control",
+      "hit": true,
+      "matches": 2,
+      "documents_read": 0,
+      "first_card": "python-control",
+      "expected_card": "python-control"
+    },
+    {
+      "query": "list tuple set dict claves colecciones",
+      "hit": true,
+      "matches": 1,
+      "documents_read": 0,
+      "first_card": "python-colecciones",
+      "expected_card": "python-colecciones"
+    },
+    {
+      "query": "def parametros return valor por defecto funcion",
+      "hit": true,
+      "matches": 2,
+      "documents_read": 0,
+      "first_card": "python-funciones",
+      "expected_card": "python-funciones"
+    },
+    {
+      "query": "import modulo paquete nombres",
+      "hit": true,
+      "matches": 2,
+      "documents_read": 0,
+      "first_card": "python-modulos",
+      "expected_card": "python-modulos"
+    },
+    {
+      "query": "try except raise finally excepcion",
+      "hit": true,
+      "matches": 1,
+      "documents_read": 0,
+      "first_card": "python-excepciones",
+      "expected_card": "python-excepciones"
+    },
+    {
+      "query": "class self atributo instancia objeto",
+      "hit": true,
+      "matches": 1,
+      "documents_read": 0,
+      "first_card": "python-clases",
+      "expected_card": "python-clases"
+    },
+    {
+      "query": "venv pip entorno virtual paquetes",
+      "hit": true,
+      "matches": 2,
+      "documents_read": 0,
+      "first_card": "python-entornos",
+      "expected_card": "python-entornos"
+    }
+  ],
+  "top1_hits": 8,
+  "top1_total": 8,
+  "top1_rate": 1,
+  "blind": false,
+  "documents_read_total": 0.0,
+  "training_effect": "none",
+  "limits": [
+    "Consultas y fichas fueron escritas por el proyecto",
+    "Mide ranking de metadatos, no comprension semantica",
+    "No evalua respuestas generadas ni aprendizaje de pesos"
+  ]
+}

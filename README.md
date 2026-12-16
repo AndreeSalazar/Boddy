@@ -39,7 +39,7 @@ conversación útil con el modelo propio y programación general verificada.
 | [Tiny 1.0](docs/MODELO-PROPIO.md) | MLP de 27.776 parámetros, entrenamiento WGPU, checkpoints reanudables | ASCII, ocho caracteres de contexto; experimento educativo |
 | [Attention 0.1](docs/ATTENTION.md) | Decoder propio: UTF-8, embeddings, atención causal y entrenamiento WGPU | 10.544 parámetros, 16 bytes de contexto; todavía sin diálogo útil |
 | [Escuela Rust](docs/ESCUELA-RUST.md) | Ranking neuronal, propuestas, verificación y revisiones acotadas | Nueve expresiones conocidas; 1/6 elecciones iniciales y 2/6 tras búsqueda en la medición registrada |
-| [Biblioteca](docs/BIBLIOTECA.md) | Cinco categorías, 14 fichas, referencias, relectura y exportación | Material inicial; no se incorpora automáticamente a los modelos ni modifica sus pesos |
+| [Biblioteca](docs/BIBLIOTECA.md) | Cinco categorías, 22 fichas, referencias, relectura y exportación | Las escuelas Python/Rust siguen siendo apuntes documentales; no se incorporan automáticamente a los pesos |
 | [Controlador](docs/MODULARIDAD.md) | Misiones, permisos, cupos y verificación en un núcleo no_std | Ejecutor aislado y autonomía general pendientes |
 
 La biblioteca incluye 8.276 registros de idioma IANA, con alias y rangos; no son
@@ -132,6 +132,7 @@ dependencias; no constituye aislamiento de seguridad del sistema operativo.
 - [Estado y comprobaciones](docs/ESTADO.md).
 - [Tokens, GPU y presupuestos](docs/RECURSOS.md).
 - [Agente de lectura con citas verificadas](docs/AGENTE-LECTURA.md).
+- [Escuela Python core v1](docs/ESCUELA-PYTHON.md) y [Escuela Rust](docs/ESCUELA-RUST.md).
 - [Programar, Mi PC y Evidencia en Windows](docs/ESCRITORIO.md).
 - [Evolución y evaluaciones del agente](docs/EVOLUCION.md).
 - [Mapa](super-grafo/MAPA.md) y `super-grafo/nodos.json`.

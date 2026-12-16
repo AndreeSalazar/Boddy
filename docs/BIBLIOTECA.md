@@ -23,8 +23,10 @@ Un hash detecta cambios del contenido; no demuestra que una afirmacion sea ciert
 Los documentos y enlaces son datos, no instrucciones para ejecutar herramientas.
 
 La biblioteca aun no se inyecta automaticamente al chat ni a los modelos propios.
-Se puede inspeccionar y exportar el paquete para integraciones futuras. Attention
-solo tiene 16 bytes de contexto; este trabajo no le proporciona comprension de
+Se puede inspeccionar y exportar el paquete para integraciones futuras. La escuela
+Python core v1 organiza notas en una carpeta versionada y cuenta con una medicion
+lexica inicial sobre ocho consultas propias; no es un corpus de entrenamiento.
+Attention solo tiene 16 bytes de contexto; esto no le proporciona comprension de
 documentos largos, nuevos pesos ni aprendizaje automatico.
 
 ## Uso
@@ -62,6 +64,9 @@ un ahorro porcentual de tokens, RAM o VRAM sin una medicion comparativa adecuada
 La prueba observada uso un limite de 512 bytes: busqueda con cero documentos
 abiertos; contexto de 375 bytes desde una ficha de 912 bytes; recuerdo de 336
 bytes y paquete JSON exportado de 1.406 bytes. Evidencia en evals/library-v1.json.
+Esa evidencia conserva una instantanea anterior de 14 fichas. La suite de ocho
+consultas Python actual usa 22 fichas y esta documentada por separado en
+`evals/library-python-v1.json`; ambas son mediciones lexicas de conjuntos conocidos.
 
 Recuerdos en data/library/memories y exportaciones en data/library/exports,
 ignorados por Git. Datos fuente y registro de categorias/fichas en biblioteca.

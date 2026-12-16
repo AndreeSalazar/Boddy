@@ -18,7 +18,7 @@ se completa con evidencia pertinente; una demo determinista no cuenta como IA.
 | Entrega | Resultado | Aceptación | Estado |
 |---|---|---|---|
 | 0. Fundamentos | Propósito, investigación, mapa y controlador `no_std` | Compilación, contratos de permisos/estados y consulta real a SUPER GRAFO | Implementada; ver comprobaciones en ESTADO.md |
-| 1. Conocimiento | Un pequeño corpus Python y Rust versionado | Consultas encuentran fragmentos correctos y muestran versión/origen; medición de recuperación | Pendiente |
+| 1. Conocimiento | Escuelas introductorias Python/Rust con version, fuentes y casos de recuperación | Consultas encuentran fragmentos correctos y muestran versión/origen; medición de recuperación | Parcial: Python core v1 midió 8 casos propios; falta prueba ciega y ampliar Rust |
 | 2. Inferencia | Un modelo local, tokenizer y backend compatibles | Generación real; memoria y velocidad medidas en RTX 3060; comparación con referencia | Pendiente |
 | 3. Ejecutor | Herramientas restringidas en Windows | Pruebas positivas y negativas de disco, red, procesos, cancelación y recursos | Pendiente |
 | 4. Agente | Ciclo modelo-herramientas-verificador con sesión persistente | Retoma una tarea, respeta permisos/cupos y no aprueba cambios fallidos | Pendiente |
@@ -31,18 +31,23 @@ ejecución simultánea de varios agentes.
 ## Siguiente paso concreto
 
 Para el modelo propio: Attention 0.1 ya prueba UTF-8, embeddings y atención causal
-en un decoder educativo (ATTENTION.md). Lo siguiente es corpus y tareas de
-evaluación independientes; medir CPU/cinta GPU antes de optimizar kernels.
+en un decoder educativo (ATTENTION.md). Lo siguiente es integrar un corpus pequeño
+con una tarea educativa y un conjunto de evaluación independiente; medir CPU/cinta
+GPU antes de optimizar kernels. Las escuelas de la Biblioteca aún no se entrenan
+directamente en Attention.
 La escuela Rust añade un corpus inicial y búsqueda verificada de expresiones
 conocidas (ESCUELA-RUST.md). Programación de proyectos, sesiones reanudables y
 ejecución aislada siguen pendientes; los seis ejercicios no completan esas entregas.
-Documentación Python recuperable sigue siendo un objetivo distinto: corpus fijado
-a una versión, referencias y diez preguntas contrastables antes de medir recuperación.
+La escuela Python core v1 fija sus notas y procedencia a la documentacion 3.15;
+su primera suite conocida obtuvo 8/8 fichas esperadas en primer lugar (`ESCUELA-PYTHON.md`).
+Falta una evaluacion ciega, ampliar Rust y separar ejemplos de entrenamiento de las
+tareas de validacion para los modelos propios.
 
 La biblioteca ya ofrece recuperacion lexica por registro, notas introductorias
-Rust, catalogo IANA, referencias persistentes y exportacion acotada. Ver BIBLIOTECA.md.
-Cursos completos, recuperacion semantica e inyeccion automatica a modelos siguen
-pendientes. La biblioteca actual no completa por si sola la entrega de conocimiento.
+Rust y Python, catalogo IANA, referencias persistentes y exportacion acotada.
+Python core v1 obtuvo 8/8 primeras posiciones en sus consultas propias. Cursos completos,
+recuperacion semantica e inyeccion automatica a modelos siguen pendientes. La
+biblioteca actual no completa por si sola la entrega de conocimiento.
 
 ## Cómo medir la IA cuando exista
 
