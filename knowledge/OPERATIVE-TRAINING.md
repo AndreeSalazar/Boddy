@@ -125,3 +125,21 @@ bloque y util (true/false). La revisión humana afecta al orden de esa misma
 consulta sobre esa revisión; no se copia a documentos actualizados. Esto
 guarda correcciones y modifica la recuperación, no entrena pesos. Tampoco se
 convierte una coincidencia en una afirmación de conocimiento aprobada.
+
+### Transferir una corrección (experimental)
+
+Añade "transferir":true a una petición consultar. SUPER GRAFO reordena los
+mismos candidatos de FTS5 si el usuario valoró esos bloques en una pregunta
+con palabras suficientemente parecidas y las mismas banderas explícitas.
+No agrega citas ni comparte votos entre revisiones. Una valoración exacta
+sigue por encima de las transferidas. No se activa por defecto.
+
+tools/Test-WebRustFeedback.ps1 crea una memoria aparte, captura cargo-test,
+marca ejemplos explícitos y compara la primera cita de seis reformulaciones.
+Los votos del piloto no se incorporan a la memoria real. La medida evalúa
+citas de una sola página, no comprensión semántica ni entrenamiento de pesos.
+
+Primer piloto en Windows: FTS5 acertó 6/6 primeras citas y con transferencia
+también 6/6. Los seis casos reutilizaron votos; pasaron los dos controles.
+No se observó mejora en precisión: sumar preguntas más difíciles y otras fuentes
+antes de cambiar el modo por defecto.
