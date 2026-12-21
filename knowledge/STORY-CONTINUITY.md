@@ -45,3 +45,27 @@ citarse sin volver a revelar, siempre que quien hable conozca el dato.
 El sistema valida el orden declarado; no cambia el canon ni actualiza por su
 cuenta qué sabe un personaje. No certifica que el modelo respete el orden en
 la prosa final. El modo anterior sigue disponible si no activas este control.
+
+## Comparar decisiones antes de redactar
+
+Pasa `guion --simular` una petición con `base` (plan de guion habitual),
+`actor`, `interlocutor`, `intencion`, `contexto`, `referencias` y `ramas`.
+
+Cada rama incluye `id`, `titulo`, `conducta` (`permanece`, `se_retira` o
+`explica`) y sus `beats`. Boddy conserva la misma premisa y llama a SUPER
+GRAFO por cada plan. Si hay un conflicto de continuidad lo descarta. Para
+cada rama admisible separa la consecuencia de puesta en escena de lo que no
+se sabe sobre los sentimientos o la intención del personaje.
+
+Cada referencia incluye `id`, `actor`, `interlocutor`, `intencion`,
+`contexto`, `conducta`, `estado` (`aprobada`, `hipotesis` o `rechazada`),
+`postura` (`respalda` o `contradice`) y un texto breve de `evidencia`. Solo
+entran referencias aprobadas por el autor y que coincidan en los campos
+estructurados. Si no hay apoyo, hay contraevidencia o hay empate entre las
+alternativas con mayor apoyo sin objeciones, no se fuerza una elección para
+la rama afectada. No se deduce la aprobación desde el texto ni se busca
+canon automáticamente en toda una saga.
+
+La simulación es cualitativa y contrafactual: no emplea un LLM, no predice
+psicología ni inventa diálogo y no modifica el canon. Los planes, etiquetas y
+referencias los proporciona el autor.

@@ -6,6 +6,7 @@ mod knowledge_flow;
 mod knowledge_queue;
 mod teacher;
 mod story;
+mod story_sim;
 
 use boddy_catalog as catalog;
 use boddy_supergrafo as graph;
@@ -56,16 +57,18 @@ fn demo() -> Result<(), String> {
 pub fn run(args: &[String]) -> Result<(), String> {
     match args {
         [command, options @ ..] if command == "guion" => {
-            let draft = match options {
-                [] => false,
-                [flag] if flag == "--borrador-local" => true,
-                _ => return Err("Uso: guion [--borrador-local] con JSON por stdin.".into()),
+            let (draft, simulate) = match options {
+                [] => (false,false),
+                [flag] if flag == "--borrador-local" => (true,false),
+                [flag] if flag == "--simular" => (false,true),
+                _ => return Err("Uso: guion [--borrador-local|--simular] con JSON por stdin.".into()),
             };
             let mut bytes=Vec::new();
             io::stdin().take(16*1024+1).read_to_end(&mut bytes).map_err(|e|e.to_string())?;
             if bytes.len() > 16*1024 { return Err("Guion: solicitud supera 16 KiB.".into()); }
             let request=serde_json::from_slice(&bytes).map_err(|_|"Guion: solicitud JSON inválida.")?;
-            println!("{}",story::run(root(),&request,draft)?);
+            let result=if simulate {story_sim::run(root(),&request)?} else {story::run(root(),&request,draft)?};
+            println!("{result}");
             Ok(())
         }
         [command]
@@ -330,7 +333,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         [] => {
-            println!("Boddy — IA personal local\n\nComandos:\n  practica hola-mundo|hola-rust (genera y verifica un archivo de práctica)\n  practica saludo-rust [--registrar] (compila y prueba dos planes cerrados)\n  practica suma-segura-rust (examen local de formato y desbordamiento)\n  practica guardar-reglas-rust (verifica y guarda en SUPER GRAFO)\n  practica transferencia-rust [--desde-memoria] (reutiliza correcciones con control de contrato)\n  guion [--borrador-local] (continuidad de personajes, JSON por stdin)\n  profesor (JSON: estado o consultar pregunta pública a NVIDIA)\n  web-rust (JSON: catalogo, actualizar, consultar, historial, valorar)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
+            println!("Boddy — IA personal local\n\nComandos:\n  practica hola-mundo|hola-rust (genera y verifica un archivo de práctica)\n  practica saludo-rust [--registrar] (compila y prueba dos planes cerrados)\n  practica suma-segura-rust (examen local de formato y desbordamiento)\n  practica guardar-reglas-rust (verifica y guarda en SUPER GRAFO)\n  practica transferencia-rust [--desde-memoria] (reutiliza correcciones con control de contrato)\n  guion [--borrador-local|--simular] (continuidad de personajes, JSON por stdin)\n  profesor (JSON: estado o consultar pregunta pública a NVIDIA)\n  web-rust (JSON: catalogo, actualizar, consultar, historial, valorar)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
             Ok(())
         }
         [command] if command == "proposito" => {
