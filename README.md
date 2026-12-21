@@ -97,6 +97,24 @@ pesos oficiales y verifica SHA256. Son unos 4,7 GB de modelo, conservados fuera 
 Git. `models.lock.json` fija formato, origen y hashes. El motor permanece cargado;
 `tools/Stop-Model.ps1` lo detiene para liberar recursos. [Detalles](window/README.md).
 
+## Perfil de GPU y reposo local
+
+El arranque automático de Boddy pide a SUPER GRAFO el inventario del
+Qwen2 GGUF instalado. En Windows encuentra el binario release en el
+checkout vecino o usa BODDY_SG_BIN. tools/Plan-Model.ps1 imprime el plan
+sin iniciar el motor: elige 8K o 4K según VRAM libre, pesos y caché KV
+estimada, presupuesto de buffers y un margen adicional de 1536 MiB.
+La estimación no es un pico medido. Si no hay margen, se detiene sin
+forzar un arranque en CPU ni descargar otro modelo.
+
+tools/Start-Model.ps1 admite -Perfil 4K, y -Perfil Fijo conserva 8K manual
+sin pasar por el plan (elige este modo solo si conoces la VRAM disponible).
+Por defecto el motor entra en reposo después de 120 segundos y se reactiva
+al recibir una petición. -ReposoSegundos -1 desactiva la suspensión.
+La capacidad real del motor se consulta antes de preparar el chat; si
+pides 8K con el perfil de 4K, Boddy aplica el presupuesto menor.
+El lanzador no reinicia una instancia que ya esté atendiendo.
+
 ## Arquitectura
 
 Veinte crates: contratos, misión, permisos, controlador, catálogo, biblioteca, SUPER GRAFO,

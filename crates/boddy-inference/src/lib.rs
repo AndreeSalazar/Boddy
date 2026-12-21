@@ -71,7 +71,7 @@ pub fn chat_with_library(request: &Value, context: &str) -> Result<Value, String
 /// Conserva las validaciones y el historial, pero no inventa fuentes ni llama al modelo.
 pub fn chat_without_library_match(request: &Value) -> Result<Value, String> {
     let body = prepare(request)?;
-    let (limit, max_output) = budget::settings(request)?;
+    let (requested_limit, max_output) = budget::settings(request)?;
     Ok(json!({
         "content": "No encontré una fuente en la biblioteca seleccionada para responder a esa pregunta.",
         "model": null,
@@ -81,7 +81,7 @@ pub fn chat_without_library_match(request: &Value) -> Result<Value, String> {
         "elapsed_ms": 0,
         "context_messages": body["messages"].as_array().unwrap()[1..],
         "budget": {
-            "context_tokens": limit, "server_capacity": budget::CONTEXT_CAPACITY,
+            "context_tokens": requested_limit, "server_capacity": null,
             "max_output_tokens": max_output, "margin": budget::SAFETY_MARGIN,
             "prompt_before": 0, "prompt_after": 0, "dropped_messages": 0,
             "saved_input_tokens": 0
@@ -102,7 +102,7 @@ fn generate(
     library: Option<&str>,
 ) -> Result<Value, String> {
     let started = std::time::Instant::now();
-    let (limit, max_output) = budget::settings(request)?;
+    let (requested_limit, max_output) = budget::settings(request)?;
     let mut body = prepare(request)?;
     if let Some(instruction) = instruction {
         body["messages"][0]["content"] = json!(instruction);
@@ -112,6 +112,8 @@ fn generate(
     if let Some(context) = library {
         add_library_prompt(&mut body, context);
     }
+    let capacity = engine_capacity(&transport::props()?)?;
+    let limit = requested_limit.min(capacity);
     let (before, fitted, dropped) = budget::fit(&mut body, limit, max_output, |b| {
         let template = transport::post("/apply-template", &json!({"messages":b["messages"]}))?;
         let prompt = template["prompt"]
@@ -133,13 +135,35 @@ fn generate(
         .filter(|s| !s.trim().is_empty())
         .ok_or("El modelo no devolvió texto")?;
     Ok(
-        json!({"content":content,"model":"Qwen2.5-Coder-7B-Instruct Q4_K_M","application":"Boddy 1.0","finish_reason":response["choices"][0]["finish_reason"],"usage":response["usage"],"timings":response["timings"],"elapsed_ms":started.elapsed().as_millis(),"context_messages":body["messages"].as_array().unwrap()[1..],"budget":{"context_tokens":limit,"server_capacity":budget::CONTEXT_CAPACITY,"max_output_tokens":max_output,"margin":budget::SAFETY_MARGIN,"prompt_before":before,"prompt_after":fitted,"dropped_messages":dropped,"saved_input_tokens":before.saturating_sub(fitted)},"graph_context_used":request.get("graph_context").is_some()}),
+        json!({"content":content,"model":"Qwen2.5-Coder-7B-Instruct Q4_K_M","application":"Boddy 1.0","finish_reason":response["choices"][0]["finish_reason"],"usage":response["usage"],"timings":response["timings"],"elapsed_ms":started.elapsed().as_millis(),"context_messages":body["messages"].as_array().unwrap()[1..],"budget":{"context_tokens":limit,"server_capacity":capacity,"max_output_tokens":max_output,"margin":budget::SAFETY_MARGIN,"prompt_before":before,"prompt_after":fitted,"dropped_messages":dropped,"saved_input_tokens":before.saturating_sub(fitted)},"graph_context_used":request.get("graph_context").is_some()}),
     )
+}
+
+fn engine_capacity(props: &Value) -> Result<usize, String> {
+    props["default_generation_settings"]["n_ctx"]
+        .as_u64()
+        .and_then(|n| usize::try_from(n).ok())
+        .filter(|n| *n >= 512)
+        .map(|n| n.min(budget::CONTEXT_CAPACITY))
+        .ok_or_else(|| "El motor no publicó una capacidad de contexto válida".into())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn uses_the_capacity_reported_by_the_engine() {
+        assert_eq!(
+            engine_capacity(&json!({"default_generation_settings":{"n_ctx":4096}})).unwrap(),
+            4096
+        );
+        assert_eq!(
+            engine_capacity(&json!({"default_generation_settings":{"n_ctx":32768}})).unwrap(),
+            8192
+        );
+        assert!(engine_capacity(&json!({"default_generation_settings":{"n_ctx":0}})).is_err());
+    }
+
     #[test]
     fn library_context_stays_out_of_reusable_history() {
         let request = json!({

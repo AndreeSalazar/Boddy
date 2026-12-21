@@ -59,7 +59,18 @@ fn decode(raw: &[u8]) -> Result<Value, String> {
 }
 
 pub(crate) fn post(route: &str, request: &Value) -> Result<Value, String> {
-    let payload = serde_json::to_vec(request).map_err(|e| e.to_string())?;
+    send(
+        "POST",
+        route,
+        &serde_json::to_vec(request).map_err(|e| e.to_string())?,
+    )
+}
+
+pub(crate) fn props() -> Result<Value, String> {
+    send("GET", "/props", &[])
+}
+
+fn send(method: &str, route: &str, payload: &[u8]) -> Result<Value, String> {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .unwrap()
@@ -82,8 +93,8 @@ pub(crate) fn post(route: &str, request: &Value) -> Result<Value, String> {
     stream
         .set_write_timeout(Some(Duration::from_secs(10)))
         .map_err(|e| e.to_string())?;
-    write!(stream,"POST {route} HTTP/1.1\r\nHost: {ADDRESS}\r\nAuthorization: Bearer {key}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",payload.len()).map_err(|e| e.to_string())?;
-    stream.write_all(&payload).map_err(|e| e.to_string())?;
+    write!(stream,"{method} {route} HTTP/1.1\r\nHost: {ADDRESS}\r\nAuthorization: Bearer {key}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",payload.len()).map_err(|e| e.to_string())?;
+    stream.write_all(payload).map_err(|e| e.to_string())?;
     let mut raw = Vec::new();
     stream
         .take(RESPONSE_LIMIT + 1)
