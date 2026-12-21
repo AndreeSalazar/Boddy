@@ -71,6 +71,34 @@ Ejemplo de petición JSON para boddy-cli investigar:
 
     {"objective":"Explica qué conserva fit en budget.rs al recortar el historial.","graph_guided":true}
 
+## Preguntas sobre un BMO-X2 autorizado
+
+El comando repo-qa recibe la raíz local de BMO-X2 como argumento de la
+CLI, nunca del modelo. Solo lee fuentes acotadas de Doc, kernel, ring3
+y los dos README de raíz, con una lista de extensiones y sin permitir
+enlaces, directorios ocultos o rutas privadas conocidas. SUPER GRAFO
+se invoca sin su diario ni su caché para este comando. Boddy no modifica,
+compila ni ejecuta el código del checkout investigado.
+
+Una petición por stdin acepta pregunta y modo (nombre, grafo o neuronal).
+Opcionalmente, claves fija de uno a tres términos para una comparación.
+Todos los modos presentan al mismo Qwen hasta tres fragmentos acotados,
+verifican una cita literal contra las líneas que sí entraron al prompt
+y vuelven a comprobar la fuente. Un resultado marca la revisión semántica
+como no evaluada; la coincidencia de la cita no convierte a la IA en juez.
+
+Ejemplo de PowerShell, con el motor local ya iniciado:
+
+    '{"pregunta":"Que comprueba el supervisor al usar una concesion?","claves":["invoke"],"modo":"neuronal"}' | .\target\debug\boddy-cli.exe repo-qa 'C:\ruta\BMO-X2 Remastered'
+
+La comparación tools/Evaluate-BmoRepo.ps1 -Bmo 'C:\ruta\BMO-X2 Remastered'
+crea en data/evaluations una instantánea de archivos de Git del commit
+767a4ff. Evalúa nueve preguntas con fuente de referencia y tres negativas,
+iguala el modelo, rota el orden de los modos y conserva la salida local.
+La pauta automática busca una respuesta y cita compatibles con la
+referencia documentada; puede penalizar paráfrasis correctas o líneas
+alternativas. No equivale a una revisión humana exhaustiva.
+
 ## Registro y fallos
 
 `data/tasks/read-<id>.json` conserva objetivo, eventos, fuentes, fragmentos, hashes,

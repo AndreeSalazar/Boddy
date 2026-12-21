@@ -67,10 +67,38 @@ pub fn source_hints(root: &Path, name: &str, path: &str) -> Result<Vec<u8>, Stri
     invoke(root, name, Some(&args))
 }
 
+/// Consulta acotada para repositorios autorizados por el usuario, sin diario ni caché local.
+pub fn inspect_repo(root: &Path, name: &str, value: &str) -> Result<serde_json::Value, String> {
+    if value.is_empty() || value.len() > 180 || value.chars().any(char::is_control) {
+        return Err("Argumento de consulta no permitido".into());
+    }
+    let args = match name {
+        "buscar" | "neuronal" => serde_json::json!({"texto":value,"limite":12}),
+        "simbolos" | "contexto" => {
+            if value.contains(['\\', ':'])
+                || value.split('/').any(|p| p.is_empty() || p.starts_with('.'))
+            {
+                return Err("Ruta relativa no permitida".into());
+            }
+            serde_json::json!({"ruta":value, "limite":8})
+        }
+        _ => return Err("Consulta externa no permitida".into()),
+    };
+    let data = run(root, name, Some(&args.to_string()), true)?;
+    serde_json::from_slice(&data).map_err(|e| e.to_string())
+}
+
 fn invoke(root: &Path, name: &str, args: Option<&str>) -> Result<Vec<u8>, String> {
+    run(root, name, args, false)
+}
+
+fn run(root: &Path, name: &str, args: Option<&str>, externo: bool) -> Result<Vec<u8>, String> {
     let binary = match std::env::var_os("BODDY_SG_BIN") {
         Some(path) => path.into(),
-        None => root
+        None => Path::new(env!("CARGO_MANIFEST_DIR"))
+            .ancestors()
+            .nth(2)
+            .ok_or("No se encontró la raíz de Boddy")?
             .parent()
             .ok_or("Boddy no tiene carpeta padre")?
             .join("SUPER GRAFO/ultra-carpetas/target/release/ultra-carpetas.exe"),
@@ -82,7 +110,11 @@ fn invoke(root: &Path, name: &str, args: Option<&str>) -> Result<Vec<u8>, String
     }
     let mut command = Command::new(binary);
     command.arg("--consulta").arg(name).arg(root);
-    if matches!(name, "contexto" | "simbolos") {
+    if externo {
+        command
+            .env("SUPER_GRAFO_SIN_MEMORIA", "1")
+            .env("ULTRA_SIN_CACHE", "1");
+    } else if matches!(name, "contexto" | "simbolos") {
         command.env("SUPER_GRAFO_SIN_MEMORIA", "1");
     }
     if let Some(args) = args {

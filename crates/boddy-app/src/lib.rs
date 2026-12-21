@@ -1,4 +1,5 @@
 mod chat_library;
+mod repo_qa;
 
 use boddy_catalog as catalog;
 use boddy_supergrafo as graph;
@@ -100,6 +101,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 )?
             };
             println!("{result}");
+            Ok(())
+        }
+        [command, target] if command == "repo-qa" => {
+            let mut input = String::new();
+            io::stdin().take(4097).read_to_string(&mut input).map_err(|e|e.to_string())?;
+            if input.len() > 4096 {return Err("Petición de repo-qa demasiado grande".into());}
+            let request = serde_json::from_str(&input).map_err(|e| e.to_string())?;
+            println!("{}",repo_qa::run(Path::new(target),&request)?);
             Ok(())
         }
         [command] if command == "pc" => {

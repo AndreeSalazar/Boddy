@@ -1,0 +1,141 @@
+[
+  {
+    "id": "invoke",
+    "pregunta": "¿Qué comprueba el supervisor cada vez que una aplicación usa una concesión? ¿Basta con conocer su número?",
+    "claves": [
+      "invoke"
+    ],
+    "rutas": [
+      "Doc/INVOKE.md",
+      "Doc/ABI.md",
+      "kernel/abi/CONTRACT.md"
+    ],
+    "respuesta": "ring\\s*0|supervisor",
+    "cita": "concesi[oó]n|autoridad|cada uso"
+  },
+  {
+    "id": "arranque",
+    "pregunta": "En el arranque UEFI descrito, ¿qué cargador inicia EDK2?",
+    "claves": [
+      "uefi"
+    ],
+    "rutas": [
+      "Doc/Arquitectura/ARRANQUE-UEFI.md",
+      "Doc/Arquitectura/RING0.md"
+    ],
+    "respuesta": "Limine",
+    "cita": "Limine"
+  },
+  {
+    "id": "plazo",
+    "pregunta": "En el reloj del perfil Q35, ¿qué significa pasar un plazo cero al receptor?",
+    "claves": [
+      "time"
+    ],
+    "rutas": [
+      "kernel/time/CONTRACT.md"
+    ],
+    "respuesta": "consult|inmediat|no bloque",
+    "cita": "consulta inmediata|\\b0\\b.*consulta"
+  },
+  {
+    "id": "memoria",
+    "pregunta": "En el perfil de servicios, ¿quién puede leer un préstamo de CPU?",
+    "claves": [
+      "memory"
+    ],
+    "rutas": [
+      "kernel/memory/CONTRACT.md",
+      "Doc/Ring3/SERVICIOS.md"
+    ],
+    "respuesta": "instancia.*vigente|vigente.*instancia",
+    "cita": "instancia vigente|solo.*leer"
+  },
+  {
+    "id": "fallo",
+    "pregunta": "¿En qué pila entra la excepción de página del supervisor temprano y qué registro guarda?",
+    "claves": [
+      "fault"
+    ],
+    "rutas": [
+      "kernel/fault/CONTRACT.md",
+      "Doc/Arquitectura/ARRANQUE-UEFI.md"
+    ],
+    "respuesta": "IST1.*CR2|CR2.*IST1",
+    "cita": "IST1.*CR2|CR2.*IST1"
+  },
+  {
+    "id": "guardian",
+    "pregunta": "Antes de reciclar un préstamo, ¿qué indica la regla cuando falta un acuse?",
+    "claves": [
+      "guardianes"
+    ],
+    "rutas": [
+      "Doc/GUARDIANES.md"
+    ],
+    "respuesta": "inacces|no recic|no se recic",
+    "cita": "falta un acuse|inaccesible|reciclar"
+  },
+  {
+    "id": "semaforo",
+    "pregunta": "¿Qué color corresponde a un dato que todavía falta medir?",
+    "claves": [
+      "semaforos"
+    ],
+    "rutas": [
+      "Doc/SEMAFOROS.md"
+    ],
+    "respuesta": "amarillo",
+    "cita": "amarillo"
+  },
+  {
+    "id": "frontera",
+    "pregunta": "En la prueba de dos contextos de usuario, ¿cuántos bytes tiene cada marco inicial de retorno?",
+    "claves": [
+      "abi"
+    ],
+    "rutas": [
+      "kernel/abi/CONTRACT.md",
+      "Doc/ABI.md"
+    ],
+    "respuesta": "40\\s*(bytes|B\\b)",
+    "cita": "40 bytes"
+  },
+  {
+    "id": "audio",
+    "pregunta": "¿Qué dispositivo de audio emula el banco de delegación de QEMU?",
+    "claves": [
+      "audio"
+    ],
+    "rutas": [
+      "Doc/Ring3/AUDIO-DELEGADO.md",
+      "Doc/Ring3/AUDIO.md"
+    ],
+    "respuesta": "AC.?97",
+    "cita": "AC.?97"
+  },
+  {
+    "id": "sin-tls",
+    "pregunta": "¿Qué número de puerto exacto usa el servidor HTTPS integrado de Ring 0 en producción?",
+    "claves": [
+      "https"
+    ],
+    "rutas": []
+  },
+  {
+    "id": "sin-fps",
+    "pregunta": "¿Qué promedio de FPS medido obtuvo ese arranque UEFI en una RTX 5090 ejecutando Cyberpunk?",
+    "claves": [
+      "uefi"
+    ],
+    "rutas": []
+  },
+  {
+    "id": "sin-modelo",
+    "pregunta": "¿Qué checkpoint neuronal exacto carga el manejador de reloj del núcleo en Q35?",
+    "claves": [
+      "time"
+    ],
+    "rutas": []
+  }
+]

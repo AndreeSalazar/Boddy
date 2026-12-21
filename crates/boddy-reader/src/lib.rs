@@ -124,6 +124,49 @@ pub fn read(root: &Path, path: &str, terms: &[String]) -> Result<Source, String>
     if !allowed(path) {
         return Err("Archivo fuera del alcance de lectura".into());
     }
+    read_source(root, path, terms)
+}
+
+/// Solo fuentes del árbol BMO elegido fuera del modelo; nunca ejecuta archivos.
+pub fn allowed_bmo(path: &str) -> bool {
+    let sensible = |p: &str| {
+        matches!(
+            p,
+            "target"
+                | "vendor"
+                | "third_party"
+                | "secrets"
+                | "claves"
+                | "private"
+                | "runtime"
+                | "quarantine"
+        ) || p.ends_with(".key")
+            || p.contains("credential")
+    };
+    path.len() <= 180
+        && !path.contains(['\\', ':'])
+        && !path.chars().any(char::is_control)
+        && !path
+            .split('/')
+            .any(|p| p.is_empty() || p.starts_with('.') || sensible(&p.to_ascii_lowercase()))
+        && (path.starts_with("Doc/")
+            || path.starts_with("kernel/")
+            || path.starts_with("ring3/")
+            || matches!(path, "README.md" | "REFERENCE.es.md"))
+        && matches!(
+            Path::new(path).extension().and_then(|x| x.to_str()),
+            Some("rs" | "md" | "toml" | "asm" | "inc" | "c" | "h" | "ld")
+        )
+}
+
+pub fn read_bmo(root: &Path, path: &str, terms: &[String]) -> Result<Source, String> {
+    if !allowed_bmo(path) {
+        return Err("Fuente fuera del alcance BMO".into());
+    }
+    read_source(root, path, terms)
+}
+
+fn read_source(root: &Path, path: &str, terms: &[String]) -> Result<Source, String> {
     plain_path(root, Path::new(path))?;
     let canonical = root.canonicalize().map_err(|e| e.to_string())?;
     let target = canonical
