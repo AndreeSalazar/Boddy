@@ -197,3 +197,25 @@ El caso de compilar pruebas sin ejecutarlas se convirtió en una regresión.
 tools/Test-WebRustNoRun.ps1 comprueba reformulaciones en español e inglés,
 una consulta que combina no ejecutar y trabajar sin conexión, y controles de
 negación y datos locales. No reemplaza al conjunto reservado histórico.
+
+## Práctica 3: errores explícitos y límites de i32
+
+    cargo run --offline --locked -p boddy-cli -- practica suma-segura-rust
+
+Boddy compila un programa local que suma dos entradas de texto y debe distinguir
+formato incorrecto de desbordamiento. Compara salida y código de proceso. La
+corrección recibe solo los cuatro resultados de la lección y puede activar
+parseo estricto o suma comprobada. El examen de diez casos no alimenta la
+corrección: evalúa ambos intentos, con otros operandos, ambos extremos de i32 y
+controles de formato y signo. Son casos fijos de regresión, no un benchmark
+ciego ni una prueba para todas las entradas.
+
+El informe indica los resultados por caso y el número de intentos. Solo se
+compilan plantillas internas sin dependencias; no hay shell, modelo ni red.
+No se modifican pesos ni se publica automáticamente en SUPER GRAFO.
+
+
+Resultado inicial en Windows: lección 2/4 → 4/4 y examen separado 5/10 →
+10/10 tras una revisión. La primera versión aceptaba texto inválido como
+cero y devolvía un valor envuelto al desbordar; la versión corregida rechaza
+ambos casos y conserva las sumas válidas en los límites.

@@ -65,7 +65,7 @@ const CASES: [Case; 4] = [
     },
 ];
 
-fn installed_compiler() -> Result<PathBuf, String> {
+pub(super) fn installed_compiler() -> Result<PathBuf, String> {
     let path = env::var_os("PATH").ok_or("PATH no está disponible")?;
     let executable = if cfg!(windows) { "rustc.exe" } else { "rustc" };
     env::split_paths(&path)
