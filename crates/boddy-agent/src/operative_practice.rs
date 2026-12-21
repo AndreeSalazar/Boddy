@@ -1,0 +1,114 @@
+//! Primera práctica real con operaciones permitidas, sin intérprete ni LLM.
+use serde_json::{json, Value};
+use std::{
+    fs::{self, OpenOptions},
+    io::{Read, Write},
+    path::{Path, PathBuf},
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+const SCOPE: &str = "data/rust-school/operative";
+const GREETING: &str = "Hola mundo\n";
+
+fn checked(root: &Path, relative: &Path) -> Result<PathBuf, String> {
+    boddy_reader::plain_path(root, relative)?;
+    Ok(root.join(relative))
+}
+
+fn write_new(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    let mut file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(path)
+        .map_err(|e| e.to_string())?;
+    file.write_all(bytes).map_err(|e| e.to_string())?;
+    file.sync_all().map_err(|e| e.to_string())
+}
+
+pub fn run(root: &Path, exercise: &str) -> Result<Value, String> {
+    if exercise != "hola-mundo" {
+        return Err("Práctica operativa desconocida: solo se admite hola-mundo".into());
+    }
+    let nonce = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|e| e.to_string())?
+        .as_nanos();
+    let scope = Path::new(SCOPE);
+    fs::create_dir_all(checked(root, scope)?).map_err(|e| e.to_string())?;
+    let id = format!("hola-mundo-{}-{nonce}", std::process::id());
+    let relative = scope.join(&id);
+    let folder = checked(root, &relative)?;
+    // La ejecución solo usa una carpeta recién creada. Un destino ocupado falla.
+    fs::create_dir(&folder).map_err(|e| e.to_string())?;
+    let hello = relative.join("hola.txt");
+    let path = checked(root, &hello)?;
+    write_new(&path, GREETING.as_bytes())?;
+    let mut read_back = Vec::new();
+    fs::File::open(checked(root, &hello)?)
+        .map_err(|e| e.to_string())?
+        .take(GREETING.len() as u64 + 1)
+        .read_to_end(&mut read_back)
+        .map_err(|e| e.to_string())?;
+    if read_back != GREETING.as_bytes() {
+        return Err("Falló la verificación del saludo; práctica incompleta".into());
+    }
+    let journal = relative.join("report.json");
+    let outcome = json!({
+        "schema": 1, "id": id, "exercise": exercise, "state": "Completed",
+        "content": GREETING.trim_end(),
+        "folder": format!("{SCOPE}/{id}"),
+        "artifact": format!("{SCOPE}/{id}/hola.txt"),
+        "journal_path": format!("{SCOPE}/{id}/report.json"),
+        "rules": {"scope":SCOPE,"overwrite":false,"shell":false,"network":false,"model":false},
+        "verified": {"new_directory":true,"exact_readback":true,"bytes":read_back.len()},
+        "weights_updated": false
+    });
+    let record = serde_json::to_vec_pretty(&outcome).map_err(|e| e.to_string())?;
+    write_new(&checked(root, &journal)?, &record)?;
+    Ok(outcome)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rejects_arbitrary_paths_and_records_only_verified_output() {
+        let root = std::env::temp_dir().join(format!(
+            "boddy-operative-test-{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        fs::create_dir(&root).unwrap();
+        assert!(run(&root, "../hola-mundo").is_err());
+        assert!(!root.join("data").exists());
+
+        let result = run(&root, "hola-mundo").unwrap();
+        let folder = root.join(result["folder"].as_str().unwrap());
+        let hello = folder.join("hola.txt");
+        assert_eq!(fs::read(&hello).unwrap(), GREETING.as_bytes());
+        assert!(write_new(&hello, b"overwrite").is_err());
+        assert_eq!(fs::read(&hello).unwrap(), GREETING.as_bytes());
+        assert_eq!(result["weights_updated"], false);
+        let journal = folder.join("report.json");
+        assert_eq!(
+            serde_json::from_slice::<Value>(&fs::read(&journal).unwrap()).unwrap(),
+            result
+        );
+        for path in [hello, journal] {
+            fs::remove_file(path).unwrap();
+        }
+        for path in [
+            folder,
+            root.join(SCOPE),
+            root.join("data/rust-school"),
+            root.join("data"),
+            root,
+        ] {
+            fs::remove_dir(path).unwrap();
+        }
+    }
+}

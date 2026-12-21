@@ -107,6 +107,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{result}");
             Ok(())
         }
+        [command, exercise] if command == "practica" => {
+            println!("{}", boddy_agent::operative_practice::run(root(), exercise)?);
+            Ok(())
+        }
         [command] if command == "decision" => {
             let mut input = String::new();
             io::stdin().take(4097).read_to_string(&mut input).map_err(|e| e.to_string())?;
@@ -253,7 +257,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         [] => {
-            println!("Boddy — IA personal local\n\nComandos:\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
+            println!("Boddy — IA personal local\n\nComandos:\n  practica hola-mundo (crea y verifica un saludo en data/rust-school/operative)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
             Ok(())
         }
         [command] if command == "proposito" => {

@@ -56,3 +56,15 @@ pesos.
 [Nimble]: https://github.com/bespokelabsai/nimble
 [AnyJev]: https://github.com/nokia-applied-research/AnyJev
 [Burn]: https://github.com/tracel-ai/burn
+
+## Práctica 0: una acción real, con límites
+
+Desde la raíz de Boddy, ejecuta:
+
+    cargo run --locked --offline -p boddy-cli -- practica hola-mundo
+
+Boddy crea una carpeta nueva en data/rust-school/operative/, escribe hola.txt
+y verifica el saludo leyéndolo. El resultado incluye el comprobante report.json.
+No acepta rutas del usuario, no reemplaza archivos y no llama a shell, red ni
+modelo. Si falla la comprobación, no devuelve un éxito. El registro deja un
+ejemplo verificable de acción completada; no modifica pesos.

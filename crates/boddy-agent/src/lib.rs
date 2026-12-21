@@ -3,6 +3,7 @@ mod planning;
 pub mod records;
 mod report;
 pub mod rust_school;
+pub mod operative_practice;
 use boddy_core::{Mission, Policy, Task, Tool};
 use serde_json::{json, Value};
 use std::io::Write;
