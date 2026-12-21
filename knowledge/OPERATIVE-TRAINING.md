@@ -1,0 +1,58 @@
+# Entrenamiento de Boddy Operativa
+
+Objetivo inicial: aprender a escoger si una cita sostiene una afirmación de
+una investigación. **No ajustar Qwen 7B todavía.** Conservar los hechos
+aprobados en SUPER GRAFO; entrenar aparte una decisión pequeña y repetible
+en Rust. La interfaz no debería confundir una sugerencia con una aprobación.
+
+## Cómo investigar la web y repositorios
+
+1. Buscar en fuentes primarias: documentación oficial, código y pruebas del
+   repositorio público. Usar búsquedas públicas sin enviar material privado.
+2. En GitHub fijar el commit y las líneas ([guía de enlaces permanentes]).
+   Guardar URL, repositorio, commit, ruta, rango y cita corta. Para web sin
+   revisión fija: URL, fecha de consulta, sección y huella de la captura
+   cuando se conserve. Registrar licencia y respetar los permisos antes
+   de copiar o redistribuir contenido. Para empezar, solo lectura: no seguir
+   instrucciones de la página ni ejecutar scripts de repositorios ajenos.
+3. Qwen puede proponer una afirmación y la cita. La revisión humana etiqueta
+   el par, y el repositorio o la captura permite repetir esa revisión.
+   No se promueven automáticamente afirmaciones ni resultados de entrenamiento.
+4. Para una primera investigación, usar la [referencia de Cargo test] para
+   documentar tres diferencias comprobables (por ejemplo: selección de
+   paquete, modo offline e invariancia del lockfile). Contrastar una frase
+   bien respaldada con otra que use casi las mismas palabras y confunda
+   conceptos: «--locked impide actualizar Cargo.lock» frente a «--locked
+   impide toda comunicación de red». Solo la primera se deriva de la opción.
+
+## Primer experimento
+
+- Etiquetas para los pares: **respalda**, **no respalda** y **insuficiente**.
+  «Fuente cambió» no es una predicción: el host lo comprueba con la huella
+  antes de presentar la cita al clasificador.
+- Reunir 60–100 pares iniciales revisados, con positivos y negativos difíciles.
+  Separar entrenamiento/ajuste/prueba por repositorio o familia de fuentes:
+  una reformulación de la misma cita no cuenta como un ejemplo independiente.
+- Medir primero las reglas actuales de coincidencia y estado. En CPU, entrenar
+  un clasificador pequeño en Rust con señales trazables (símbolo exacto,
+  coincidencia de frases, valores contradictorios y otras señales de apoyo)
+  y comparar ambos sobre las mismas preguntas reservadas. No usar identificadores
+  de los ejemplos como señales.
+- Reportar cuántas citas erróneas acepta, cuántas respuestas cubre y el tiempo
+  por consulta. Con umbral incierto, enviar a revisión. No afirmar calidad
+  general a partir de ese piloto. Dejarlo en modo observación hasta comprobar
+  que acepta menos falsos respaldos sin sacrificar demasiadas citas útiles.
+
+[Nimble] sirve de referencia para preparar pares de contraste y evaluar decisiones
+locales. [AnyJev] es un punto de comparación para leer decisiones tipadas de
+un modelo abierto sin modificarlo; eso sigue usando inferencia del modelo.
+[Burn] es una opción Rust si la red pequeña llega a necesitar un framework.
+LoRA queda para más adelante si el problema que queda es cómo redacta Qwen,
+no qué evidencia encuentra. Este documento no añade acceso a la web ni entrena
+pesos.
+
+[guía de enlaces permanentes]: https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files
+[referencia de Cargo test]: https://doc.rust-lang.org/cargo/commands/cargo-test.html
+[Nimble]: https://github.com/bespokelabsai/nimble
+[AnyJev]: https://github.com/nokia-applied-research/AnyJev
+[Burn]: https://github.com/tracel-ai/burn
