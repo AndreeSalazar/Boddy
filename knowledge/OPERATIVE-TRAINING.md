@@ -143,3 +143,21 @@ Primer piloto en Windows: FTS5 acertó 6/6 primeras citas y con transferencia
 también 6/6. Los seis casos reutilizaron votos; pasaron los dos controles.
 No se observó mejora en precisión: sumar preguntas más difíciles y otras fuentes
 antes de cambiar el modo por defecto.
+
+### Evaluación difícil de la búsqueda web
+
+    .\tools\Test-WebRustFeedback.ps1 -Dificil
+
+El conjunto web-rust-hard-v1 contiene 16 preguntas reservadas para las tres
+páginas. Hay 10 preguntas de una cita, dos de dos citas y cuatro que no se
+pueden responder con esas páginas. Las reglas de evidencia se fijaron antes
+de la comparación. El informe guarda las huellas de las páginas.
+
+En el primer ensayo, ambos modos acertaron la primera cita en 2/10, cubrieron
+toda la evidencia en las primeras seis citas en 7/12, y no devolvieron citas
+para solo 1/4 preguntas sin respuesta. Ningún voto de las tres consultas de
+entrenamiento se transfirió en el conjunto difícil. No se cambió la búsqueda.
+Reordenar candidatos no ayuda si la cita ni siquiera aparece en la lista.
+Las coincidencias en preguntas sin respuesta son resultados de búsqueda,
+no afirmaciones generadas. Antes de ampliar entrenamiento, distinguir entre
+recuperación bilingüe, priorización de evidencia y abstención.

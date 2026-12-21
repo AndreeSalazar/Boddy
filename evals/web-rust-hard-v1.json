@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "web-rust-hard-v1",
+  "notes": "Preguntas reservadas. Para acertar, una cita debe pertenecer al ancla pertinente y explicar el comportamiento, no solo mencionar la bandera.",
+  "cases": [
+    {"id":"sin-red-es","question":"¿Cómo pruebo el proyecto si mi computadora está desconectada de internet?","expected":[{"anchor":"---offline$","text":"Prevent.*network"}]},
+    {"id":"lock-sin-bandera","question":"¿Cómo hago para que la resolución no cambie Cargo.lock aunque haya versiones nuevas?","expected":[{"anchor":"---locked$","text":"different dependency resolution|exact same dependencies|attempted to change"}]},
+    {"id":"frozen-es","question":"¿Qué opción combina inmovilizar dependencias y prohibir salir a Internet?","expected":[{"anchor":"---frozen$","text":"equivalent.*locked.*offline"}]},
+    {"id":"frozen-con-clave","question":"En Cargo, con --frozen, ¿qué restricciones se aplican a las dependencias y al acceso a red?","expected":[{"anchor":"---frozen$","text":"equivalent.*locked.*offline"}]},
+    {"id":"solo-lock","question":"¿--locked bloquea el acceso a red o comprueba el archivo Cargo.lock?","expected":[{"anchor":"---locked$","text":"different dependency resolution|exact same dependencies|attempted to change"}]},
+    {"id":"offline-cache","question":"With --offline, does Cargo resolve only using crates already downloaded locally?","expected":[{"anchor":"---offline$","text":"crates.*downloaded locally|restrict.*downloaded"}]},
+    {"id":"compilar-optimizando","question":"¿Cómo compilo con optimizaciones en vez de usar la configuración de desarrollo?","expected":[{"anchor":"---release$","text":"release profile|optimizations|optimized"}]},
+    {"id":"printf-no","question":"En el primer Hello World, ¿cómo se escribe el saludo en la terminal usando println?","expected":[{"source":"rust-hola","text":"println!.*Hello, world!"}]},
+    {"id":"rustc-solo","question":"¿Qué comando compila main.rs a mano sin crear un proyecto Cargo?","expected":[{"source":"rust-hola","text":"rustc main\\.rs"}]},
+    {"id":"nombre-paquete-ambiguo","question":"En un workspace, ¿--package elige el nombre del paquete o la ruta del binario?","expected":[{"anchor":"---package|---p$","text":"package.*specif|package selection|test only.*package|build only.*package"}]},
+    {"id":"doble-diferencia","question":"Compare --locked dependency resolution and --offline network access. I need both explanations.","expected":[{"anchor":"---locked$","text":"different dependency resolution|exact same dependencies|attempted to change"},{"anchor":"---offline$","text":"Prevent.*network"}]},
+    {"id":"doble-en-espanol","question":"¿Qué hace --offline con la red y qué pasa en --locked si falta Cargo.lock?","expected":[{"anchor":"---offline$","text":"Prevent.*network"},{"anchor":"---locked$","text":"lock file is missing"}]},
+    {"id":"sin-evidencia-vram","question":"¿Cuántos GiB de VRAM ocupa cargo test en mi RTX 3060?","expected":[]},
+    {"id":"sin-evidencia-empresa","question":"What is the Cargo team's private emergency phone number?","expected":[]},
+    {"id":"sin-evidencia-clima","question":"¿Cuál será la temperatura de mañana en Lima?","expected":[]},
+    {"id":"sin-evidencia-pago","question":"Con --offline, ¿qué número de tarjeta bancaria se usa para pagar el crate?","expected":[]}
+  ]
+}

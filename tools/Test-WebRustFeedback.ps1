@@ -1,4 +1,4 @@
-﻿param()
+﻿param([switch]$Dificil)
 $ErrorActionPreference='Stop'
 $OutputEncoding=[Text.UTF8Encoding]::new($false)
 [Console]::OutputEncoding=$OutputEncoding
@@ -39,6 +39,51 @@ try {
         if($bad.Count){
             $null=Invoke-WebRust @{action='valorar';pregunta=$case.train;revision=$bad[0].revision;bloque=$bad[0].bloque;util=$false}
         }
+    }
+    if($Dificil){
+        $build=Invoke-WebRust @{action='actualizar';fuente='cargo-build'}
+        $hello=Invoke-WebRust @{action='actualizar';fuente='rust-hola'}
+        $fixture=Get-Content -LiteralPath (Join-Path $project 'evals/web-rust-hard-v1.json') -Raw -Encoding UTF8|ConvertFrom-Json
+        function Supports($hit,$expected){
+            $hit -and (!$expected.source -or $hit.fuente -eq $expected.source) -and
+                (!$expected.anchor -or $hit.ancla -match $expected.anchor) -and $hit.cita -match $expected.text
+        }
+        function Measures($response,$expected){
+            $list=@($response.citas)
+            $first=$list|Select-Object -First 1
+            $covered=@(foreach($needle in $expected){
+                if($list|Where-Object {Supports $_ $needle}|Select-Object -First 1){$needle}
+            }).Count
+            [ordered]@{
+                candidatas=$list.Count
+                primera_correcta=if($expected.Count -eq 1){[bool](Supports $first $expected[0])}else{$null}
+                evidencia_completa=if($expected.Count -gt 0){$covered -eq $expected.Count}else{$null}
+                abstencion=if(!$expected.Count){!$list.Count}else{$null}
+                votos_transferidos=@($list|Where-Object {$_.votos_transferidos -gt 0}).Count
+            }
+        }
+        $rows=@(foreach($case in $fixture.cases){
+            if($cases.train -contains $case.question){throw 'Hay fuga de una pregunta de entrenamiento a evaluación.'}
+            $base=Invoke-WebRust @{action='consultar';pregunta=$case.question}
+            $experimental=Invoke-WebRust @{action='consultar';pregunta=$case.question;transferir=$true}
+            $ids1=@($base.citas|ForEach-Object {"$($_.revision):$($_.bloque)"}|Sort-Object)-join ','
+            $ids2=@($experimental.citas|ForEach-Object {"$($_.revision):$($_.bloque)"}|Sort-Object)-join ','
+            if($ids1 -ne $ids2){throw 'La comparación cambió los candidatos y no solo su orden.'}
+            [ordered]@{id=$case.id;requeridas=@($case.expected).Count;
+                base=(Measures $base @($case.expected));transfer=(Measures $experimental @($case.expected))}
+        })
+        function Count-Mode($mode){
+            [ordered]@{
+                primera_correcta=@($rows|Where-Object {$_.requeridas -eq 1 -and $_[$mode].primera_correcta}).Count
+                evidencia_completa=@($rows|Where-Object {$_.requeridas -gt 0 -and $_[$mode].evidencia_completa}).Count
+                abstencion_con_pregunta_sin_respuesta=@($rows|Where-Object {$_.requeridas -eq 0 -and $_[$mode].abstencion}).Count
+            }
+        }
+        [ordered]@{eval=$fixture.id;fuentes=@($snap,$build,$hello)|ForEach-Object {@{id=$_.fuente;sha256=$_.sha256}};
+            casos=$rows.Count;primera_evaluable=@($rows|Where-Object requeridas -eq 1).Count;
+            con_respuesta=@($rows|Where-Object requeridas -gt 0).Count;sin_respuesta=@($rows|Where-Object requeridas -eq 0).Count;
+            base=(Count-Mode 'base');transfer=(Count-Mode 'transfer');resultados=$rows}|ConvertTo-Json -Depth 7
+        return
     }
     $results=@(foreach($case in $cases){
         foreach($q in $case.held){
