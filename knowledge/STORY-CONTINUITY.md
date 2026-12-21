@@ -31,3 +31,17 @@ archivo local leído por escena; no actualiza la memoria ni convierte un
 borrador en hecho. No incluye una red nueva entrenada ni escala todavía a
 una novela completa. El modelo existente se encarga de redactar y el grafo
 de chequear el plan.
+
+## Lo que sabe el lector
+
+Activa `escena.control_lector: true` para separar el conocimiento del público.
+Cada hecho puede tener `lector_desde`: el momento de la primera revelación.
+Sin esa fecha, queda reservado en todos los momentos. Una afirmación no puede
+publicar un hecho reservado aunque quien hable lo sepa. En el momento indicado
+usa un beat `revela` con un personaje que conozca el dato; solo desde ese beat
+puede volver a mencionarse en la misma escena. En escenas posteriores ya puede
+citarse sin volver a revelar, siempre que quien hable conozca el dato.
+
+El sistema valida el orden declarado; no cambia el canon ni actualiza por su
+cuenta qué sabe un personaje. No certifica que el modelo respete el orden en
+la prosa final. El modo anterior sigue disponible si no activas este control.
