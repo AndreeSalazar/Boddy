@@ -46,6 +46,17 @@ impl Services {
             .is_file()
     }
     pub fn call(&self, command: &'static str, payload: &Value) -> Result<Value, String> {
+        self.call_with_key(command, payload, None)
+    }
+    pub fn call_teacher(&self, payload: &Value, key: Option<&str>) -> Result<Value, String> {
+        self.call_with_key("profesor", payload, key)
+    }
+    fn call_with_key(
+        &self,
+        command: &'static str,
+        payload: &Value,
+        key: Option<&str>,
+    ) -> Result<Value, String> {
         if !matches!(command, "chat" | "decision" | "web-rust" | "profesor") {
             return Err("La interfaz no permite ese comando.".into());
         }
@@ -56,7 +67,13 @@ impl Services {
         if bytes.len() > 32 * 1024 {
             return Err("Consulta demasiado extensa. Abre una conversación nueva.".into());
         }
-        let mut child = Command::new(&self.cli)
+        let mut process = Command::new(&self.cli);
+        if command != "profesor" {
+            process.env_remove("NVIDIA_API_KEY");
+        } else if let Some(key) = key {
+            process.env("NVIDIA_API_KEY", key);
+        }
+        let mut child = process
             .arg(command)
             .current_dir(&self.root)
             .creation_flags(HIDDEN)

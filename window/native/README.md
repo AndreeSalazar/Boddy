@@ -38,8 +38,13 @@ servidor público. Solo sale la pregunta que confirmas como pública, sin
 archivos, historial, herramientas ni memoria de SUPER GRAFO. NVIDIA se
 encarga de la inferencia; la RTX local no carga este modelo.
 
-Genera una clave en [NVIDIA Build]. Desde la raíz de Boddy, en PowerShell
-local (no pegues la clave en el chat):
+Genera una clave en [NVIDIA Build]. Abre Boddy, entra a **Profesor**, pega
+solo la clave en el campo oculto y pulsa **Usar esta clave**. No la pegues
+en chats, comandos, código ni capturas. La clave está disponible mientras
+la ventana siga abierta; puedes quitarla sin cerrar la app. Aplicarla no
+hace llamadas a NVIDIA.
+
+Como alternativa, desde la raíz de Boddy usa el aviso oculto de PowerShell:
 
     $key = Read-Host 'Clave NVIDIA' -AsSecureString
     $env:NVIDIA_API_KEY = [Net.NetworkCredential]::new('', $key).Password

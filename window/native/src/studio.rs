@@ -57,6 +57,8 @@ struct Studio {
     chat_input: Entity<TextareaState>,
     web_input: Entity<InputState>,
     teacher_input: Entity<TextareaState>,
+    teacher_key_input: Entity<InputState>,
+    teacher_key: Option<String>,
     teacher_lesson: Option<String>,
     teacher_cut: bool,
     scroll: ScrollHandle,
@@ -109,6 +111,8 @@ impl Studio {
             chat_input,
             web_input,
             teacher_input,
+            teacher_key_input: Self::new_teacher_key_input(window, cx),
+            teacher_key: None,
             teacher_lesson: None,
             teacher_cut: false,
             scroll: ScrollHandle::new(),
@@ -754,8 +758,30 @@ impl Studio {
                     .children(cards),
             )
     }
+    fn new_teacher_key_input(window: &mut Window, cx: &mut Context<Self>) -> Entity<InputState> {
+        cx.new(|cx| {
+            InputState::new(window, cx)
+                .masked(true)
+                .placeholder("Pega aquí tu nueva clave NVIDIA")
+        })
+    }
+    fn set_teacher_key(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let raw = self.teacher_key_input.read(cx).value();
+        self.teacher_key_input = Self::new_teacher_key_input(window, cx);
+        let key = raw.trim();
+        self.error = None;
+        self.notice = None;
+        if valid_session_key(key) {
+            self.teacher_key = Some(key.to_owned());
+            self.notice = Some("Clave aplicada a esta ventana. Aún no se ha probado con NVIDIA.".into());
+        } else {
+            self.error = Some("Pega solo la clave que empieza por nvapi-, sin comillas ni código.".into());
+        }
+        cx.notify();
+    }
     fn teacher_ready(&self) -> bool {
-        self.cli && std::env::var_os("NVIDIA_API_KEY").is_some_and(|v| !v.is_empty())
+        self.cli && (self.teacher_key.is_some()
+            || std::env::var("NVIDIA_API_KEY").is_ok_and(|v| valid_session_key(&v)))
     }
     fn send_teacher(&mut self, cx: &mut Context<Self>) {
         if self.pending || !self.teacher_ready() {
@@ -774,10 +800,11 @@ impl Studio {
         self.teacher_cut = false;
         cx.notify();
         let services = self.services.clone();
+        let key = self.teacher_key.clone();
         let task = cx.background_executor().spawn(async move {
-            services.call(
-                "profesor",
+            services.call_teacher(
                 &json!({"action":"consultar","publico":true,"pregunta":q}),
+                key.as_deref(),
             )
         });
         cx.spawn(async move |weak, cx| {
@@ -806,7 +833,21 @@ impl Studio {
             .child(section("Nemotron 3 Ultra · 550B / A55B","Proveedor: NVIDIA · HTTPS · Uso externo optativo")
                 .child(div().pt_2().text_sm().text_color(rgb(MUTED)).child("Envía solo la pregunta que escribas aquí. Sin historial de chat, archivos ni memoria de SUPER GRAFO."))
                 .child(div().pt_3().text_sm().text_color(rgb(if ready {MINT}else{AMBER}))
-                    .child(if ready {"Configuración detectada; el acceso aún debe verificarse con NVIDIA."} else {"Falta NVIDIA_API_KEY. Configúrala fuera de Boddy y vuelve a abrir la app."})))
+                    .child(if ready {"Configuración detectada; el acceso aún debe verificarse con NVIDIA."} else {"Sin clave NVIDIA activa."})))
+            .child(section("Clave NVIDIA","Solo para esta ventana. No se guarda en archivos ni en SUPER GRAFO.")
+                .child(div().pt_3().flex().gap_2().items_center()
+                    .child(div().flex_1().min_w_0().child(Input::new(&self.teacher_key_input)
+                        .aria_label("Clave NVIDIA").disabled(self.pending)))
+                    .child(Button::new("apply-teacher-key").primary().label("Usar esta clave")
+                        .disabled(self.pending).on_click(cx.listener(|this,_,window,cx|this.set_teacher_key(window,cx))))
+                    .when(self.teacher_key.is_some(), |row| row.child(Button::new("forget-teacher-key")
+                        .outline().label("Quitar clave").disabled(self.pending).on_click(cx.listener(|this,_,window,cx|{
+                            this.teacher_key = None;
+                            this.teacher_key_input = Self::new_teacher_key_input(window,cx);
+                            this.error = None;
+                            this.notice = None;
+                            cx.notify();
+                        }))))))
             .child(div().rounded(px(14.)).border_1().border_color(rgb(LINE)).bg(rgb(PANEL)).p_4().flex().flex_col().gap_3()
                 .child(Textarea::new(&self.teacher_input).appearance(false).disabled(!ready||self.pending))
                 .child(div().flex().justify_between().items_center().gap_2()
@@ -936,6 +977,26 @@ impl Render for Studio {
     }
 }
 
+fn valid_session_key(key: &str) -> bool {
+    key.starts_with("nvapi-") && (12..=256).contains(&key.len())
+        && key.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::valid_session_key;
+
+    #[test]
+    fn session_credential_only_accepts_the_key_not_a_snippet() {
+        let fake = ["nvapi", "ejemplo_1234"].join("-");
+        assert!(valid_session_key(&fake));
+        assert!(!valid_session_key(&format!("api_key = {fake:?}")));
+        assert!(!valid_session_key(&format!("{fake}\n")));
+        assert!(!valid_session_key("nvapi-"));
+        assert!(!valid_session_key(&format!("{fake}{}", "x".repeat(256))));
+    }
+}
+
 pub fn launch() {
     let preview = std::env::args().nth(1);
     application().with_assets(assets::Assets).run(move |cx| {
@@ -957,7 +1018,7 @@ pub fn launch() {
                 cx.new(|cx| {
                     let mut app = Studio::new(window, cx);
                     match preview.as_deref() {
-                        Some("--preview-profesor") => {
+                        Some("--profesor" | "--preview-profesor") => {
                             app.page = Page::Teacher;
                             append_log("profesor vista local");
                         }
