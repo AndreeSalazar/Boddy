@@ -100,3 +100,28 @@ pasan todas las pruebas, genera una cita breve y la propone en
 SUPER GRAFO > Neuronal > Hallazgos. Queda pendiente de revisión, no se
 convierte automáticamente en conocimiento. Los artefactos de la ejecución
 y el comprobante local están excluidos de Git.
+
+## Escuela web de Rust: primera versión
+
+Desde la raíz de Boddy:
+
+    '{"action":"catalogo"}' | .\target\debug\boddy-cli.exe web-rust
+    '{"action":"actualizar","fuente":"cargo-test"}' | .\target\debug\boddy-cli.exe web-rust
+    '{"action":"consultar","fuente":"cargo-test","pregunta":"--offline"}' | .\target\debug\boddy-cli.exe web-rust
+    '{"action":"historial"}' | .\target\debug\boddy-cli.exe web-rust
+
+SUPER GRAFO guarda el HTML completo, comprimido con una huella de contenido
+y un ID de revisión. Indexa el texto principal en FTS5 y entrega como máximo
+seis citas con su URL y ancla cuando existen. Consultar, valorar e historial
+no abren Internet. Solo actualizar hace una petición HTTPS directa y sin
+redirecciones a una de las tres páginas oficiales del catálogo; no envía la
+pregunta ni datos privados al sitio. Límites: 2 MiB por página, 64 revisiones
+por fuente. No abre enlaces, ejecuta scripts, sigue instrucciones de la página
+ni modifica Qwen. Si el HTML cambia, conserva la captura anterior y reconstruye
+el índice de esa fuente; un cambio de HTML no demuestra cambio semántico.
+
+Para indicar si una cita ayudó, envía action valorar con pregunta, revision,
+bloque y util (true/false). La revisión humana afecta al orden de esa misma
+consulta sobre esa revisión; no se copia a documentos actualizados. Esto
+guarda correcciones y modifica la recuperación, no entrena pesos. Tampoco se
+convierte una coincidencia en una afirmación de conocimiento aprobada.

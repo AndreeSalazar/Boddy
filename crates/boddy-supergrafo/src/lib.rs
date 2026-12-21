@@ -135,6 +135,16 @@ pub fn model_summary(root: &Path, path: &Path) -> Result<serde_json::Value, Stri
 }
 
 /// El host elige el modo. No hay herramienta del modelo que pueda escribir aquí.
+pub fn web_rust(root: &Path, request: &serde_json::Value) -> Result<serde_json::Value, String> {
+    let args = request.to_string();
+    if args.len() > 4096 {
+        return Err("Solicitud web demasiado grande".into());
+    }
+    let mut command = Command::new(binary()?);
+    command.arg("--web-rust").arg(root).arg(args);
+    serde_json::from_slice(&read_command(command, root)?).map_err(|e| e.to_string())
+}
+
 pub fn knowledge(
     root: &Path,
     save: bool,
