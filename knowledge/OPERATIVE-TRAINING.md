@@ -82,3 +82,21 @@ en Windows, entra en la carpeta que comunica la CLI y ejecuta:
 
 No hay dependencias. El alcance de Boddy sigue sin permitir ejecución libre
 de código ni usar Qwen para producir programas en esta práctica.
+
+## Práctica 2: saludos con argumentos y una corrección
+
+    cargo run --locked --offline -p boddy-cli -- practica saludo-rust --registrar
+
+Boddy escribe y compila como máximo dos programas formados por planes Rust
+cerrados. Un verificador distinto del plan compara salida y código de salida
+para nombres con tildes, nombres con espacios, ausencia de nombre y entrada
+solo con espacios. La corrección se activa únicamente si el caso sin nombre
+falla después de compilar; no recibe los nombres de prueba. Sin Qwen, código
+libre, intérprete de comandos ni dependencias. No ajusta pesos ni demuestra
+generalización a otros ejercicios.
+
+El informe local conserva los intentos y sus pruebas. Con --registrar, si
+pasan todas las pruebas, genera una cita breve y la propone en
+SUPER GRAFO > Neuronal > Hallazgos. Queda pendiente de revisión, no se
+convierte automáticamente en conocimiento. Los artefactos de la ejecución
+y el comprobante local están excluidos de Git.

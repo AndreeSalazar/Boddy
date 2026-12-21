@@ -11,12 +11,12 @@ const SCOPE: &str = "data/rust-school/operative";
 const GREETING: &str = "Hola mundo\n";
 const RUST_GREETING: &str = "fn main() {\n    println!(\"Hola mundo\");\n}\n";
 
-fn checked(root: &Path, relative: &Path) -> Result<PathBuf, String> {
+pub(super) fn checked(root: &Path, relative: &Path) -> Result<PathBuf, String> {
     boddy_reader::plain_path(root, relative)?;
     Ok(root.join(relative))
 }
 
-fn write_new(path: &Path, bytes: &[u8]) -> Result<(), String> {
+pub(super) fn write_new(path: &Path, bytes: &[u8]) -> Result<(), String> {
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -24,6 +24,20 @@ fn write_new(path: &Path, bytes: &[u8]) -> Result<(), String> {
         .map_err(|e| e.to_string())?;
     file.write_all(bytes).map_err(|e| e.to_string())?;
     file.sync_all().map_err(|e| e.to_string())
+}
+
+pub(super) fn new_run(root: &Path, exercise: &str) -> Result<(String, PathBuf), String> {
+    let nonce = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|e| e.to_string())?
+        .as_nanos();
+    let scope = Path::new(SCOPE);
+    fs::create_dir_all(checked(root, scope)?).map_err(|e| e.to_string())?;
+    let id = format!("{exercise}-{}-{nonce}", std::process::id());
+    let relative = scope.join(&id);
+    let folder = checked(root, &relative)?;
+    fs::create_dir(&folder).map_err(|e| e.to_string())?;
+    Ok((id, relative))
 }
 
 pub fn run(root: &Path, exercise: &str) -> Result<Value, String> {
@@ -37,17 +51,7 @@ pub fn run(root: &Path, exercise: &str) -> Result<Value, String> {
         ),
         _ => return Err("Práctica desconocida: usa hola-mundo u hola-rust".into()),
     };
-    let nonce = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_err(|e| e.to_string())?
-        .as_nanos();
-    let scope = Path::new(SCOPE);
-    fs::create_dir_all(checked(root, scope)?).map_err(|e| e.to_string())?;
-    let id = format!("{exercise}-{}-{nonce}", std::process::id());
-    let relative = scope.join(&id);
-    let folder = checked(root, &relative)?;
-    // La ejecución solo usa una carpeta recién creada. Un destino ocupado falla.
-    fs::create_dir(&folder).map_err(|e| e.to_string())?;
+    let (id, relative) = new_run(root, exercise)?;
     let hello = relative.join(name);
     let path = checked(root, &hello)?;
     write_new(&path, contents.as_bytes())?;

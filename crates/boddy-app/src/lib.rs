@@ -107,6 +107,19 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{result}");
             Ok(())
         }
+        [command, exercise, options @ ..] if command == "practica" && exercise == "saludo-rust" => {
+            let register = match options {
+                [] => false,
+                [flag] if flag == "--registrar" => true,
+                _ => return Err("Uso: practica saludo-rust [--registrar]".into()),
+            };
+            let result = boddy_agent::operative_variant::run(root(), register)?;
+            println!("{result}");
+            if result["state"] != "Completed" {
+                return Err("La práctica no superó todas las pruebas".into());
+            }
+            Ok(())
+        }
         [command, exercise] if command == "practica" => {
             println!("{}", boddy_agent::operative_practice::run(root(), exercise)?);
             Ok(())
@@ -257,7 +270,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         [] => {
-            println!("Boddy — IA personal local\n\nComandos:\n  practica hola-mundo|hola-rust (genera y verifica un archivo de práctica)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
+            println!("Boddy — IA personal local\n\nComandos:\n  practica hola-mundo|hola-rust (genera y verifica un archivo de práctica)\n  practica saludo-rust [--registrar] (compila y prueba dos planes cerrados)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
             Ok(())
         }
         [command] if command == "proposito" => {
