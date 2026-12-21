@@ -46,7 +46,7 @@ impl Services {
             .is_file()
     }
     pub fn call(&self, command: &'static str, payload: &Value) -> Result<Value, String> {
-        if !matches!(command, "chat" | "decision" | "web-rust") {
+        if !matches!(command, "chat" | "decision" | "web-rust" | "profesor") {
             return Err("La interfaz no permite ese comando.".into());
         }
         if !self.cli.is_file() {
@@ -76,7 +76,11 @@ impl Services {
         let err = thread::spawn(move || bounded(stderr));
         let writer = thread::spawn(move || stdin.write_all(&bytes));
         let started = Instant::now();
-        let limit = Duration::from_secs(if command == "chat" { 120 } else { 26 });
+        let limit = Duration::from_secs(match command {
+            "chat" => 120,
+            "profesor" => 46,
+            _ => 26,
+        });
         let status = loop {
             match child.try_wait() {
                 Ok(Some(status)) => break status,

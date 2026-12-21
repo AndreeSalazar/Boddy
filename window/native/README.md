@@ -29,3 +29,33 @@ opacos para mantener contraste. No depende de transparencias del escritorio.
 Una vez compilada, el lanzador habitual boddy-window también la abre. Usa
 cargo run -p boddy-window -- --legacy para forzar la ventana anterior,
 o ejecútala directamente mediante Start-Boddy.ps1.
+
+## Profesor remoto: Nemotron 3 Ultra
+
+La pestaña Profesor es opcional. Usa el [endpoint NVIDIA NIM] para
+nvidia/nemotron-3-ultra-550b-a55b. No sustituye a Qwen y no abre un
+servidor público. Solo sale la pregunta que confirmas como pública, sin
+archivos, historial, herramientas ni memoria de SUPER GRAFO. NVIDIA se
+encarga de la inferencia; la RTX local no carga este modelo.
+
+Genera una clave en [NVIDIA Build]. Desde la raíz de Boddy, en PowerShell
+local (no pegues la clave en el chat):
+
+    $key = Read-Host 'Clave NVIDIA' -AsSecureString
+    $env:NVIDIA_API_KEY = [Net.NetworkCredential]::new('', $key).Password
+    Start-Process .\window\native\target\debug\boddy-native.exe
+    Remove-Item Env:\NVIDIA_API_KEY
+
+El proceso nuevo conserva su entorno. El cierre de la ventana lo descarta.
+La clave no se escribe en el repositorio ni se imprime. La operación no se
+activa sola, no reintenta errores ni incorpora una respuesta a la memoria.
+El texto aparece como borrador sin verificar: revisa la documentación y las
+pruebas antes de compartirlo o usarlo para enseñar a Boddy.
+
+La CLI también permite consultar la configuración sin abrir la red:
+
+    '{"action":"estado"}' | .\target\debug\boddy-cli.exe profesor
+
+[NVIDIA NIM]: https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-ultra-550b-a55b-infer
+[endpoint NVIDIA NIM]: https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-ultra-550b-a55b-infer
+[NVIDIA Build]: https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b

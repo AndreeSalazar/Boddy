@@ -26,6 +26,7 @@ const AMBER: u32 = 0xf1c88c;
 enum Page {
     Chat,
     Web,
+    Teacher,
     System,
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -55,6 +56,9 @@ struct Studio {
     notice: Option<String>,
     chat_input: Entity<TextareaState>,
     web_input: Entity<InputState>,
+    teacher_input: Entity<TextareaState>,
+    teacher_lesson: Option<String>,
+    teacher_cut: bool,
     scroll: ScrollHandle,
     _input_events: Vec<Subscription>,
 }
@@ -68,6 +72,11 @@ impl Studio {
         });
         let web_input =
             cx.new(|cx| InputState::new(window, cx).placeholder("Pregunta sobre Rust o Cargo…"));
+        let teacher_input = cx.new(|cx| {
+            TextareaState::new(window, cx)
+                .placeholder("Ej.: ¿Cómo enseño manejo de errores con Result en Rust?")
+                .auto_grow(2, 6)
+        });
         let events = vec![
             cx.subscribe_in(&chat_input, window, |this, _, e, w, cx| {
                 if let InputEvent::PressEnter { shift: false, .. } = e {
@@ -99,6 +108,9 @@ impl Studio {
             notice: None,
             chat_input,
             web_input,
+            teacher_input,
+            teacher_lesson: None,
+            teacher_cut: false,
             scroll: ScrollHandle::new(),
             _input_events: events,
         }
@@ -383,6 +395,7 @@ impl Studio {
             )
             .child(self.navigation(Page::Chat, "nav-chat", "Conversar", cx))
             .child(self.navigation(Page::Web, "nav-web", "Escuela web", cx))
+            .child(self.navigation(Page::Teacher, "nav-teacher", "Profesor", cx))
             .child(self.navigation(Page::System, "nav-system", "Ajustes", cx))
             .child(div().flex_1())
             .child(
@@ -741,6 +754,76 @@ impl Studio {
                     .children(cards),
             )
     }
+    fn teacher_ready(&self) -> bool {
+        self.cli && std::env::var_os("NVIDIA_API_KEY").is_some_and(|v| !v.is_empty())
+    }
+    fn send_teacher(&mut self, cx: &mut Context<Self>) {
+        if self.pending || !self.teacher_ready() {
+            return;
+        }
+        let q = self.teacher_input.read(cx).value().trim().to_string();
+        if q.is_empty() || q.len() > 1600 {
+            self.error = Some("Escribe una pregunta pública de hasta 1600 bytes.".into());
+            cx.notify();
+            return;
+        }
+        self.pending = true;
+        self.error = None;
+        self.notice = None;
+        self.teacher_lesson = None;
+        self.teacher_cut = false;
+        cx.notify();
+        let services = self.services.clone();
+        let task = cx.background_executor().spawn(async move {
+            services.call(
+                "profesor",
+                &json!({"action":"consultar","publico":true,"pregunta":q}),
+            )
+        });
+        cx.spawn(async move |weak, cx| {
+            let result = task.await;
+            let _ = weak.update(cx, |this, cx| {
+                this.pending = false;
+                match result {
+                    Ok(v) => {
+                        this.teacher_lesson = v["content"].as_str().map(str::to_owned);
+                        this.teacher_cut = v["finish_reason"] == "length";
+                        append_log("profesor borrador");
+                    }
+                    Err(e) => {
+                        this.error = Some(e);
+                        append_log("profesor error");
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+    fn teacher(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let ready = self.teacher_ready();
+        div().id("teacher-scroll").overflow_y_scroll().flex_1().min_h_0().px_7().pb_6().flex().flex_col().gap_4()
+            .child(section("Nemotron 3 Ultra · 550B / A55B","Proveedor: NVIDIA · HTTPS · Uso externo optativo")
+                .child(div().pt_2().text_sm().text_color(rgb(MUTED)).child("Envía solo la pregunta que escribas aquí. Sin historial de chat, archivos ni memoria de SUPER GRAFO."))
+                .child(div().pt_3().text_sm().text_color(rgb(if ready {MINT}else{AMBER}))
+                    .child(if ready {"Configuración detectada; el acceso aún debe verificarse con NVIDIA."} else {"Falta NVIDIA_API_KEY. Configúrala fuera de Boddy y vuelve a abrir la app."})))
+            .child(div().rounded(px(14.)).border_1().border_color(rgb(LINE)).bg(rgb(PANEL)).p_4().flex().flex_col().gap_3()
+                .child(Textarea::new(&self.teacher_input).appearance(false).disabled(!ready||self.pending))
+                .child(div().flex().justify_between().items_center().gap_2()
+                    .child(div().text_xs().text_color(rgb(MUTED)).child("Solo material público. El resultado es un borrador."))
+                    .child(Button::new("ask-nvidia").primary().label(if self.pending{"Consultando NVIDIA…"}else{"Enviar pregunta pública a NVIDIA"})
+                        .disabled(!ready||self.pending).on_click(cx.listener(|this,_,_,cx|this.send_teacher(cx))))))
+            .when_some(self.teacher_lesson.clone(),|base,text|{
+                let copy=text.clone();
+                base.child(section("Lección propuesta · sin verificar",text)
+                    .when(self.teacher_cut,|c|c.child(div().text_sm().text_color(rgb(AMBER)).child("La respuesta alcanzó el límite de salida.")))
+                    .child(div().pt_3().child(Button::new("copy-teacher").outline().label("Copiar borrador")
+                        .on_click(cx.listener(move|this,_,_,cx|{
+                            cx.write_to_clipboard(ClipboardItem::new_string(copy.clone()));
+                            this.notice=Some("Borrador copiado; no se guardó en la memoria.".into());cx.notify();
+                        })))))
+            })
+    }
     fn settings(&self, cx: &mut Context<Self>) -> impl IntoElement {
         div().id("settings-scroll").overflow_y_scroll().flex_1().min_h_0().px_7().pb_6().flex().flex_col().gap_4()
             .child(section("Dependencias locales", format!("Boddy CLI: {} · SUPER GRAFO: {}",
@@ -782,6 +865,10 @@ impl Render for Studio {
                 "Escuela web",
                 "Documentación oficial, guardada en SUPER GRAFO. Sin red ni Qwen al consultar.",
             ),
+            Page::Teacher => (
+                "Profesor externo",
+                "Pide una lección a Nemotron sin cambiar el motor local.",
+            ),
             Page::System => (
                 "Ajustes",
                 "Controla las dependencias y qué se ejecuta en tu PC.",
@@ -790,6 +877,7 @@ impl Render for Studio {
         let content = match self.page {
             Page::Chat => self.chat(cx).into_any_element(),
             Page::Web => self.school(cx).into_any_element(),
+            Page::Teacher => self.teacher(cx).into_any_element(),
             Page::System => self.settings(cx).into_any_element(),
         };
         div()
@@ -869,6 +957,10 @@ pub fn launch() {
                 cx.new(|cx| {
                     let mut app = Studio::new(window, cx);
                     match preview.as_deref() {
+                        Some("--preview-profesor") => {
+                            app.page = Page::Teacher;
+                            append_log("profesor vista local");
+                        }
                         Some("--preview-web") => {
                             app.query_web("¿Cómo compilo las pruebas sin ejecutarlas?".into(), cx)
                         }
