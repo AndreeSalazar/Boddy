@@ -69,3 +69,29 @@ canon automáticamente en toda una saga.
 La simulación es cualitativa y contrafactual: no emplea un LLM, no predice
 psicología ni inventa diálogo y no modifica el canon. Los planes, etiquetas y
 referencias los proporciona el autor.
+
+## Auditar una historia larga por escenas
+
+Desde Boddy, envía una escaleta JSON propia:
+
+    Get-Content -Raw -Encoding utf8 .\data\private\mi-arco.json |
+        .\target\debug\boddy-cli.exe guion --arco
+
+El objeto declara `titulo`, `meta_palabras`, `hilos`, `escenas` en orden y,
+opcionalmente, `escena_objetivo`. Cada escena tiene `id`, `titulo`, `foco`,
+`objetivo`, `estado` (`planeada`, `borrador` o `aprobada`), `depende_de`
+y `movimientos`. Un movimiento vincula un hilo a `siembra`, `eco` o
+`resolucion`. El auditor marca pagos sin preparación, ecos fuera de orden y
+dependencias futuras o desconocidas. Cada ficha puede aportar un fragmento
+`evidencia`: solo entra a la proyección de canon si el autor la marcó
+`aprobada`, la evidencia existe y las dependencias ya se aprobaron.
+
+Para la escena objetivo, devuelve solo las dependencias anteriores,
+explícitas y aprobadas, sin texto de borradores ni de escenas futuras.
+Un cierre planeado nunca cierra el hilo en la proyección de canon. La
+aprobación viene del archivo del autor, no se autentica ni se deduce del texto,
+y el comando es de solo lectura.
+
+Límite: 400 fichas, 128 hilos y 256 KiB por arco. No carga ni redacta un
+manuscrito completo. La prueba sintética de Windows rastreó un hilo de la
+ficha 1 a la 250; valida continuidad estructural, no calidad literaria.
