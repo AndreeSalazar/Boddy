@@ -5,10 +5,11 @@ use std::path::Path;
 pub fn respond(
     root: &Path,
     request: &Value,
+    extra: Option<&str>,
     generate: impl FnOnce(&Value, Option<&str>) -> Result<Value, String>,
 ) -> Result<Value, String> {
     match request.get("use_library") {
-        None | Some(Value::Bool(false)) => return generate(request, None),
+        None | Some(Value::Bool(false)) => return generate(request, extra),
         Some(Value::Bool(true)) => {}
         Some(_) => return Err("use_library debe ser booleano".into()),
     }
@@ -50,10 +51,17 @@ pub fn respond(
     let refs = packet["references"]
         .as_array()
         .ok_or("Faltan referencias documentales")?;
-    let mut response = if refs.is_empty() {
+    let mut response = if refs.is_empty() && extra.is_none() {
         boddy_inference::chat_without_library_match(request)?
     } else {
-        generate(request, Some(context))?
+        let combinado = match extra {
+            Some(extra) => format!(
+                "{context}
+{extra}"
+            ),
+            None => context.to_string(),
+        };
+        generate(request, Some(&combinado))?
     };
     let sources: Vec<_> = refs
         .iter()
@@ -83,6 +91,7 @@ mod tests {
         let reply = respond(
             Path::new("ruta-inexistente-boddy"),
             &json!({"use_library":false,"library_scope":"private","library_context":"no confiable"}),
+            None,
             |_, context| {
                 assert!(context.is_none());
                 Ok(json!({"content":"chat normal"}))
@@ -122,6 +131,7 @@ mod tests {
         let found = respond(
             &root,
             &ask("¿Por qué usamos QEMU en BMO?"),
+            None,
             |_, context| {
                 let context = context.unwrap();
                 assert!(context.contains("QEMU permite repetir pruebas"));
@@ -130,13 +140,14 @@ mod tests {
             },
         )
         .unwrap();
-        let absent = respond(&root, &ask("¿Ultramarino?"), |_, _| {
+        let absent = respond(&root, &ask("¿Ultramarino?"), None, |_, _| {
             panic!("una búsqueda vacía no llama al motor")
         })
         .unwrap();
         let invalid = respond(
             &root,
             &json!({"use_library":true,"library_scope":"../otro"}),
+            None,
             |_, _| panic!("el scope no acepta rutas"),
         );
         fs::remove_dir_all(&root).unwrap();

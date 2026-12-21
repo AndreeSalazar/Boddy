@@ -66,6 +66,10 @@ pub(crate) fn post(route: &str, request: &Value) -> Result<Value, String> {
     )
 }
 
+pub(crate) fn models() -> Result<Value, String> {
+    send("GET", "/v1/models", &[])
+}
+
 pub(crate) fn props() -> Result<Value, String> {
     send("GET", "/props", &[])
 }

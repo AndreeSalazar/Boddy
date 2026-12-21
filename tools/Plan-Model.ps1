@@ -1,19 +1,19 @@
 ﻿param(
+    [string]$Modelo='qwen2.5-coder-7b',
     [ValidateSet('Auto','4K')][string]$Perfil = 'Auto',
     [ValidateRange(-1,262144)][int]$VramLibreMiB = -1
 )
 $ErrorActionPreference='Stop'
 $proyecto=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$modelo=Join-Path $proyecto 'models\qwen2.5-coder-7b-instruct-q4_k_m.gguf'
+$elegido=& (Join-Path $PSScriptRoot 'Resolve-Model.ps1') -Modelo $Modelo
+$modelo=$elegido.file
 $grafo=if($env:BODDY_SG_BIN){$env:BODDY_SG_BIN}else{Join-Path (Split-Path -Parent $proyecto) 'SUPER GRAFO\ultra-carpetas\target\release\ultra-carpetas.exe'}
 if(-not (Test-Path -LiteralPath $grafo -PathType Leaf)){throw 'Falta el binario de SUPER GRAFO con Inspector GGUF. Define BODDY_SG_BIN.'}
 if(-not (Test-Path -LiteralPath $modelo -PathType Leaf)){throw 'Falta el GGUF local.'}
-$bloqueo=Get-Content -LiteralPath (Join-Path $proyecto 'models.lock.json') -Raw | ConvertFrom-Json
-if((Get-Item -LiteralPath $modelo).Length -ne $bloqueo.model_size){throw 'El tamaño del GGUF no coincide con el modelo fijado.'}
-$salida=& $grafo --gguf $modelo
+$salida=& $grafo --gguf-resumen $modelo
 if($LASTEXITCODE -ne 0){throw 'SUPER GRAFO no pudo abrir la tabla GGUF. Actualiza su ejecutable; no se inició el motor.'}
 $m=$salida|ConvertFrom-Json
-if($m.arquitectura -ne 'qwen2' -or $m.bytes_archivo -ne $bloqueo.model_size){throw 'Este plan solo admite el modelo Qwen2 fijado.'}
+if($m.arquitectura -ne 'qwen2' -or $m.bytes_archivo -ne $elegido.bytes){throw 'El plan solo admite GGUF registrados de arquitectura Qwen2.'}
 $mt=$m.metadatos
 $bloques=[long]$mt.'qwen2.block_count'
 $cabezas=[long]$mt.'qwen2.attention.head_count'
@@ -40,7 +40,7 @@ foreach($n in $opciones){
     $kvMiB=[int][Math]::Ceiling(($bloques*$kv*($k+$v)*2.0*$n)/1MB)
     $estimado=$pesosMiB+$kvMiB+$bufferMiB
     if($VramLibreMiB -ge $estimado+$reservaMiB){
-        return [pscustomobject]@{perfil=('gpu-'+($n/1024)+'k');contexto=$n;capas_gpu=99;bloques=$bloques;tensores=@($m.tensores).Count;tabla_bytes=$m.inicio_pesos;
+        return [pscustomobject]@{perfil=('gpu-'+($n/1024)+'k');contexto=$n;capas_gpu=99;bloques=$bloques;tensores=$m.tensores;tabla_bytes=$m.inicio_pesos;
             pesos_mib=$pesosMiB;kv_mib=$kvMiB;buffers_estimados_mib=$bufferMiB;reserva_mib=$reservaMiB;vram_libre_mib=$VramLibreMiB;vram_estimada_mib=$estimado;simulado=$simulado}
     }
 }

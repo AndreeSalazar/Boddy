@@ -1,5 +1,9 @@
 mod chat_library;
 mod repo_qa;
+mod model_catalog;
+mod knowledge_chat;
+mod knowledge_flow;
+mod knowledge_queue;
 
 use boddy_catalog as catalog;
 use boddy_supergrafo as graph;
@@ -103,6 +107,35 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{result}");
             Ok(())
         }
+        [command] if command == "decision" => {
+            let mut input = String::new();
+            io::stdin().take(4097).read_to_string(&mut input).map_err(|e| e.to_string())?;
+            if input.len() > 4096 {
+                return Err("Petición de decisión demasiado grande".into());
+            }
+            let request = serde_json::from_str(&input).map_err(|e| e.to_string())?;
+            println!("{}", knowledge_chat::decidir(root(), &request)?);
+            Ok(())
+        }
+        [command] if command == "conocimiento" => {
+            let mut input = String::new();
+            io::stdin().take(8193).read_to_string(&mut input).map_err(|e|e.to_string())?;
+            if input.len()>8192 {return Err("Petición de conocimiento demasiado grande".into());}
+            let r:serde_json::Value=serde_json::from_str(&input).map_err(|e|e.to_string())?;
+            let save=match r["action"].as_str() {Some("guardar")=>true,Some("consultar")=>false,_=>return Err("Acción: guardar o consultar".into())};
+            let out=boddy_supergrafo::knowledge(root(),save,&r)?;
+            println!("{out}");
+            Ok(())
+        }
+        [command] if command == "catalogo-modelos" => {
+            let mut input = String::new();
+            io::stdin().take(4097).read_to_string(&mut input).map_err(|e|e.to_string())?;
+            if input.len()>4096 { return Err("Petición de catálogo demasiado grande".into()); }
+            let request=if input.trim().is_empty(){serde_json::json!({})}
+                else{serde_json::from_str(&input).map_err(|e|e.to_string())?};
+            println!("{}",model_catalog::run(root(),&request)?);
+            Ok(())
+        }
         [command, target] if command == "repo-qa" => {
             let mut input = String::new();
             io::stdin().take(4097).read_to_string(&mut input).map_err(|e|e.to_string())?;
@@ -163,8 +196,16 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 None => false,
                 Some(v) => v.as_bool().ok_or("graph_guided debe ser booleano")?,
             };
+            let queue_findings=match request.get("queue_findings") {
+                None=>false,
+                Some(v)=>v.as_bool().ok_or("queue_findings debe ser booleano")?,
+            };
             let mut response =
                 boddy_agent::investigate_with_graph(root(), objective, repairs, graph_guided)?;
+            if queue_findings {
+                let queue=knowledge_queue::encolar(root(),&response["task"]);
+                response["hallazgos"]=queue;
+            }
             response["usage"] = serde_json::json!({"prompt_tokens":response["task"]["usage"]["prompt_tokens"],"completion_tokens":response["task"]["usage"]["completion_tokens"],"prompt_tokens_details":{"cached_tokens":response["task"]["usage"]["cached_tokens"]}});
             response["elapsed_ms"] = serde_json::json!(started.elapsed().as_millis());
             response["gpu"] = boddy_telemetry::snapshot();
@@ -191,17 +232,28 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 request["graph_context"] =
                     serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
             }
+            let mut flujo=knowledge_flow::Flujo::iniciar(root(),&request);
+            let conocimiento=knowledge_chat::consultar(root(),&request)?;
+            if let Some(c)=&conocimiento { flujo.evidencias(&c.metadata); }
+            let extra=conocimiento.as_ref().and_then(|c|c.texto.as_deref());
+            let solo_conocimiento=conocimiento.is_some() && request["use_library"].as_bool()!=Some(true);
             let mut response =
-                chat_library::respond(root(), &request, |request, context| match context {
-                    Some(context) => boddy_inference::chat_with_library(request, context),
+                chat_library::respond(root(), &request, extra, |request, context| match context {
+                    Some(context) => {
+                        flujo.modelo();
+                        boddy_inference::chat_with_library(request, context)
+                    }
+                    None if solo_conocimiento => boddy_inference::chat_without_library_match(request),
                     None => boddy_inference::chat(request),
                 })?;
+            if let Some(c)=conocimiento { response["knowledge"]=c.metadata; }
+            flujo.finalizado(&response);
             response["gpu"] = boddy_telemetry::snapshot();
             println!("{response}");
             Ok(())
         }
         [] => {
-            println!("Boddy — IA personal local\n\nComandos:\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
+            println!("Boddy — IA personal local\n\nComandos:\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
             Ok(())
         }
         [command] if command == "proposito" => {

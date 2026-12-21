@@ -115,6 +115,40 @@ La capacidad real del motor se consulta antes de preparar el chat; si
 pides 8K con el perfil de 4K, Boddy aplica el presupuesto menor.
 El lanzador no reinicia una instancia que ya esté atendiendo.
 
+## Catálogo de modelos locales
+
+La CLI muestra el inventario acotado de GGUF y checkpoints propios:
+
+    '{"action":"list"}' | .\target\debug\boddy-cli.exe catalogo-modelos
+
+SUPER GRAFO entrega un resumen binario estructurado mediante su CLI
+--gguf-resumen; Boddy no lleva el tensor ni el archivo al prompt.
+Un GGUF descubierto pero no registrado queda como solo_inventario.
+Tiny conserva su modo educativo de continuación ASCII por CPU y no se
+anuncia como chat, investigación o sustituto adecuado del LLM.
+
+    '{"action":"continue","id":"tiny-<id>","prefix":"Boddy","max_tokens":24}' | .\target\debug\boddy-cli.exe catalogo-modelos
+
+El modelo distribuido se fija en models.lock.json. Otros archivos GGUF
+Qwen2 se pueden registrar explícitamente en models/registered.json,
+ignorado por Git. Schema 1 contiene models: cada entrada especifica id
+local, file (nombre sin ruta dentro de models), bytes y sha256 de una
+fuente de confianza. No se registran descargas ni se declara compatibilidad
+por extensión. El lanzador comprueba la huella de los modelos añadidos
+y el perfil de memoria antes de abrirlos. Otras arquitecturas pueden
+figurar en el inventario, sin activar la inferencia con este perfil.
+
+    .\tools\Stop-Model.ps1
+    .\tools\Start-Model.ps1 -Modelo <id-registrado>
+
+Si mantienes abierta la ventana de chat, cambiar el servidor no borra lo
+que ya estaba en su historial. La Biblioteca es independiente del motor.
+En JSON, model_id es una selección esperada: el host rechaza discrepancias
+con el modelo activo; no arranca un proceso a partir de un mensaje de chat.
+Las respuestas identifican el modelo devuelto por el servidor local.
+El contrato de inferencia separa identidad, capacidad, conteo y generación
+de la aplicación. Se mantiene un solo servidor local a la vez.
+
 ## Arquitectura
 
 Veinte crates: contratos, misión, permisos, controlador, catálogo, biblioteca, SUPER GRAFO,

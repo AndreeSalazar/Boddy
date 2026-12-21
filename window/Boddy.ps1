@@ -1,4 +1,4 @@
-param([switch]$SmokeTest, [switch]$ResearchSmokeTest, [switch]$WorkbenchSmokeTest, [switch]$LabSmokeTest, [switch]$AttentionSmokeTest, [switch]$RustSchoolSmokeTest, [switch]$LibrarySmokeTest, [string]$PreviewPath, [string]$EngineStatus)
+﻿param([switch]$SoloDecision, [switch]$DecisionSmokeTest, [switch]$SmokeTest, [switch]$ResearchSmokeTest, [switch]$WorkbenchSmokeTest, [switch]$LabSmokeTest, [switch]$AttentionSmokeTest, [switch]$RustSchoolSmokeTest, [switch]$LibrarySmokeTest, [switch]$KnowledgeSmokeTest, [string]$PreviewPath, [string]$EngineStatus)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -69,7 +69,7 @@ $send.BackColor = [Drawing.ColorTranslator]::FromHtml('#80DDC7')
 $send.ForeColor = [Drawing.ColorTranslator]::FromHtml('#14251F')
 $inputPanel.Controls.AddRange(@($prompt, $send))
 $status = New-Object Windows.Forms.Label
-$status.Text = 'Modelo local: Qwen2.5-Coder 7B | Enter para enviar; Shift+Enter para nueva linea'
+$status.Text = 'Modelo local | Enter para enviar; Shift+Enter para nueva linea'
 if($EngineStatus){$status.Text=$EngineStatus}
 $status.Font = New-Object Drawing.Font('Segoe UI', 9)
 $status.ForeColor = [Drawing.Color]::Silver
@@ -96,10 +96,21 @@ $useGraph = New-Object Windows.Forms.CheckBox
 $useGraph.Text = 'Mapa de Boddy'
 $useGraph.SetBounds(650, 112, 210, 30)
 $hint = New-Object Windows.Forms.Label
-$hint.Text = 'Tokens: el host recorta turnos antiguos para respetar el presupuesto. El mapa aporta solo cifras.'
+$hint.Text = 'Chat o consulta local.'
 $hint.ForeColor = [Drawing.Color]::Silver
 $hint.Font = New-Object Drawing.Font('Segoe UI', 9)
-$hint.SetBounds(32, 152, 565, 30)
+$hint.SetBounds(32, 152, 215, 30)
+$decision = New-Object Windows.Forms.CheckBox
+$decision.Text = 'Decisión local (CPU)'
+$decision.SetBounds(248, 148, 155, 30)
+$decision.Checked = $SoloDecision.IsPresent -or $DecisionSmokeTest.IsPresent
+$knowledge = New-Object Windows.Forms.CheckBox
+$knowledge.Text = 'Conocimiento vigente'
+$knowledge.SetBounds(405, 148, 190, 30)
+$queueFindings = New-Object Windows.Forms.CheckBox
+$queueFindings.Text = 'Proponer hallazgos'
+$queueFindings.SetBounds(405, 148, 190, 30)
+$queueFindings.Visible = $false
 $research = New-Object Windows.Forms.CheckBox
 $research.Text = 'Investigar proyecto (lectura)'
 $research.SetBounds(600, 148, 270, 30)
@@ -115,12 +126,16 @@ $gpuStats.ForeColor = [Drawing.Color]::Silver
 $gpuStats.Font = New-Object Drawing.Font('Segoe UI', 9)
 $gpuStats.SetBounds(32, 760, 835, 24)
 $gpuStats.Anchor = 'Bottom,Left,Right'
-$form.Controls.AddRange(@($contextLabel,$contextBudget,$responseLabel,$responseBudget,$useGraph,$hint,$tokenStats,$gpuStats,$research))
+$form.Controls.AddRange(@($contextLabel,$contextBudget,$responseLabel,$responseBudget,$useGraph,$hint,$tokenStats,$gpuStats,$research,$knowledge,$queueFindings,$decision))
 $research.Add_CheckedChanged({
+    $queueFindings.Visible = $research.Checked
+    $knowledge.Visible = -not $research.Checked
+    $decision.Visible = -not $research.Checked
     $contextBudget.Enabled = -not $research.Checked
     $responseBudget.Enabled = -not $research.Checked
     $useGraph.Enabled = -not $research.Checked
-    $hint.Text = if ($research.Checked) { 'Lectura: hasta 3 archivos, 4 llamadas al modelo y 1 correccion; objetivo de hasta 800 caracteres.' } else { 'Tokens: recorte por presupuesto. El mapa aporta solo cifras.' }
+    $knowledge.Enabled = -not $research.Checked
+    $hint.Text = if ($research.Checked) { 'Lectura: hasta 3 archivos.' } else { 'Chat o consulta local.' }
 })
 $timer = New-Object Windows.Forms.Timer
 $timer.Interval = 80
@@ -141,6 +156,7 @@ function Reset-Request {
     $contextBudget.Enabled = -not $research.Checked
     $responseBudget.Enabled = -not $research.Checked
     $useGraph.Enabled = -not $research.Checked
+    $knowledge.Enabled = -not $research.Checked
     $send.Text = 'Enviar'
     if(Get-Command Update-ModelControls -ErrorAction SilentlyContinue){Update-ModelControls}
     $prompt.Focus() | Out-Null
@@ -158,22 +174,24 @@ $send.Add_Click({
     if (-not $text) { return }
     $tiny=$chatModels.SelectedItem.id -ne 'qwen-local'
     if($script:wbProcess -and $script:wbCommand -eq 'entrenar') { $status.Text='Espera a que termine el entrenamiento GPU.'; return }
-    $script:requestMode = if ($tiny) { 'modelo' } elseif ($research.Checked) { 'investigar' } else { 'chat' }
+    $script:requestMode = if ($decision.Checked -and -not $research.Checked) { 'decision' } elseif ($tiny) { 'modelo' } elseif ($research.Checked) { 'investigar' } else { 'chat' }
     try {
         if (-not (Test-Path -LiteralPath $binary)) { throw 'Ejecuta primero window/Start-Boddy.ps1.' }
-        if ($tiny) {
+        if ($script:requestMode -eq 'decision') {
+            $payload = @{pregunta=$text} | ConvertTo-Json -Compress
+        } elseif ($tiny) {
             if($text.Length -gt 256 -or [int]$responseBudget.SelectedItem -gt 256){throw 'Tiny admite un prefijo ASCII y salida de hasta 256 caracteres.'}
             $payload=@{action='generate';id=$chatModels.SelectedItem.id;prefix=$text;max_tokens=[int]$responseBudget.SelectedItem} | ConvertTo-Json -Compress
         } elseif ($research.Checked) {
             if ($text.Length -gt 800) { throw 'El objetivo de lectura admite hasta 800 caracteres.' }
-            $payload = @{objective=$text} | ConvertTo-Json -Compress
+            $payload = @{objective=$text;queue_findings=$queueFindings.Checked} | ConvertTo-Json -Compress
         } else {
         # Limites de transporte adicionales; el host calcula el presupuesto real en tokens.
         if ($script:history.Count -ge 24 -or (($script:history | ForEach-Object { $_.content.Length } | Measure-Object -Sum).Sum + $text.Length) -gt 16000) {
             throw 'El historial supera el limite de transporte. Inicia un nuevo chat o acorta el mensaje.'
         }
         $script:history.Add(@{role='user';content=$text})
-        $payload = @{messages=@($script:history.ToArray()); context_tokens=[int]$contextBudget.SelectedItem; max_tokens=[int]$responseBudget.SelectedItem; use_graph=$useGraph.Checked} | ConvertTo-Json -Depth 8 -Compress
+        $payload = @{messages=@($script:history.ToArray()); context_tokens=[int]$contextBudget.SelectedItem; max_tokens=[int]$responseBudget.SelectedItem; use_graph=$useGraph.Checked; use_knowledge=$knowledge.Checked} | ConvertTo-Json -Depth 8 -Compress
         }
         $info = New-Object Diagnostics.ProcessStartInfo
         $info.FileName = $binary
@@ -245,10 +263,25 @@ $timer.Add_Tick({
                 $gpuStats.Text = "GPU total: {0:N2} / {1:N2} GiB | Uso {2}% | Muestra al responder; incluye escritorio, no es pico" -f ([double]$reply.gpu.used_mib/1024),([double]$reply.gpu.total_mib/1024),$reply.gpu.utilization_percent
             } else { $gpuStats.Text = 'GPU: lectura no disponible. No se supone un consumo de cero.' }
             $status.Text = 'Contexto {0}/{1} tokens | Limite configurado del motor: {2} | Mapa: {3}' -f $contextDisplay,$reply.budget.context_tokens,$reply.budget.server_capacity,$reply.graph_context_used
+            if($reply.knowledge) {
+                $validas = @($reply.knowledge.fuentes | ForEach-Object { "$($_.ruta):$($_.linea) [$($_.id)]" })
+                if($validas.Count) { Add-ChatText 'Fuentes de conocimiento' ($validas -join [Environment]::NewLine) }
+                if(@($reply.knowledge.revisar).Count) { $status.Text += ' | Hay notas por revisar' }
+            }
             if ($reply.finish_reason -eq 'length') { $status.Text += ' | Respuesta cortada por limite' }
             if ($script:requestMode -eq 'investigar') {
+                if($reply.hallazgos){
+                    $n=@($reply.hallazgos.pendientes_nuevos).Count
+                    $e=@($reply.hallazgos.errores).Count
+                    Add-ChatText 'Hallazgos' ("Nuevos para revisar en SUPER GRAFO: "+$n+" | Duplicados: "+$reply.hallazgos.duplicados+" | No guardados: "+$e)
+                }
                 $status.Text = 'Tarea: {0} | Modelo: {1}/4 | Herramientas: {2}/6 | Correcciones: {3}/1' -f $reply.task.state,$reply.task.model_calls,$reply.task.tool_calls,$reply.task.repairs_used
                 $tokenStats.Text = "Investigacion: entrada $inputTokens, salida $outputTokens, cache $cachedTokens | {0:N1} s`nAcumulado de esta ventana: entrada {1}, salida {2}, cache {3}" -f ([double]$reply.elapsed_ms/1000),$script:totalInput,$script:totalOutput,$script:totalCached
+            }
+            if($script:requestMode -eq 'decision'){
+                $status.Text='Decisión local: '+$reply.decision.estado
+                $tokenStats.Text='Consulta de evidencia: 0 tokens de LLM.'
+                $gpuStats.Text='Esta consulta no llamó al motor ni usó inferencia GPU.'
             }
             if($script:requestMode -eq 'modelo'){
                 $status.Text='Tiny: '+$reply.id+' | Continuacion de caracteres; no es respuesta a instrucciones'
@@ -423,6 +456,28 @@ if($LibrarySmokeTest){
     if ($script:history.Count -ne 0) { throw 'La investigacion altero el historial del chat.' }
     'Investigacion en ventana: '+$status.Text
     $form.Close(); $form.Dispose()
+} elseif ($DecisionSmokeTest) {
+    $form.Opacity=0; $form.Show()
+    $prompt.Text='reposo VRAM 120 segundos'
+    $send.PerformClick()
+    $deadline=[DateTime]::UtcNow.AddSeconds(30)
+    while($script:active -and [DateTime]::UtcNow -lt $deadline){[Windows.Forms.Application]::DoEvents();Start-Sleep -Milliseconds 30}
+    if($script:requestMode -ne 'decision' -or $status.Text -notmatch 'fichas_vigentes' -or
+        $transcript.Text -notmatch 'boddy-reposo-120s' -or $script:history.Count -ne 0 -or
+        $script:totalInput -ne 0 -or $script:totalOutput -ne 0){throw ('Fallo decisión local: '+$transcript.Text+' | '+$status.Text)}
+    'Decisión local en ventana: ficha, cita y cero tokens, sin cambiar historial.'
+    $form.Close();$form.Dispose()
+} elseif ($KnowledgeSmokeTest) {
+    $form.Opacity=0; $form.Show()
+    $knowledge.Checked=$true
+    $responseBudget.SelectedItem='64'
+    $prompt.Text='¿Tras cuántos segundos de inactividad entra en reposo el motor de Boddy? Responde breve.'
+    $send.PerformClick()
+    $deadline=[DateTime]::UtcNow.AddSeconds(45)
+    while($script:active -and [DateTime]::UtcNow -lt $deadline){[Windows.Forms.Application]::DoEvents();Start-Sleep -Milliseconds 30}
+    if($script:lastReply -notmatch '120' -or $transcript.Text -notmatch 'boddy-reposo-120s'){throw ('No se mostró la respuesta con su fuente: '+$transcript.Text)}
+    'Conocimiento en ventana: nota y fuente visibles.'
+    $form.Close();$form.Dispose()
 } elseif ($SmokeTest) {
     $form.Opacity = 0
     $form.Show()

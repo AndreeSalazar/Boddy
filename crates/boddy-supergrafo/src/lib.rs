@@ -92,7 +92,7 @@ fn invoke(root: &Path, name: &str, args: Option<&str>) -> Result<Vec<u8>, String
     run(root, name, args, false)
 }
 
-fn run(root: &Path, name: &str, args: Option<&str>, externo: bool) -> Result<Vec<u8>, String> {
+fn binary() -> Result<std::path::PathBuf, String> {
     let binary = match std::env::var_os("BODDY_SG_BIN") {
         Some(path) => path.into(),
         None => Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -108,7 +108,11 @@ fn run(root: &Path, name: &str, args: Option<&str>, externo: bool) -> Result<Vec
             "No se encontró SUPER GRAFO. Define BODDY_SG_BIN con la ruta del ejecutable".into(),
         );
     }
-    let mut command = Command::new(binary);
+    Ok(binary)
+}
+
+fn run(root: &Path, name: &str, args: Option<&str>, externo: bool) -> Result<Vec<u8>, String> {
+    let mut command = Command::new(binary()?);
     command.arg("--consulta").arg(name).arg(root);
     if externo {
         command
@@ -120,6 +124,71 @@ fn run(root: &Path, name: &str, args: Option<&str>, externo: bool) -> Result<Vec
     if let Some(args) = args {
         command.arg(args);
     }
+    read_command(command, root)
+}
+
+/// Inspección local sobre una ruta ya autorizada por el host.
+pub fn model_summary(root: &Path, path: &Path) -> Result<serde_json::Value, String> {
+    let mut command = Command::new(binary()?);
+    command.arg("--gguf-resumen").arg(path);
+    serde_json::from_slice(&read_command(command, root)?).map_err(|e| e.to_string())
+}
+
+/// El host elige el modo. No hay herramienta del modelo que pueda escribir aquí.
+pub fn knowledge(
+    root: &Path,
+    save: bool,
+    request: &serde_json::Value,
+) -> Result<serde_json::Value, String> {
+    let args = request.to_string();
+    if args.len() > 8192 {
+        return Err("Solicitud de conocimiento demasiado grande".into());
+    }
+    let mut command = Command::new(binary()?);
+    command
+        .arg(if save {
+            "--guardar-conocimiento"
+        } else {
+            "--conocimiento"
+        })
+        .arg(root)
+        .arg(args);
+    serde_json::from_slice(&read_command(command, root)?).map_err(|e| e.to_string())
+}
+
+/// Solo puede proponer: aprobar o descartar queda en la interfaz local de SUPER GRAFO.
+pub fn review_findings(
+    root: &Path,
+    request: &serde_json::Value,
+) -> Result<serde_json::Value, String> {
+    let args = request.to_string();
+    if request["action"] != "proponer" || args.len() > 4096 {
+        return Err("Boddy solo envía una propuesta acotada".into());
+    }
+    let mut command = Command::new(binary()?);
+    command.arg("--hallazgos").arg(root).arg(args);
+    serde_json::from_slice(&read_command(command, root)?).map_err(|e| e.to_string())
+}
+
+pub fn pulse(root: &Path, request: &serde_json::Value) -> Result<(), String> {
+    let args = request.to_string();
+    if args.len() > 1024 {
+        return Err("Pulso demasiado grande".into());
+    }
+    let mut command = Command::new(binary()?);
+    command.arg("--pulso-boddy").arg(root).arg(args);
+    read_command_with_timeout(command, root, Duration::from_millis(700)).map(|_| ())
+}
+
+fn read_command(command: Command, root: &Path) -> Result<Vec<u8>, String> {
+    read_command_with_timeout(command, root, TIME_LIMIT)
+}
+
+fn read_command_with_timeout(
+    mut command: Command,
+    root: &Path,
+    max: Duration,
+) -> Result<Vec<u8>, String> {
     let mut child = command
         .current_dir(root)
         .stdin(Stdio::null())
@@ -155,8 +224,8 @@ fn run(root: &Path, name: &str, args: Option<&str>, externo: bool) -> Result<Vec
                 }
                 return Ok(out.clone());
             }
-            if started.elapsed() >= TIME_LIMIT {
-                return Err("SUPER GRAFO excedió 30 segundos".into());
+            if started.elapsed() >= max {
+                return Err(format!("SUPER GRAFO excedió {} ms", max.as_millis()));
             }
             std::thread::sleep(Duration::from_millis(10));
         }
