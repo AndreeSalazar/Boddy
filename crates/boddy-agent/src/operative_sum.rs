@@ -260,11 +260,12 @@ const WRAPPING_PRODUCT: [Case; 5] = [
     Case("legado_vacio", "9", "", Sum(0)),
 ];
 
-pub fn transfer(root: &Path) -> Result<Value, String> {
-    let root = root.canonicalize().map_err(|e| e.to_string())?;
-    let source = run(&root)?;
-    // Promotion is local to this evaluation; a report supplied from outside
-    // cannot grant a rule. The source run must finish successfully.
+const SKILL_KEY: &str = "boddy-rust-i32-estricto-v1";
+const SKILL_VERSION: &str = "boddy-operative-rust-v1";
+const SKILL_SHELF: &str = "evals/operative-runs/";
+const SKILL_CLAIM: &str = "Con contrato estricto de i32: reportar formato inválido con Result y desbordamiento con aritmética comprobada.";
+
+fn verified_plan(source: &Value) -> Result<Plan, String> {
     if source["state"] != "Completed" {
         return Err("No se permite transferir: la lección de origen no se verificó.".into());
     }
@@ -276,6 +277,149 @@ pub fn transfer(root: &Path) -> Result<Value, String> {
         reject_format: verified["reject_format"] == true,
         check_overflow: verified["check_overflow"] == true,
     };
+    if verified["compiled"] != true
+        || verified["lesson_passed"] != LESSON.len()
+        || verified["exam_passed"] != EXAM.len()
+        || !proven.reject_format
+        || !proven.check_overflow
+    {
+        return Err("El origen no verificó las dos reglas completas.".into());
+    }
+    Ok(proven)
+}
+
+fn proof_id(path: &str) -> Option<&str> {
+    let id = path.strip_prefix(SKILL_SHELF)?.strip_suffix(".txt")?;
+    let (pid, nonce) = id.strip_prefix("suma-segura-rust-")?.split_once('-')?;
+    if pid.parse::<u32>().ok()? == 0
+        || nonce.parse::<u128>().ok()? == 0
+        || !pid.bytes().chain(nonce.bytes()).all(|b| b.is_ascii_digit())
+    {
+        return None;
+    }
+    Some(id)
+}
+
+fn stored_skill(packet: &Value) -> Result<&Value, String> {
+    if packet["decision"]["estado"] == "fuente_por_revisar" {
+        return Err(
+            "SUPER GRAFO detectó que la prueba cambió o falta; no se reutiliza la regla.".into(),
+        );
+    }
+    let fiche = packet["vigentes"]
+        .as_array()
+        .filter(|rows| rows.len() == 1)
+        .and_then(|rows| rows.first())
+        .ok_or("No hay reglas vigentes. Ejecuta practica guardar-reglas-rust primero.")?;
+    let source = &fiche["fuente"];
+    if packet["schema"] != 1
+        || packet["decision"]["estado"] != "fichas_vigentes"
+        || fiche["clave"] != SKILL_KEY
+        || fiche["version"] != SKILL_VERSION
+        || fiche["afirmacion"] != SKILL_CLAIM
+        || source["cita"] != SKILL_CLAIM
+        || source["linea"] != 1
+        || !source["ruta"]
+            .as_str()
+            .is_some_and(|p| proof_id(p).is_some())
+        || !source["sha256"]
+            .as_str()
+            .is_some_and(|h| h.len() == 64 && h.bytes().all(|b| b.is_ascii_hexdigit()))
+        || !fiche["revision"].as_u64().is_some_and(|id| id > 0)
+    {
+        return Err("La ficha no coincide con la regla operativa versionada.".into());
+    }
+    Ok(fiche)
+}
+
+/// Explicitly saves a freshly verified local lesson. Never accepts a report or
+/// arbitrary knowledge from stdin and cannot be called by a model.
+pub fn save_rules(root: &Path) -> Result<Value, String> {
+    let root = root.canonicalize().map_err(|e| e.to_string())?;
+    let source = run(&root)?;
+    verified_plan(&source)?;
+    let id = source["id"].as_str().ok_or("Falta el id de la práctica.")?;
+    let relative = format!("{SKILL_SHELF}{id}.txt");
+    if proof_id(&relative).is_none() {
+        return Err("Id de comprobante inválido.".into());
+    }
+    fs::create_dir_all(checked(
+        &root,
+        Path::new(SKILL_SHELF.trim_end_matches('/')),
+    )?)
+    .map_err(|e| e.to_string())?;
+    let outcome = format!(
+        "{SKILL_CLAIM}\nÁmbito: operandos i32; solo contratos de parseo estricto y aritmética comprobada.\nNo aplicar al contrato modular o tolerante a entradas inválidas.\nOrigen: lección {}/{} y examen {}/{} pasados con rustc y ejecución real.\nInforme: {}\n",
+        source["attempts"]
+            .as_array()
+            .and_then(|a| a.last())
+            .and_then(|a| a["lesson_passed"].as_u64())
+            .ok_or("Falta el puntaje de la lección.")?,
+        LESSON.len(),
+        source["final_exam"],
+        EXAM.len(),
+        source["journal_path"]
+            .as_str()
+            .ok_or("Falta el informe de origen.")?,
+    );
+    write_new(&checked(&root, Path::new(&relative))?, outcome.as_bytes())?;
+    let record = boddy_supergrafo::knowledge(
+        &root,
+        true,
+        &json!({
+            "clave":SKILL_KEY,"version":SKILL_VERSION,"tipo":"evidencia","afirmacion":SKILL_CLAIM,
+            "cita":SKILL_CLAIM,"linea":1,"ruta":relative
+        }),
+    )?;
+    Ok(json!({
+        "schema":1,"state":"Saved","clave":SKILL_KEY,"revision":record["revision"],
+        "proof":relative,"source_report":source["journal_path"],"source_verified":source["final_exam"]
+    }))
+}
+
+pub fn transfer(root: &Path, use_memory: bool) -> Result<Value, String> {
+    let root = root.canonicalize().map_err(|e| e.to_string())?;
+    let (proven, origin, verified, report) = if use_memory {
+        let packet = boddy_supergrafo::knowledge(
+            &root,
+            false,
+            &json!({
+                "clave":SKILL_KEY,"pregunta":"regla de aritmética comprobada i32"
+            }),
+        )?;
+        let fiche = stored_skill(&packet)?;
+        // Interpret only the closed rule, never executable text from the graph.
+        let plan = Plan {
+            reject_format: true,
+            check_overflow: true,
+        };
+        (
+            plan,
+            json!({"type":"super_grafo","key":SKILL_KEY,"revision":fiche["revision"],
+            "source":fiche["fuente"]}),
+            Value::Null,
+            Value::Null,
+        )
+    } else {
+        let source = run(&root)?;
+        let plan = verified_plan(&source)?;
+        (
+            plan,
+            json!({"type":"current_lesson"}),
+            source["final_exam"].clone(),
+            source["journal_path"].clone(),
+        )
+    };
+    transfer_verified(&root, proven, origin, verified, report)
+}
+
+fn transfer_verified(
+    root: &Path,
+    proven: Plan,
+    origin: Value,
+    verified: Value,
+    source_report: Value,
+) -> Result<Value, String> {
     let strict = Contract {
         reject_format: true,
         check_overflow: true,
@@ -287,11 +431,11 @@ pub fn transfer(root: &Path) -> Result<Value, String> {
     }
     .reuse(proven);
     let compiler = installed_compiler()?;
-    let (id, relative) = new_run(&root, "transferencia-rust")?;
+    let (id, relative) = new_run(root, "transferencia-rust")?;
     let baseline = Plan::default();
     let run_product = |num, plan, cases: &[Case]| {
         evaluate(
-            &root,
+            root,
             &relative,
             &compiler,
             num,
@@ -322,14 +466,15 @@ pub fn transfer(root: &Path) -> Result<Value, String> {
     let path = relative.join("report.json");
     let report = json!({
         "schema":1,"id":id,"exercise":"transferencia-rust","state":if complete {"Completed"} else {"Stopped"},
-        "source_report":source["journal_path"],"source_verified":source["final_exam"],
+        "source_report":source_report,"source_verified":verified,"rule_origin":origin,
+        "source_lesson_rerun":origin["type"] == "current_lesson",
         "strict":{"count":PRODUCT.len(),"without_reuse":plain,"with_reuse":reused},
         "wrapping_control":{"count":WRAPPING_PRODUCT.len(),"forced_reuse":forced,"with_contract":gated},
         "test_feedback_used_for_transfer":false,"weights_updated":false,"auto_publish":false,
         "journal_path":path.to_string_lossy().replace('\\',"/")
     });
     let bytes = serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?;
-    write_new(&checked(&root, &path)?, &bytes)?;
+    write_new(&checked(root, &path)?, &bytes)?;
     Ok(report)
 }
 
@@ -366,6 +511,40 @@ mod tests {
         let partial = strict_parse_only.reuse(both);
         assert!(partial.reject_format && !partial.check_overflow);
         assert!(!strict_parse_only.reuse(Plan::default()).reject_format);
+    }
+
+    #[test]
+    fn memory_accepts_only_its_own_current_versioned_evidence() {
+        let make = |version, claim, path| {
+            json!({"schema":1,
+                "decision":{"estado":"fichas_vigentes"},
+                "vigentes":[{"clave":SKILL_KEY,"revision":1,"version":version,"afirmacion":claim,
+                    "fuente":{"ruta":path,"linea":1,"cita":claim,"sha256":"a".repeat(64)}}]
+            })
+        };
+        let valid = "evals/operative-runs/suma-segura-rust-1-2.txt";
+        assert!(stored_skill(&make(SKILL_VERSION, SKILL_CLAIM, valid)).is_ok());
+        assert!(stored_skill(&make("otro", SKILL_CLAIM, valid)).is_err());
+        assert!(stored_skill(&make(SKILL_VERSION, "texto externo", valid)).is_err());
+        assert!(
+            stored_skill(&make(
+                SKILL_VERSION,
+                SKILL_CLAIM,
+                "evals/operative-runs/../secrets.txt"
+            ))
+            .is_err()
+        );
+        assert!(
+            stored_skill(&make(
+                SKILL_VERSION,
+                SKILL_CLAIM,
+                "evals/operative-runs/suma-segura-rust-+1-2.txt"
+            ))
+            .is_err()
+        );
+        let mut changed = make(SKILL_VERSION, SKILL_CLAIM, valid);
+        changed["decision"]["estado"] = json!("fuente_por_revisar");
+        assert!(stored_skill(&changed).is_err());
     }
 
     fn check_cases_disjoint() -> bool {

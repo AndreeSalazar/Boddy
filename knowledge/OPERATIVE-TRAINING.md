@@ -239,3 +239,23 @@ Son plantillas cerradas y contratos definidos a mano. Esto no demuestra que
 Boddy deduzca contratos escritos en español, que la regla persista entre
 sesiones ni que generalice a proyectos completos. El informe es local y no
 aprueba ni publica hallazgos en SUPER GRAFO.
+
+## Práctica 5: memoria operativa persistente
+
+    cargo run --offline --locked -p boddy-cli -- practica guardar-reglas-rust
+    cargo run --offline --locked -p boddy-cli -- practica transferencia-rust --desde-memoria
+
+El primer comando es explícito: compila y comprueba de nuevo la lección antes
+de guardar una ficha de alcance fijo en SUPER GRAFO. La ficha incluye el
+contrato de i32 estricto, una cita con huella y un comprobante local.
+El segundo comando abre la memoria en otro proceso, exige clave y versión
+exactas y solo interpreta la regla tipada conocida. No compila la suma ni
+repite la lección; sí compila y verifica programas nuevos de multiplicación.
+Sin ficha vigente, o si su prueba desaparece o cambia, se detiene sin
+reaprender en silencio.
+
+En Windows, tools/Test-OperativeRuleMemory.ps1 comprueba el circuito con una
+base SQLite temporal: ausencia, persistencia entre procesos, 8/8 en el
+contrato estricto, 5/5 al respetar el contrato modular, y rechazo tras
+modificar la prueba. No modifica la base de conocimiento habitual.
+No cambia pesos ni permite que un modelo publique o ejecute instrucciones.
