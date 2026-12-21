@@ -161,3 +161,27 @@ Reordenar candidatos no ayuda si la cita ni siquiera aparece en la lista.
 Las coincidencias en preguntas sin respuesta son resultados de búsqueda,
 no afirmaciones generadas. Antes de ampliar entrenamiento, distinguir entre
 recuperación bilingüe, priorización de evidencia y abstención.
+
+### Modo bilingüe acotado
+
+La consulta  {"action":"consultar","pregunta":"Cómo compilo sin conexión","modo":"bilingue"}
+habilita un glosario español/inglés para opciones de Cargo y primeros pasos
+de Rust. El modo separa banderas distintas, recupera las definiciones desde
+las capturas oficiales y se abstiene si falta evidencia de algún concepto
+detectado. No combina votos experimentales, no traduce cualquier tema ni
+se atribuye hechos sobre el equipo, cuenta o empresa. El comportamiento
+por defecto sigue siendo el anterior.
+
+    .\tools\Test-WebRustFeedback.ps1 -Dificil -Bilingue
+    .\tools\Test-WebRustFeedback.ps1 -Reservadas -Bilingue
+
+La primera prueba es de desarrollo; ya se conocían sus fallos antes de
+escribir el glosario. La segunda usa preguntas y criterios distintos,
+separados antes de ejecutar este modo. Ambas pruebas descargan documentación
+pública a una memoria aislada, no entrenan pesos ni cambian la memoria real.
+
+Resultado Windows, búsqueda normal → glosario: en desarrollo, 2/10 → 10/10
+de primeras citas y evidencia completa 7/12 → 12/12; abstención 1/4 → 4/4.
+En preguntas reservadas, primera cita 1/6 → 5/6, evidencia completa 4/7 → 6/7
+y abstención 0/3 → 3/3. El fallo fue pedir compilar las pruebas sin correrlas
+sin nombrar --no-run. Se conserva la prueba sin ajustar el modo a ese caso.

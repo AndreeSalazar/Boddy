@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "web-rust-reservadas-v1",
+  "notes": "Revisión posterior a hard-v1: casos y criterios fijados antes de ejecutar el modo bilingüe.",
+  "cases": [
+    {"id":"solo-compilar-pruebas","question":"Necesito compilar las pruebas sin ejecutarlas. ¿Qué opción ofrece Cargo?","expected":[{"anchor":"---no-run$","text":"compile.*(don't|not|without).*run"}]},
+    {"id":"todas-las-features","question":"¿Qué activa exactamente --all-features en el comando de compilación?","expected":[{"anchor":"---all-features$","text":"activate all.*features|all available features"}]},
+    {"id":"manifest-arbitrario","question":"¿Cómo selecciono otro Cargo.toml con --manifest-path?","expected":[{"anchor":"---manifest-path$","text":"path to the.*Cargo\\.toml"}]},
+    {"id":"salida-alternativa","question":"¿Con --target-dir puedo elegir otro directorio para los artefactos compilados?","expected":[{"anchor":"---target-dir$","text":"directory.*(artifacts|generated)"}]},
+    {"id":"macro-admiracion","question":"¿Por qué println lleva un signo de exclamación en Rust?","expected":[{"source":"rust-hola","text":"println!.*macro|macro.*println!"}]},
+    {"id":"acceso-red-es","question":"Tengo que hacer el build en una computadora sin acceso a red. ¿Qué opción sirve?","expected":[{"anchor":"---offline$","text":"prevents.*accessing the network"}]},
+    {"id":"dos-nuevas-banderas","question":"Para validar la configuración, necesito entender --manifest-path y --target-dir a la vez.","expected":[{"anchor":"---manifest-path$","text":"path to the.*Cargo\\.toml"},{"anchor":"---target-dir$","text":"directory.*(artifacts|generated)"}]},
+    {"id":"no-evidencia-pc","question":"¿Qué versión de driver de NVIDIA tengo instalada si pruebo con --release?","expected":[]},
+    {"id":"no-evidencia-cargo-local","question":"¿Quién aprobó en mi empresa el último cambio en Cargo.lock?","expected":[]},
+    {"id":"no-evidencia-rust-ajeno","question":"¿Qué opinan hoy los jugadores de Rust sobre un servidor de Steam?","expected":[]}
+  ]
+}

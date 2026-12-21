@@ -1,0 +1,438 @@
+{
+  "eval": "web-rust-hard-v1",
+  "fuentes": [
+    {
+      "sha256": "7d1e2556f4872723b28ee313edeac27f36423b411169f01efa4f76b2c72bfa50",
+      "id": "cargo-test"
+    },
+    {
+      "sha256": "0206f13e73ad328c92a1108e96dc13fc8df4c22f0d97fcda0efaf36dc2c911c9",
+      "id": "cargo-build"
+    },
+    {
+      "sha256": "159593279bf18614c8e765c44b813853b539db6ab7fb44a706d32567f97b3b27",
+      "id": "rust-hola"
+    }
+  ],
+  "casos": 16,
+  "primera_evaluable": 10,
+  "con_respuesta": 12,
+  "sin_respuesta": 4,
+  "base": {
+    "primera_correcta": 2,
+    "evidencia_completa": 7,
+    "abstencion_con_pregunta_sin_respuesta": 1
+  },
+  "transfer": {
+    "primera_correcta": 2,
+    "evidencia_completa": 7,
+    "abstencion_con_pregunta_sin_respuesta": 1
+  },
+  "bilingue": {
+    "primera_correcta": 10,
+    "evidencia_completa": 12,
+    "abstencion_con_pregunta_sin_respuesta": 4
+  },
+  "resultados": [
+    {
+      "id": "sin-red-es",
+      "requeridas": 1,
+      "bilingue": {
+        "candidatas": 1,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 0,
+        "primera_correcta": false,
+        "evidencia_completa": false,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 0,
+        "primera_correcta": false,
+        "evidencia_completa": false,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "lock-sin-bandera",
+      "requeridas": 1,
+      "bilingue": {
+        "candidatas": 1,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": false,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": false,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "frozen-es",
+      "requeridas": 1,
+      "bilingue": {
+        "candidatas": 1,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 0,
+        "primera_correcta": false,
+        "evidencia_completa": false,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 0,
+        "primera_correcta": false,
+        "evidencia_completa": false,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "frozen-con-clave",
+      "requeridas": 1,
+      "bilingue": {
+        "candidatas": 1,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": false,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": false,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "solo-lock",
+      "requeridas": 1,
+      "bilingue": {
+        "candidatas": 1,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": false,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": false,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "offline-cache",
+      "requeridas": 1,
+      "bilingue": {
+        "candidatas": 1,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "compilar-optimizando",
+      "requeridas": 1,
+      "bilingue": {
+        "candidatas": 1,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 0,
+        "primera_correcta": false,
+        "evidencia_completa": false,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 0,
+        "primera_correcta": false,
+        "evidencia_completa": false,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "printf-no",
+      "requeridas": 1,
+      "bilingue": {
+        "candidatas": 1,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "rustc-solo",
+      "requeridas": 1,
+      "bilingue": {
+        "candidatas": 1,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": false,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": false,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "nombre-paquete-ambiguo",
+      "requeridas": 1,
+      "bilingue": {
+        "candidatas": 1,
+        "primera_correcta": true,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": false,
+        "evidencia_completa": false,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": false,
+        "evidencia_completa": false,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "doble-diferencia",
+      "requeridas": 2,
+      "bilingue": {
+        "candidatas": 2,
+        "primera_correcta": null,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": null,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": null,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "doble-en-espanol",
+      "requeridas": 2,
+      "bilingue": {
+        "candidatas": 2,
+        "primera_correcta": null,
+        "evidencia_completa": true,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": null,
+        "evidencia_completa": false,
+        "abstencion": null,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": null,
+        "evidencia_completa": false,
+        "abstencion": null,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "sin-evidencia-vram",
+      "requeridas": 0,
+      "bilingue": {
+        "candidatas": 0,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": true,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": false,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": false,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "sin-evidencia-empresa",
+      "requeridas": 0,
+      "bilingue": {
+        "candidatas": 0,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": true,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": false,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": false,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "sin-evidencia-clima",
+      "requeridas": 0,
+      "bilingue": {
+        "candidatas": 0,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": true,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 0,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": true,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 0,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": true,
+        "votos_transferidos": 0
+      }
+    },
+    {
+      "id": "sin-evidencia-pago",
+      "requeridas": 0,
+      "bilingue": {
+        "candidatas": 0,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": true,
+        "votos_transferidos": 0
+      },
+      "base": {
+        "candidatas": 6,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": false,
+        "votos_transferidos": 0
+      },
+      "transfer": {
+        "candidatas": 6,
+        "primera_correcta": null,
+        "evidencia_completa": null,
+        "abstencion": false,
+        "votos_transferidos": 0
+      }
+    }
+  ]
+}

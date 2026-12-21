@@ -1,4 +1,4 @@
-﻿param([switch]$Dificil)
+﻿param([switch]$Dificil,[switch]$Bilingue,[switch]$Reservadas)
 $ErrorActionPreference='Stop'
 $OutputEncoding=[Text.UTF8Encoding]::new($false)
 [Console]::OutputEncoding=$OutputEncoding
@@ -40,10 +40,11 @@ try {
             $null=Invoke-WebRust @{action='valorar';pregunta=$case.train;revision=$bad[0].revision;bloque=$bad[0].bloque;util=$false}
         }
     }
-    if($Dificil){
+    if($Dificil -or $Reservadas){
         $build=Invoke-WebRust @{action='actualizar';fuente='cargo-build'}
         $hello=Invoke-WebRust @{action='actualizar';fuente='rust-hola'}
-        $fixture=Get-Content -LiteralPath (Join-Path $project 'evals/web-rust-hard-v1.json') -Raw -Encoding UTF8|ConvertFrom-Json
+        $fixturePath=if($Reservadas){'evals/web-rust-reservadas-v1.json'}else{'evals/web-rust-hard-v1.json'}
+        $fixture=Get-Content -LiteralPath (Join-Path $project $fixturePath) -Raw -Encoding UTF8|ConvertFrom-Json
         function Supports($hit,$expected){
             $hit -and (!$expected.source -or $hit.fuente -eq $expected.source) -and
                 (!$expected.anchor -or $hit.ancla -match $expected.anchor) -and $hit.cita -match $expected.text
@@ -69,7 +70,9 @@ try {
             $ids1=@($base.citas|ForEach-Object {"$($_.revision):$($_.bloque)"}|Sort-Object)-join ','
             $ids2=@($experimental.citas|ForEach-Object {"$($_.revision):$($_.bloque)"}|Sort-Object)-join ','
             if($ids1 -ne $ids2){throw 'La comparación cambió los candidatos y no solo su orden.'}
+            $bilingualResult=if($Bilingue){Invoke-WebRust @{action='consultar';pregunta=$case.question;modo='bilingue'}}else{$null}
             [ordered]@{id=$case.id;requeridas=@($case.expected).Count;
+                bilingue=if($Bilingue){Measures $bilingualResult @($case.expected)}else{$null}
                 base=(Measures $base @($case.expected));transfer=(Measures $experimental @($case.expected))}
         })
         function Count-Mode($mode){
@@ -82,7 +85,7 @@ try {
         [ordered]@{eval=$fixture.id;fuentes=@($snap,$build,$hello)|ForEach-Object {@{id=$_.fuente;sha256=$_.sha256}};
             casos=$rows.Count;primera_evaluable=@($rows|Where-Object requeridas -eq 1).Count;
             con_respuesta=@($rows|Where-Object requeridas -gt 0).Count;sin_respuesta=@($rows|Where-Object requeridas -eq 0).Count;
-            base=(Count-Mode 'base');transfer=(Count-Mode 'transfer');resultados=$rows}|ConvertTo-Json -Depth 7
+            base=(Count-Mode 'base');transfer=(Count-Mode 'transfer');bilingue=if($Bilingue){Count-Mode 'bilingue'}else{$null};resultados=$rows}|ConvertTo-Json -Depth 7
         return
     }
     $results=@(foreach($case in $cases){
