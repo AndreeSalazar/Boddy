@@ -1,4 +1,4 @@
-use std::io::{self, Read};
+use std::io::{self, Read, Write};
 use std::path::Path;
 use std::process::{Command, Stdio};
 use std::sync::mpsc::{self, Receiver, TryRecvError};
@@ -180,6 +180,17 @@ pub fn review_findings(
     serde_json::from_slice(&read_command(command, root)?).map_err(|e| e.to_string())
 }
 
+pub fn story_scene(root: &Path, request: &serde_json::Value) -> Result<serde_json::Value, String> {
+    let bytes = serde_json::to_vec(request).map_err(|e| e.to_string())?;
+    if bytes.len() > 16 * 1024 {
+        return Err("Guion: solicitud supera 16 KiB.".into());
+    }
+    let mut command = Command::new(binary()?);
+    command.arg("--guion");
+    let out = read_command_input(command, root, TIME_LIMIT, Some(bytes))?;
+    serde_json::from_slice(&out).map_err(|e| e.to_string())
+}
+
 pub fn pulse(root: &Path, request: &serde_json::Value) -> Result<(), String> {
     let args = request.to_string();
     if args.len() > 1024 {
@@ -195,13 +206,22 @@ fn read_command(command: Command, root: &Path) -> Result<Vec<u8>, String> {
 }
 
 fn read_command_with_timeout(
-    mut command: Command,
+    command: Command,
     root: &Path,
     max: Duration,
 ) -> Result<Vec<u8>, String> {
+    read_command_input(command,root,max,None)
+}
+
+fn read_command_input(
+    mut command: Command,
+    root: &Path,
+    max: Duration,
+    input: Option<Vec<u8>>,
+) -> Result<Vec<u8>, String> {
     let mut child = command
         .current_dir(root)
-        .stdin(Stdio::null())
+        .stdin(if input.is_some() {Stdio::piped()} else {Stdio::null()})
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
@@ -209,6 +229,12 @@ fn read_command_with_timeout(
     let result = (|| {
         let stdout = child.stdout.take().ok_or("Sin stdout de SUPER GRAFO")?;
         let stderr = child.stderr.take().ok_or("Sin stderr de SUPER GRAFO")?;
+        let writer = if let Some(bytes) = input {
+            let mut stdin = child.stdin.take().ok_or("Sin stdin de SUPER GRAFO")?;
+            Some(std::thread::spawn(move || stdin.write_all(&bytes)))
+        } else {
+            None
+        };
         let (out_tx, out_rx) = mpsc::channel();
         let (err_tx, err_rx) = mpsc::channel();
         std::thread::spawn(move || {
@@ -231,6 +257,10 @@ fn read_command_with_timeout(
                         "SUPER GRAFO terminó con {status}: {}",
                         String::from_utf8_lossy(err)
                     ));
+                }
+                if let Some(writer)=writer {
+                    writer.join().map_err(|_| "Falló la entrada de SUPER GRAFO")?
+                        .map_err(|err| err.to_string())?;
                 }
                 return Ok(out.clone());
             }
