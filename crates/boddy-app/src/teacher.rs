@@ -101,6 +101,26 @@ fn validation_field(document: &[u8]) -> Option<&'static str> {
     })
 }
 
+fn function_degraded(document: &[u8]) -> bool {
+    // Recognize the provider's known incident signature without relaying its body.
+    const MARKER: &str = "degraded function cannot be invoked";
+    let matches = |text: &str| text.to_ascii_lowercase().contains(MARKER);
+    match serde_json::from_slice::<Value>(document) {
+        Ok(wire) => [
+            wire.as_str(),
+            wire["detail"].as_str(),
+            wire["title"].as_str(),
+            wire["message"].as_str(),
+            wire["error"].as_str(),
+            wire["error"]["message"].as_str(),
+        ]
+        .into_iter()
+        .flatten()
+        .any(matches),
+        Err(_) => std::str::from_utf8(document).is_ok_and(matches),
+    }
+}
+
 fn response(data: &[u8]) -> Result<Value, String> {
     if data.len() < 5 || data.len() > CAP + 5 {
         return Err("Respuesta de NVIDIA fuera de límite.".into());
@@ -117,6 +137,9 @@ fn response(data: &[u8]) -> Result<Value, String> {
         "404" => return Err("NVIDIA (HTTP 404): no se encontró el modelo o endpoint.".into()),
         "429" => return Err("NVIDIA (HTTP 429): se alcanzó un límite de consultas o cuota.".into()),
         "202" => return Err("NVIDIA (HTTP 202): solicitud pendiente; Boddy no volverá a consultar automáticamente.".into()),
+        "400" if function_degraded(document) => {
+            return Err("NVIDIA (HTTP 400): Nemotron Ultra está temporalmente indisponible en el servidor (DEGRADED). No cambies la clave por este aviso.".into());
+        }
         "400" | "422" => {
             let hint = validation_field(document).map_or_else(
                 || "NVIDIA no identificó un campo de la solicitud.".into(),
@@ -286,6 +309,13 @@ mod tests {
         let provider = json!({"error":{"param":"reasoning_effort","message":private}});
         let detail = json!({"detail":[{"loc":["body","chat_template_kwargs","enable_thinking"],"msg":private}]});
         let unsafe_param = json!({"error":{"param":private,"message":private}});
+        let degraded = json!({"status":400,"detail":format!("DEGRADED function cannot be invoked: {private}")});
+        let notice = error(&degraded, 400);
+        assert!(notice.contains("temporalmente indisponible") && !notice.contains(private));
+        assert!(response(b"DEGRADED function cannot be invoked\n400\n")
+            .unwrap_err().contains("indisponible"));
+        assert!(!error(&json!({"detail":"The quality of the sample degraded"}), 400)
+            .contains("indisponible"));
         let http400 = error(&provider, 400);
         assert!(http400.contains("HTTP 400") && http400.contains("reasoning_effort"));
         let http422 = error(&detail, 422);
