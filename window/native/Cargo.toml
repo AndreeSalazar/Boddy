@@ -1,0 +1,17 @@
+[package]
+name = "boddy-native"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[target.'cfg(windows)'.dependencies]
+gpui-kit = { version = "=1.0.0", default-features = false, features = ["gpui-fast", "component", "assets"] }
+serde_json = "1"
+
+# Upstream 0.3.16 usa str::trim_prefix en un inspector de debug; la
+# copia local lo expresa con la API estable. No se toca el caché de Cargo.
+[patch.crates-io]
+gpui-pre-macros = { path = "vendor/gpui-pre-macros" }
+gpui-fast = { path = "vendor/gpui-fast" }
