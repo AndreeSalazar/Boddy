@@ -150,7 +150,12 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     .filter(|v| *v <= 1)
                     .ok_or("repair_attempts debe ser 0 o 1")? as u8,
             };
-            let mut response = boddy_agent::investigate_with_options(root(), objective, repairs)?;
+            let graph_guided = match request.get("graph_guided") {
+                None => false,
+                Some(v) => v.as_bool().ok_or("graph_guided debe ser booleano")?,
+            };
+            let mut response =
+                boddy_agent::investigate_with_graph(root(), objective, repairs, graph_guided)?;
             response["usage"] = serde_json::json!({"prompt_tokens":response["task"]["usage"]["prompt_tokens"],"completion_tokens":response["task"]["usage"]["completion_tokens"],"prompt_tokens_details":{"cached_tokens":response["task"]["usage"]["cached_tokens"]}});
             response["elapsed_ms"] = serde_json::json!(started.elapsed().as_millis());
             response["gpu"] = boddy_telemetry::snapshot();
@@ -177,10 +182,11 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 request["graph_context"] =
                     serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
             }
-            let mut response = chat_library::respond(root(), &request, |request, context| match context {
-                Some(context) => boddy_inference::chat_with_library(request, context),
-                None => boddy_inference::chat(request),
-            })?;
+            let mut response =
+                chat_library::respond(root(), &request, |request, context| match context {
+                    Some(context) => boddy_inference::chat_with_library(request, context),
+                    None => boddy_inference::chat(request),
+                })?;
             response["gpu"] = boddy_telemetry::snapshot();
             println!("{response}");
             Ok(())

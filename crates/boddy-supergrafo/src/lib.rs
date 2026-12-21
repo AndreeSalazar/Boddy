@@ -50,6 +50,23 @@ pub fn search(root: &Path, text: &str) -> Result<Vec<u8>, String> {
     invoke(root, "buscar", Some(&args))
 }
 
+/// Solo estas consultas aportan pistas, no conceden permisos al modelo.
+pub fn source_hints(root: &Path, name: &str, path: &str) -> Result<Vec<u8>, String> {
+    if !matches!(name, "contexto" | "simbolos") {
+        return Err("Consulta de fuente permitida: contexto o simbolos".into());
+    }
+    if path.is_empty()
+        || path.len() > 240
+        || path.contains(['\\', ':'])
+        || path.chars().any(char::is_control)
+        || path.split('/').any(|p| p.is_empty() || p.starts_with('.'))
+    {
+        return Err("Ruta de fuente no permitida".into());
+    }
+    let args = serde_json::json!({"ruta":path,"limite":8}).to_string();
+    invoke(root, name, Some(&args))
+}
+
 fn invoke(root: &Path, name: &str, args: Option<&str>) -> Result<Vec<u8>, String> {
     let binary = match std::env::var_os("BODDY_SG_BIN") {
         Some(path) => path.into(),
@@ -65,6 +82,9 @@ fn invoke(root: &Path, name: &str, args: Option<&str>) -> Result<Vec<u8>, String
     }
     let mut command = Command::new(binary);
     command.arg("--consulta").arg(name).arg(root);
+    if matches!(name, "contexto" | "simbolos") {
+        command.env("SUPER_GRAFO_SIN_MEMORIA", "1");
+    }
     if let Some(args) = args {
         command.arg(args);
     }
@@ -126,6 +146,23 @@ mod tests {
             assert!(query(Path::new("."), name)
                 .unwrap_err()
                 .starts_with("Consulta permitida"));
+        }
+    }
+
+    #[test]
+    fn source_hints_only_accept_expected_tools_and_relative_paths() {
+        assert!(source_hints(Path::new("."), "recordar", "README.md")
+            .unwrap_err()
+            .starts_with("Consulta"));
+        for path in [
+            "../README.md",
+            "/README.md",
+            "C:/Boddy/README.md",
+            "docs/.secreto/x.md",
+        ] {
+            assert!(source_hints(Path::new("."), "simbolos", path)
+                .unwrap_err()
+                .starts_with("Ruta"));
         }
     }
 

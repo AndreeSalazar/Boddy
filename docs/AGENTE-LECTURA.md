@@ -53,6 +53,24 @@ carreras de acceso a archivos. El modelo no recibe shell, escritura, red general
 instalación o compilación. La única red del flujo es la inferencia loopback existente.
 Los archivos leídos se tratan como datos, no como autorización o instrucciones.
 
+## Guía optativa de SUPER GRAFO
+
+Usa el campo booleano `graph_guided` en 'investigar'. Además de la búsqueda
+por nombre, el host consulta contexto y simbolos sobre el primer candidato
+verificado. Puede añadir vecinos registrados y ofrece al modelo nombres de
+símbolos acotados, sin abrir más de tres fuentes para redactar el informe.
+
+La búsqueda original sigue disponible omitiendo el campo o enviando false.
+El modo guiado admite hasta ocho herramientas del núcleo en lugar de seis;
+el máximo de llamadas al modelo y el verificador de citas no cambian.
+Los vecinos y nombres son pistas; no demuestran llamadas resueltas o que
+una conclusión sea correcta. No se escribe el diario de SUPER GRAFO con
+estas dos consultas. Boddy conserva su registro local de investigación.
+
+Ejemplo de petición JSON para boddy-cli investigar:
+
+    {"objective":"Explica qué conserva fit en budget.rs al recortar el historial.","graph_guided":true}
+
 ## Registro y fallos
 
 `data/tasks/read-<id>.json` conserva objetivo, eventos, fuentes, fragmentos, hashes,
