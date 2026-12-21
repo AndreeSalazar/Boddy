@@ -1,161 +1,244 @@
 {
-  "posiciones": {},
-  "grafo": {
-    "crates/boddy-app": [
-      1020,
-      0
+  "tintes": {},
+  "direccion": null,
+  "posiciones": {
+    "AGENTS.md": [
+      784.0,
+      104.0
     ],
-    "crates/boddy-catalog": [
-      0,
-      0
+    "Cargo.lock": [
+      896.0,
+      104.0
     ],
-    "crates/boddy-core": [
-      680,
-      0
+    "Cargo.toml": [
+      0.0,
+      208.0
     ],
-    "crates/boddy-contracts": [
-      0,
-      145
+    "README.md": [
+      224.0,
+      208.0
     ],
-    "crates/boddy-mission": [
-      340,
-      0
-    ],
-    "crates/boddy-policy": [
-      0,
-      290
-    ],
-    "crates/boddy-supergrafo": [
-      0,
-      435
-    ],
-    "crates/boddy-cli": [
-      1360,
-      0
-    ],
-    "window": [
-      1700,
-      0
-    ],
-    "modules/inference": [
-      2040,
-      0
-    ],
-    "modules/tokenizer": [
-      2040,
-      145
-    ],
-    "modules/ingestion": [
-      2040,
-      290
-    ],
-    "modules/retrieval": [
-      2040,
-      435
-    ],
-    "modules/session": [
-      2040,
-      580
-    ],
-    "modules/executor": [
-      2040,
-      725
-    ],
-    "modules/verification": [
-      2040,
-      870
-    ],
-    "modules/evaluation": [
-      2040,
-      1015
-    ],
-    "gpu/wgpu": [
-      2040,
-      1160
-    ],
-    "crates/boddy-inference": [
-      0,
-      580
-    ],
-    "crates/boddy-telemetry": [
-      0,
-      725
-    ],
-    "crates/boddy-agent": [
-      1020,
-      145
-    ],
-    "crates/boddy-reader": [
-      0,
-      870
-    ],
-    "crates/boddy-desktop": [
-      340,
-      145
-    ],
-    "crates/boddy-lab": [
-      680,
-      145
-    ],
-    "crates/boddy-neural": [
-      0,
-      1015
-    ],
-    "crates/boddy-transformer": [
-      0,
-      1160
-    ],
-    "crates/boddy-rust-tasks": [
-      0,
-      1305
-    ],
-    "crates/boddy-library": [
-      680,
-      290
-    ],
-    "biblioteca/01-forja": [
-      0,
-      1450
-    ],
-    "biblioteca/02-babel": [
-      0,
-      1595
-    ],
-    "biblioteca/03-agora": [
-      0,
-      1740
-    ],
-    "biblioteca/04-atelier": [
-      0,
-      1885
-    ],
-    "biblioteca/05-bitacora": [
-      0,
-      2030
+    "assets": [
+      0.0,
+      0.0
     ],
     "biblioteca": [
-      340,
-      435
+      112.0,
+      0.0
     ],
-    "assets/identity": [
-      0,
-      2175
+    "crates": [
+      224.0,
+      0.0
     ],
-    "biblioteca/01-forja/python": [
-      340,
-      580
+    "data": [
+      336.0,
+      0.0
     ],
-    "biblioteca/01-forja/rust": [
-      340,
-      725
+    "docs": [
+      448.0,
+      0.0
+    ],
+    "evals": [
+      560.0,
+      0.0
+    ],
+    "gpu": [
+      672.0,
+      0.0
+    ],
+    "knowledge": [
+      784.0,
+      0.0
+    ],
+    "models": [
+      896.0,
+      0.0
+    ],
+    "models.lock.json": [
+      112.0,
+      208.0
+    ],
+    "modules": [
+      0.0,
+      104.0
+    ],
+    "runtime": [
+      112.0,
+      104.0
+    ],
+    "super-grafo": [
+      224.0,
+      104.0
+    ],
+    "target": [
+      336.0,
+      104.0
+    ],
+    "tools": [
+      448.0,
+      104.0
+    ],
+    "training": [
+      560.0,
+      104.0
+    ],
+    "window": [
+      672.0,
+      104.0
     ]
   },
-  "desplegadas": [
-    "crates",
-    "gpu",
-    "modules"
-  ],
   "rejilla": false,
   "bloqueada": false,
-  "foco": ""
+  "grafo": {
+    "assets/identity": [
+      0.0,
+      2175.0
+    ],
+    "biblioteca": [
+      340.0,
+      435.0
+    ],
+    "biblioteca/01-forja": [
+      0.0,
+      1450.0
+    ],
+    "biblioteca/01-forja/python": [
+      340.0,
+      580.0
+    ],
+    "biblioteca/01-forja/rust": [
+      340.0,
+      725.0
+    ],
+    "biblioteca/02-babel": [
+      0.0,
+      1595.0
+    ],
+    "biblioteca/03-agora": [
+      0.0,
+      1740.0
+    ],
+    "biblioteca/04-atelier": [
+      0.0,
+      1885.0
+    ],
+    "biblioteca/05-bitacora": [
+      0.0,
+      2030.0
+    ],
+    "crates/boddy-agent": [
+      1020.0,
+      145.0
+    ],
+    "crates/boddy-app": [
+      1020.0,
+      0.0
+    ],
+    "crates/boddy-catalog": [
+      0.0,
+      0.0
+    ],
+    "crates/boddy-cli": [
+      1360.0,
+      0.0
+    ],
+    "crates/boddy-contracts": [
+      0.0,
+      145.0
+    ],
+    "crates/boddy-core": [
+      680.0,
+      0.0
+    ],
+    "crates/boddy-desktop": [
+      340.0,
+      145.0
+    ],
+    "crates/boddy-inference": [
+      0.0,
+      580.0
+    ],
+    "crates/boddy-lab": [
+      680.0,
+      145.0
+    ],
+    "crates/boddy-library": [
+      680.0,
+      290.0
+    ],
+    "crates/boddy-mission": [
+      340.0,
+      0.0
+    ],
+    "crates/boddy-neural": [
+      0.0,
+      1015.0
+    ],
+    "crates/boddy-policy": [
+      0.0,
+      290.0
+    ],
+    "crates/boddy-reader": [
+      0.0,
+      870.0
+    ],
+    "crates/boddy-rust-tasks": [
+      0.0,
+      1305.0
+    ],
+    "crates/boddy-supergrafo": [
+      0.0,
+      435.0
+    ],
+    "crates/boddy-telemetry": [
+      0.0,
+      725.0
+    ],
+    "crates/boddy-transformer": [
+      0.0,
+      1160.0
+    ],
+    "gpu/wgpu": [
+      2040.0,
+      1160.0
+    ],
+    "modules/evaluation": [
+      2040.0,
+      1015.0
+    ],
+    "modules/executor": [
+      2040.0,
+      725.0
+    ],
+    "modules/inference": [
+      2040.0,
+      0.0
+    ],
+    "modules/ingestion": [
+      2040.0,
+      290.0
+    ],
+    "modules/retrieval": [
+      2040.0,
+      435.0
+    ],
+    "modules/session": [
+      2040.0,
+      580.0
+    ],
+    "modules/tokenizer": [
+      2040.0,
+      145.0
+    ],
+    "modules/verification": [
+      2040.0,
+      870.0
+    ],
+    "window": [
+      1700.0,
+      0.0
+    ]
+  },
+  "foco": "",
+  "desplegadas": []
 }
