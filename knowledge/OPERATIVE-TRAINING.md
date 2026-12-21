@@ -219,3 +219,23 @@ Resultado inicial en Windows: lección 2/4 → 4/4 y examen separado 5/10 →
 10/10 tras una revisión. La primera versión aceptaba texto inválido como
 cero y devolvía un valor envuelto al desbordar; la versión corregida rechaza
 ambos casos y conserva las sumas válidas en los límites.
+
+## Práctica 4: transferencia con contrato compatible
+
+    cargo run --offline --locked -p boddy-cli -- practica transferencia-rust
+
+Primero se verifica la lección de suma. Solo si concluye, el sistema toma sus
+dos correcciones tipadas y decide, antes del examen, cuáles son compatibles
+con el contrato de multiplicación. Ejecuta la misma batería con y sin
+transferencia. No entrega ejemplos de multiplicación al paso de corrección.
+
+El control negativo usa multiplicación modular y un contrato legado que
+acepta operandos inválidos como cero. Forzar ambas reglas rompe el contrato;
+el filtro conserva el comportamiento pedido. En la primera ejecución real en
+Windows: multiplicación estricta 4/8 sin reutilizar y 8/8 con reutilización;
+control legado 1/5 forzando la regla y 5/5 respetando el contrato.
+
+Son plantillas cerradas y contratos definidos a mano. Esto no demuestra que
+Boddy deduzca contratos escritos en español, que la regla persista entre
+sesiones ni que generalice a proyectos completos. El informe es local y no
+aprueba ni publica hallazgos en SUPER GRAFO.

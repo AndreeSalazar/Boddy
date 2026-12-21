@@ -12,8 +12,26 @@ struct Plan {
     reject_format: bool,
     check_overflow: bool,
 }
+#[derive(Clone, Copy)]
+enum Operation {
+    Add,
+    Multiply,
+}
+#[derive(Clone, Copy)]
+struct Contract {
+    reject_format: bool,
+    check_overflow: bool,
+}
+impl Contract {
+    fn reuse(self, proven: Plan) -> Plan {
+        Plan {
+            reject_format: self.reject_format && proven.reject_format,
+            check_overflow: self.check_overflow && proven.check_overflow,
+        }
+    }
+}
 impl Plan {
-    fn source(self) -> String {
+    fn source(self, operation: Operation) -> String {
         let parse = if self.reject_format {
             r#"let a = a.trim().parse::<i32>().map_err(|_| "formato")?;
     let b = b.trim().parse::<i32>().map_err(|_| "formato")?;"#
@@ -21,15 +39,16 @@ impl Plan {
             r#"let a = a.trim().parse::<i32>().unwrap_or_default();
     let b = b.trim().parse::<i32>().unwrap_or_default();"#
         };
-        let add = if self.check_overflow {
-            r#"a.checked_add(b).ok_or("overflow")"#
-        } else {
-            "Ok(a.wrapping_add(b))"
+        let calculation = match (operation, self.check_overflow) {
+            (Operation::Add, true) => r#"a.checked_add(b).ok_or("overflow")"#,
+            (Operation::Multiply, true) => r#"a.checked_mul(b).ok_or("overflow")"#,
+            (Operation::Add, false) => "Ok(a.wrapping_add(b))",
+            (Operation::Multiply, false) => "Ok(a.wrapping_mul(b))",
         };
         format!(
             r#"fn sumar(a: &str, b: &str) -> Result<i32, &'static str> {{
     {parse}
-    {add}
+    {calculation}
 }}
 fn main() {{
     let mut args = std::env::args().skip(1);
@@ -128,6 +147,28 @@ fn attempt(
     no: u8,
     plan: Plan,
 ) -> Result<Value, String> {
+    evaluate(
+        root,
+        parent,
+        compiler,
+        no,
+        plan,
+        Operation::Add,
+        &LESSON,
+        &EXAM,
+    )
+}
+
+fn evaluate(
+    root: &Path,
+    parent: &Path,
+    compiler: &Path,
+    no: u8,
+    plan: Plan,
+    operation: Operation,
+    lesson: &[Case],
+    exam: &[Case],
+) -> Result<Value, String> {
     let rel = parent.join(format!("intento-{no}"));
     let dir = checked(root, &rel)?;
     fs::create_dir(&dir).map_err(|e| e.to_string())?;
@@ -136,7 +177,7 @@ fn attempt(
         root,
         &rel.join(if cfg!(windows) { "suma.exe" } else { "suma" }),
     )?;
-    let code = plan.source();
+    let code = plan.source(operation);
     write_new(&source, code.as_bytes())?;
     if fs::read(&source).map_err(|err| err.to_string())? != code.as_bytes() {
         return Err("El programa no coincide con el plan cerrado.".into());
@@ -159,8 +200,8 @@ fn attempt(
         return Ok(json!({"compiled":false,"diagnostic":error,
             "lesson":[],"exam":[],"lesson_passed":0,"exam_passed":0}));
     }
-    let lesson = check(&bin, &dir, &LESSON)?;
-    let exam = check(&bin, &dir, &EXAM)?;
+    let lesson = check(&bin, &dir, lesson)?;
+    let exam = check(&bin, &dir, exam)?;
     let score = |rows: &[Value]| rows.iter().filter(|row| row["passed"] == true).count();
     Ok(json!({"compiled":true,"reject_format":plan.reject_format,
         "check_overflow":plan.check_overflow,"lesson_passed":score(&lesson),
@@ -198,6 +239,100 @@ pub fn run(root: &Path) -> Result<Value, String> {
     Ok(report)
 }
 
+// Same data for each pair of comparisons, with independent expected outputs.
+// The transfer decision is made before any of these cases are run.
+const PRODUCT: [Case; 8] = [
+    Case("producto_signos", "-7", "6", Sum(-42)),
+    Case("producto_cero", "0", "-2147483648", Sum(0)),
+    Case("producto_maximo", "1", "2147483647", Sum(i32::MAX)),
+    Case("producto_minimo", "-2147483648", "1", Sum(i32::MIN)),
+    Case("producto_se_pasa", "46341", "46341", Overflow),
+    Case("inversion_minimo", "-2147483648", "-1", Overflow),
+    Case("producto_texto", "  gato", "4", Format),
+    Case("producto_flotante", "2", "2.5", Format),
+];
+
+const WRAPPING_PRODUCT: [Case; 5] = [
+    Case("modular_normal", "6", "-8", Sum(-48)),
+    Case("modular_extremo", "2147483647", "2", Sum(-2)),
+    Case("modular_inversion", "-2147483648", "-1", Sum(i32::MIN)),
+    Case("legado_formato", "sin dato", "4", Sum(0)),
+    Case("legado_vacio", "9", "", Sum(0)),
+];
+
+pub fn transfer(root: &Path) -> Result<Value, String> {
+    let root = root.canonicalize().map_err(|e| e.to_string())?;
+    let source = run(&root)?;
+    // Promotion is local to this evaluation; a report supplied from outside
+    // cannot grant a rule. The source run must finish successfully.
+    if source["state"] != "Completed" {
+        return Err("No se permite transferir: la lección de origen no se verificó.".into());
+    }
+    let verified = source["attempts"]
+        .as_array()
+        .and_then(|a| a.last())
+        .ok_or("No se encontró el último plan verificado.")?;
+    let proven = Plan {
+        reject_format: verified["reject_format"] == true,
+        check_overflow: verified["check_overflow"] == true,
+    };
+    let strict = Contract {
+        reject_format: true,
+        check_overflow: true,
+    }
+    .reuse(proven);
+    let wrapping = Contract {
+        reject_format: false,
+        check_overflow: false,
+    }
+    .reuse(proven);
+    let compiler = installed_compiler()?;
+    let (id, relative) = new_run(&root, "transferencia-rust")?;
+    let baseline = Plan::default();
+    let run_product = |num, plan, cases: &[Case]| {
+        evaluate(
+            &root,
+            &relative,
+            &compiler,
+            num,
+            plan,
+            Operation::Multiply,
+            &[],
+            cases,
+        )
+    };
+    let plain = run_product(1, baseline, &PRODUCT)?;
+    let reused = run_product(2, strict, &PRODUCT)?;
+    let forced = run_product(3, proven, &WRAPPING_PRODUCT)?;
+    let gated = run_product(4, wrapping, &WRAPPING_PRODUCT)?;
+    let all_compiled = [&plain, &reused, &forced, &gated]
+        .iter()
+        .all(|attempt| attempt["compiled"] == true);
+    let complete = all_compiled
+        && reused["exam_passed"] == PRODUCT.len()
+        && plain["exam_passed"]
+            .as_u64()
+            .zip(reused["exam_passed"].as_u64())
+            .is_some_and(|(a, b)| a < b)
+        && gated["exam_passed"] == WRAPPING_PRODUCT.len()
+        && forced["exam_passed"]
+            .as_u64()
+            .zip(gated["exam_passed"].as_u64())
+            .is_some_and(|(a, b)| a < b);
+    let path = relative.join("report.json");
+    let report = json!({
+        "schema":1,"id":id,"exercise":"transferencia-rust","state":if complete {"Completed"} else {"Stopped"},
+        "source_report":source["journal_path"],"source_verified":source["final_exam"],
+        "strict":{"count":PRODUCT.len(),"without_reuse":plain,"with_reuse":reused},
+        "wrapping_control":{"count":WRAPPING_PRODUCT.len(),"forced_reuse":forced,"with_contract":gated},
+        "test_feedback_used_for_transfer":false,"weights_updated":false,"auto_publish":false,
+        "journal_path":path.to_string_lossy().replace('\\',"/")
+    });
+    let bytes = serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?;
+    write_new(&checked(&root, &path)?, &bytes)?;
+    Ok(report)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -211,6 +346,26 @@ mod tests {
         assert!(correct(plan, &[row("overflow", false)]).check_overflow);
         assert!(correct(plan, &[row("overflow_positivo", false)]) == plan);
         assert!(check_cases_disjoint());
+    }
+
+    #[test]
+    fn contract_gates_each_rule_independently() {
+        let both = Plan {
+            reject_format: true,
+            check_overflow: true,
+        };
+        let modular = Contract {
+            reject_format: false,
+            check_overflow: false,
+        };
+        assert!(modular.reuse(both) == Plan::default());
+        let strict_parse_only = Contract {
+            reject_format: true,
+            check_overflow: false,
+        };
+        let partial = strict_parse_only.reuse(both);
+        assert!(partial.reject_format && !partial.check_overflow);
+        assert!(!strict_parse_only.reuse(Plan::default()).reject_format);
     }
 
     fn check_cases_disjoint() -> bool {
