@@ -68,3 +68,17 @@ y verifica el saludo leyéndolo. El resultado incluye el comprobante report.json
 No acepta rutas del usuario, no reemplaza archivos y no llama a shell, red ni
 modelo. Si falla la comprobación, no devuelve un éxito. El registro deja un
 ejemplo verificable de acción completada; no modifica pesos.
+
+## Práctica 1: Hola mundo en Rust
+
+    cargo run --locked --offline -p boddy-cli -- practica hola-rust
+
+Crea y relee un main.rs con una plantilla fija. El informe registra la
+escritura comprobada, no que Boddy haya ejecutado el programa. Para probarlo
+en Windows, entra en la carpeta que comunica la CLI y ejecuta:
+
+    rustc --edition=2021 main.rs -o hola.exe
+    .\hola.exe
+
+No hay dependencias. El alcance de Boddy sigue sin permitir ejecución libre
+de código ni usar Qwen para producir programas en esta práctica.

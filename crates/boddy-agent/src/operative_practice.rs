@@ -9,6 +9,7 @@ use std::{
 
 const SCOPE: &str = "data/rust-school/operative";
 const GREETING: &str = "Hola mundo\n";
+const RUST_GREETING: &str = "fn main() {\n    println!(\"Hola mundo\");\n}\n";
 
 fn checked(root: &Path, relative: &Path) -> Result<PathBuf, String> {
     boddy_reader::plain_path(root, relative)?;
@@ -26,42 +27,49 @@ fn write_new(path: &Path, bytes: &[u8]) -> Result<(), String> {
 }
 
 pub fn run(root: &Path, exercise: &str) -> Result<Value, String> {
-    if exercise != "hola-mundo" {
-        return Err("Práctica operativa desconocida: solo se admite hola-mundo".into());
-    }
+    let (name, contents, content, kind) = match exercise {
+        "hola-mundo" => ("hola.txt", GREETING, GREETING.trim_end(), "texto"),
+        "hola-rust" => (
+            "main.rs",
+            RUST_GREETING,
+            "main.rs creado y verificado",
+            "rust",
+        ),
+        _ => return Err("Práctica desconocida: usa hola-mundo u hola-rust".into()),
+    };
     let nonce = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|e| e.to_string())?
         .as_nanos();
     let scope = Path::new(SCOPE);
     fs::create_dir_all(checked(root, scope)?).map_err(|e| e.to_string())?;
-    let id = format!("hola-mundo-{}-{nonce}", std::process::id());
+    let id = format!("{exercise}-{}-{nonce}", std::process::id());
     let relative = scope.join(&id);
     let folder = checked(root, &relative)?;
     // La ejecución solo usa una carpeta recién creada. Un destino ocupado falla.
     fs::create_dir(&folder).map_err(|e| e.to_string())?;
-    let hello = relative.join("hola.txt");
+    let hello = relative.join(name);
     let path = checked(root, &hello)?;
-    write_new(&path, GREETING.as_bytes())?;
+    write_new(&path, contents.as_bytes())?;
     let mut read_back = Vec::new();
     fs::File::open(checked(root, &hello)?)
         .map_err(|e| e.to_string())?
-        .take(GREETING.len() as u64 + 1)
+        .take(contents.len() as u64 + 1)
         .read_to_end(&mut read_back)
         .map_err(|e| e.to_string())?;
-    if read_back != GREETING.as_bytes() {
-        return Err("Falló la verificación del saludo; práctica incompleta".into());
+    if read_back != contents.as_bytes() {
+        return Err("Falló la verificación del archivo; práctica incompleta".into());
     }
     let journal = relative.join("report.json");
     let outcome = json!({
         "schema": 1, "id": id, "exercise": exercise, "state": "Completed",
-        "content": GREETING.trim_end(),
+        "content": content, "artifact_kind": kind,
         "folder": format!("{SCOPE}/{id}"),
-        "artifact": format!("{SCOPE}/{id}/hola.txt"),
+        "artifact": format!("{SCOPE}/{id}/{name}"),
         "journal_path": format!("{SCOPE}/{id}/report.json"),
         "rules": {"scope":SCOPE,"overwrite":false,"shell":false,"network":false,"model":false},
         "verified": {"new_directory":true,"exact_readback":true,"bytes":read_back.len()},
-        "weights_updated": false
+        "program_executed": false, "weights_updated": false
     });
     let record = serde_json::to_vec_pretty(&outcome).map_err(|e| e.to_string())?;
     write_new(&checked(root, &journal)?, &record)?;
@@ -98,6 +106,15 @@ mod tests {
             serde_json::from_slice::<Value>(&fs::read(&journal).unwrap()).unwrap(),
             result
         );
+        let rust = run(&root, "hola-rust").unwrap();
+        let rust_dir = root.join(rust["folder"].as_str().unwrap());
+        let source = root.join(rust["artifact"].as_str().unwrap());
+        assert_eq!(source.file_name().unwrap(), "main.rs");
+        assert_eq!(fs::read(&source).unwrap(), RUST_GREETING.as_bytes());
+        assert_eq!(rust["program_executed"], false);
+        fs::remove_file(source).unwrap();
+        fs::remove_file(rust_dir.join("report.json")).unwrap();
+        fs::remove_dir(rust_dir).unwrap();
         for path in [hello, journal] {
             fs::remove_file(path).unwrap();
         }
