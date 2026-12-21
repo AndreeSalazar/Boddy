@@ -185,3 +185,15 @@ de primeras citas y evidencia completa 7/12 → 12/12; abstención 1/4 → 4/4.
 En preguntas reservadas, primera cita 1/6 → 5/6, evidencia completa 4/7 → 6/7
 y abstención 0/3 → 3/3. El fallo fue pedir compilar las pruebas sin correrlas
 sin nombrar --no-run. Se conserva la prueba sin ajustar el modo a ese caso.
+
+### Evidencia en la ventana de Boddy
+
+La pestaña **Escuela web** consulta las capturas existentes de SUPER GRAFO.
+Presenta fragmento, URL y revisión o muestra una abstención. Esta vista no
+actualiza capturas ni inicia el LLM. En Windows, puedes iniciar Boddy con
+window/Start-Boddy.ps1 -SoloDecision si solo necesitas funciones locales.
+
+El caso de compilar pruebas sin ejecutarlas se convirtió en una regresión.
+tools/Test-WebRustNoRun.ps1 comprueba reformulaciones en español e inglés,
+una consulta que combina no ejecutar y trabajar sin conexión, y controles de
+negación y datos locales. No reemplaza al conjunto reservado histórico.

@@ -1,10 +1,10 @@
-# Espacios de trabajo: solo UI. Las operaciones pasan por comandos del host.
+﻿# Espacios de trabajo: solo UI. Las operaciones pasan por comandos del host.
 $script:wbProcess = $null
 $script:wbCallback = $null
 $script:wbLastResult = $null
 $wbTimer = New-Object Windows.Forms.Timer
 $wbTimer.Interval = 80
-function Invoke-WorkbenchCommand([hashtable]$Request, [scriptblock]$OnDone, [ValidateSet('pc','entrenar','modelo','atencion','escuela-rust','biblioteca')][string]$Command='pc') {
+function Invoke-WorkbenchCommand([hashtable]$Request, [scriptblock]$OnDone, [ValidateSet('pc','entrenar','modelo','atencion','escuela-rust','biblioteca','web-rust')][string]$Command='pc') {
     if ($script:wbProcess) { $wbMessage.Text='Hay una accion en curso; espera un momento.'; return }
     $script:wbLastResult=$null
     try {
@@ -43,6 +43,7 @@ $wbTimer.Add_Tick({
     if (([DateTime]::UtcNow-$script:wbStarted).TotalSeconds -gt $script:wbTimeout) {
         if (-not $script:wbProcess.HasExited) { $script:wbProcess.Kill() }
         $wbMessage.Text='La accion excedio su tiempo de espera.'
+        if ($script:wbCommand -eq 'web-rust') { $rustWebState.Text='Se agotó el tiempo de consulta'; $rustWebResult.Text='Vuelve a intentar la búsqueda local.' }
         if ($script:wbCommand -eq 'entrenar') { $labState.Text='Entrenamiento interrumpido por tiempo de espera.' }
         if ($script:wbCommand -eq 'atencion') { $attentionState.Text='Operacion interrumpida por tiempo de espera.' }
         $script:wbProcess.Dispose(); $script:wbProcess=$null; $wbTimer.Stop(); return
@@ -55,7 +56,10 @@ $wbTimer.Add_Tick({
             $wbMessage.Text='Accion finalizada.'
             & $script:wbCallback $script:wbLastResult
         } catch { $wbMessage.Text=$_.Exception.Message; if ($script:wbCommand -eq 'entrenar') { $labState.Text='No se completo el entrenamiento. Ver mensaje inferior.' }; if($script:wbCommand -eq 'atencion'){$attentionState.Text='No se completo la operacion. Ver mensaje inferior.'} }
-        finally { $script:wbProcess.Dispose(); $script:wbProcess=$null }
+        finally {
+            if($script:wbCommand -eq 'web-rust' -and !$script:wbLastResult){$rustWebState.Text='Error al consultar';$rustWebResult.Text=$wbMessage.Text}
+            $script:wbProcess.Dispose(); $script:wbProcess=$null
+        }
     }
 })
 function New-WorkbenchButton($Text,$X,$Y,$Width) {

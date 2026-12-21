@@ -1,4 +1,4 @@
-﻿param([switch]$SoloDecision, [switch]$DecisionSmokeTest, [switch]$SmokeTest, [switch]$ResearchSmokeTest, [switch]$WorkbenchSmokeTest, [switch]$LabSmokeTest, [switch]$AttentionSmokeTest, [switch]$RustSchoolSmokeTest, [switch]$LibrarySmokeTest, [switch]$KnowledgeSmokeTest, [string]$PreviewPath, [string]$EngineStatus)
+﻿param([switch]$WebRustSmokeTest, [string]$AbstentionPath, [switch]$SoloDecision, [switch]$DecisionSmokeTest, [switch]$SmokeTest, [switch]$ResearchSmokeTest, [switch]$WorkbenchSmokeTest, [switch]$LabSmokeTest, [switch]$AttentionSmokeTest, [switch]$RustSchoolSmokeTest, [switch]$LibrarySmokeTest, [switch]$KnowledgeSmokeTest, [string]$PreviewPath, [string]$EngineStatus)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -307,6 +307,7 @@ $form.Add_FormClosed({ $timer.Stop(); $timer.Dispose(); if ($script:active) { if
 . (Join-Path $PSScriptRoot 'components\Attention.ps1')
 . (Join-Path $PSScriptRoot 'components\RustSchool.ps1')
 . (Join-Path $PSScriptRoot 'components\Library.ps1')
+. (Join-Path $PSScriptRoot 'components\WebRust.ps1')
 if($LibrarySmokeTest){
     function Wait-LibrarySmoke { $deadline=[DateTime]::UtcNow.AddSeconds(20);while($script:wbProcess -and [DateTime]::UtcNow -lt $deadline){[Windows.Forms.Application]::DoEvents();Start-Sleep -Milliseconds 25};if($script:wbProcess){throw 'Tiempo de espera de biblioteca agotado.'} }
     $form.Opacity=0;$form.Show();[Windows.Forms.Application]::DoEvents();Wait-LibrarySmoke
@@ -407,7 +408,7 @@ if($LibrarySmokeTest){
     [Windows.Forms.Application]::DoEvents()
     $deadline=[DateTime]::UtcNow.AddSeconds(20)
     while($script:wbProcess -and [DateTime]::UtcNow -lt $deadline){[Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 25}
-    if($tabs.TabPages.Count -ne 8){throw 'Faltan espacios de trabajo.'}
+    if($tabs.TabPages.Count -ne 9){throw 'Faltan espacios de trabajo.'}
     if($gpuStats.Bottom -gt $chatPage.ClientSize.Height -or $inputPanel.Bottom -gt $chatPage.ClientSize.Height){throw 'Controles de chat fuera del area visible.'}
     $tabs.SelectedTab=$programPage
     $reloadSources.PerformClick()
@@ -434,7 +435,7 @@ if($LibrarySmokeTest){
     $deadline=[DateTime]::UtcNow.AddSeconds(20)
     while($script:wbProcess -and [DateTime]::UtcNow -lt $deadline){[Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 25}
     if(-not $script:wbLastResult.gpu){throw 'No se recibio el estado de recursos.'}
-    'Workbench: ocho pestanas, '+$wbFiles.Items.Count+' fuentes y '+$wbTasks.Items.Count+' registros.'
+    'Workbench: nueve pestanas, '+$wbFiles.Items.Count+' fuentes y '+$wbTasks.Items.Count+' registros.'
     $form.Close(); $form.Dispose()
 } elseif ($ResearchSmokeTest) {
     $form.Opacity=0
@@ -466,6 +467,45 @@ if($LibrarySmokeTest){
         $transcript.Text -notmatch 'boddy-reposo-120s' -or $script:history.Count -ne 0 -or
         $script:totalInput -ne 0 -or $script:totalOutput -ne 0){throw ('Fallo decisión local: '+$transcript.Text+' | '+$status.Text)}
     'Decisión local en ventana: ficha, cita y cero tokens, sin cambiar historial.'
+    $form.Close();$form.Dispose()
+} elseif ($WebRustSmokeTest) {
+    function Wait-WebRustPage {
+        $deadline=[DateTime]::UtcNow.AddSeconds(18)
+        while($script:wbProcess -and [DateTime]::UtcNow -lt $deadline){
+            [Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 25
+        }
+        [Windows.Forms.Application]::DoEvents()
+        if($script:wbProcess){throw 'La consulta web no terminó en la ventana'}
+    }
+    function Save-WebRustCapture([string]$path) {
+        if(!$path){return}
+        $rustWebQuery.Select($rustWebQuery.TextLength,0)
+        [void]$rustWebSearch.Focus()
+        Resize-RustWebPage
+        $form.Refresh(); [Windows.Forms.Application]::DoEvents()
+        $img=New-Object Drawing.Bitmap($form.Width,$form.Height)
+        try{
+            $bounds=New-Object Drawing.Rectangle(0,0,$form.Width,$form.Height)
+            $form.DrawToBitmap($img,$bounds)
+            $img.Save($path,[Drawing.Imaging.ImageFormat]::Png)
+        }finally{$img.Dispose()}
+    }
+    $form.Opacity=0; $form.Show()
+    $tabs.SelectedTab=$rustWebPage
+    Wait-WebRustPage
+    $rustWebPositive.PerformClick()
+    Wait-WebRustPage
+    if($script:wbLastResult.estado -ne 'citas_encontradas' -or $rustWebResult.Text -notmatch '---no-run' -or $rustWebState.Text -notmatch 'Evidencia encontrada'){
+        throw ('No se vio la cita --no-run en la ventana: '+$rustWebResult.Text)
+    }
+    Save-WebRustCapture $PreviewPath
+    $rustWebNegative.PerformClick()
+    Wait-WebRustPage
+    if($script:wbLastResult.estado -ne 'evidencia_insuficiente' -or $rustWebState.Text -ne 'Sin evidencia suficiente'){
+        throw 'La ventana no mostró la abstención'
+    }
+    Save-WebRustCapture $AbstentionPath
+    'Escuela web: cita --no-run y abstención comprobadas en la ventana.'
     $form.Close();$form.Dispose()
 } elseif ($KnowledgeSmokeTest) {
     $form.Opacity=0; $form.Show()
