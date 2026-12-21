@@ -65,7 +65,7 @@ fn question(r: &Value) -> Result<&str, String> {
 }
 fn body(q: &str) -> Value {
     json!({"model":MODEL,"messages":[{"role":"system","content":LESSON},{"role":"user","content":q}],
-        "stream":false,"temperature":0.2,"reasoning_effort":"none",
+        "stream":false,"temperature":0.2,
         "chat_template_kwargs":{"enable_thinking":false},"max_tokens":768})
 }
 // Credencial y solicitud por stdin de curl, no por argumentos ni archivos.
@@ -74,26 +74,57 @@ fn config(secret: &str, request: &Value) -> String {
     format!("header = \"Authorization: Bearer {}\"\nheader = \"Content-Type: application/json\"\nheader = \"Accept: application/json\"\ndata = \"{}\"\n",
         escape(secret),escape(&request.to_string()))
 }
+fn validation_field(document: &[u8]) -> Option<&'static str> {
+    // Never display the remote error text: it may echo input or credentials.
+    const FIELDS: &[&str] = &[
+        "model",
+        "messages",
+        "temperature",
+        "max_tokens",
+        "stream",
+        "chat_template_kwargs",
+        "enable_thinking",
+        "reasoning_effort",
+    ];
+    let wire: Value = serde_json::from_slice(document).ok()?;
+    let known = |field: &str| FIELDS.iter().copied().find(|&f| f == field);
+    if let Some(field) = wire["error"]["param"].as_str().and_then(known) {
+        return Some(field);
+    }
+    wire["detail"].as_array()?.iter().find_map(|issue| {
+        issue["loc"]
+            .as_array()?
+            .iter()
+            .rev()
+            .filter_map(Value::as_str)
+            .find_map(known)
+    })
+}
+
 fn response(data: &[u8]) -> Result<Value, String> {
     if data.len() < 5 || data.len() > CAP + 5 {
         return Err("Respuesta de NVIDIA fuera de límite.".into());
     }
     let (document, status) = data.split_at(data.len() - 5);
-    match status {
-        b"\n200\n" => {}
-        b"\n401\n" | b"\n403\n" => {
-            return Err("NVIDIA rechazó la clave o el acceso al modelo.".into())
+    let code = std::str::from_utf8(&status[1..4])
+        .ok()
+        .filter(|s| status[0] == b'\n' && status[4] == b'\n' && s.bytes().all(|b| b.is_ascii_digit()))
+        .ok_or("El transporte no devolvió un estado HTTP válido.")?;
+    match code {
+        "200" => {}
+        "401" => return Err("NVIDIA (HTTP 401): la clave no fue aceptada.".into()),
+        "403" => return Err("NVIDIA (HTTP 403): comprueba que tu cuenta tenga acceso al modelo.".into()),
+        "404" => return Err("NVIDIA (HTTP 404): no se encontró el modelo o endpoint.".into()),
+        "429" => return Err("NVIDIA (HTTP 429): se alcanzó un límite de consultas o cuota.".into()),
+        "202" => return Err("NVIDIA (HTTP 202): solicitud pendiente; Boddy no volverá a consultar automáticamente.".into()),
+        "400" | "422" => {
+            let hint = validation_field(document).map_or_else(
+                || "NVIDIA no identificó un campo de la solicitud.".into(),
+                |field| format!("NVIDIA señaló el campo {field}."),
+            );
+            return Err(format!("NVIDIA (HTTP {code}): solicitud rechazada. {hint}"));
         }
-        b"\n429\n" => return Err("NVIDIA limitó esta consulta. Revisa la cuota.".into()),
-        b"\n202\n" => {
-            return Err(
-                "La solicitud está pendiente; Boddy no hará más llamadas automáticamente.".into(),
-            )
-        }
-        b"\n422\n" | b"\n400\n" => {
-            return Err("NVIDIA no aceptó la solicitud para este modelo.".into())
-        }
-        _ => return Err("NVIDIA no entregó una respuesta válida.".into()),
+        _ => return Err(format!("NVIDIA (HTTP {code}): no devolvió una lección.")),
     }
     let wire: Value =
         serde_json::from_slice(document).map_err(|_| "NVIDIA devolvió JSON inesperado.")?;
@@ -234,6 +265,8 @@ mod tests {
             assert_eq!(r["model"], MODEL);
             assert_eq!(r["messages"].as_array().unwrap().len(),2);
             assert_eq!(r["max_tokens"],768);
+            assert_eq!(r["chat_template_kwargs"], json!({"enable_thinking":false}));
+            assert_eq!(r.as_object().unwrap().len(), 6);
             assert!(r["tools"].is_null());
             assert_eq!(config(k,r).lines().count(),4);
             assert!(!r.to_string().contains(k));
@@ -242,5 +275,27 @@ mod tests {
         assert_eq!(data["memoria_modificada"], false);
         assert!(!data.to_string().contains("No mostrar"));
         assert!(response(b"error\n429\n").unwrap_err().contains("cuota"));
+    }
+
+    #[test]
+    fn errores_muestran_codigo_y_campo_permitido_nunca_texto_del_proveedor() {
+        let error = |body: &Value, status: u16| {
+            response(format!("{body}\n{status}\n").as_bytes()).unwrap_err()
+        };
+        let private = "diagnostico_crudo_que_no_debe_mostrarse";
+        let provider = json!({"error":{"param":"reasoning_effort","message":private}});
+        let detail = json!({"detail":[{"loc":["body","chat_template_kwargs","enable_thinking"],"msg":private}]});
+        let unsafe_param = json!({"error":{"param":private,"message":private}});
+        let http400 = error(&provider, 400);
+        assert!(http400.contains("HTTP 400") && http400.contains("reasoning_effort"));
+        let http422 = error(&detail, 422);
+        assert!(http422.contains("HTTP 422") && http422.contains("enable_thinking"));
+        assert!(!http400.contains(private) && !http422.contains(private));
+        assert!(!error(&unsafe_param, 422).contains(private));
+        for code in [202, 401, 403, 404, 429, 500, 503] {
+            let message = error(&provider, code);
+            assert!(message.contains(&format!("HTTP {code}")));
+            assert!(!message.contains(private));
+        }
     }
 }
