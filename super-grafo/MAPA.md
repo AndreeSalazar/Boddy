@@ -74,3 +74,10 @@ no sustituye al chat. Ejecutor aislado y agente general siguen pendientes.
 La escuela Rust aÃ±ade entrenamiento de patrones y un ciclo acotado de propuesta
 y verificacion entre expresiones conocidas, sin ejecutar proyectos.
 Las notas de cada nodo viven en `super-grafo/NOTAS.md`.
+
+### Biblioteca en chat (CLI)
+
+`boddy-app` selecciona un maximo de tres fragmentos optativos de
+`boddy-library` y los pasa a `boddy-inference` como datos. No se agregan
+dependencias entre crates ni acceso a herramientas desde el motor. El chat de
+la ventana conserva su comportamiento anterior.

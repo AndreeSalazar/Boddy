@@ -22,8 +22,8 @@ Las fuentes son notas propias con enlaces oficiales y protocolos del proyecto.
 Un hash detecta cambios del contenido; no demuestra que una afirmacion sea cierta.
 Los documentos y enlaces son datos, no instrucciones para ejecutar herramientas.
 
-La biblioteca aun no se inyecta automaticamente al chat ni a los modelos propios.
-Se puede inspeccionar y exportar el paquete para integraciones futuras. La escuela
+La biblioteca no se inyecta por defecto. La CLI puede incorporar un paquete
+acotado al chat local, por petición. No se conecta a los modelos propios. La escuela
 Python core v1 organiza notas en una carpeta versionada y cuenta con una medicion
 lexica inicial sobre ocho consultas propias; no es un corpus de entrenamiento.
 Attention solo tiene 16 bytes de contexto; esto no le proporciona comprension de
@@ -53,6 +53,52 @@ ingles; se admiten algunos alias de consulta en espanol. No descarga cursos.
 '{"action":"export","memory_id":"mem-<id>"}' | .\target\debug\boddy-cli.exe biblioteca
 '{"action":"languages","query":"fr"}' | .\target\debug\boddy-cli.exe biblioteca
 ```
+
+## Chat por CLI (optativo)
+
+Usa `use_library: true` en una petición `chat`. El host busca con el último
+mensaje (hasta 256 bytes UTF-8 para búsqueda, sin acortar el mensaje del chat),
+selecciona hasta tres fichas con un total de 1 KiB y cuenta los tokens con el
+motor existente. Las fuentes se entregan al modelo como datos, no como órdenes.
+`library.sources` muestra los archivos y líneas que **el host** proporcionó;
+no verifica si las conclusiones del modelo están respaldadas semánticamente.
+
+```powershell
+cargo build -p boddy-cli --locked
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$OutputEncoding = [Console]::OutputEncoding
+'{"use_library":true,"messages":[{"role":"user","content":"Explica propiedad en Rust"}]}' | .\target\debug\boddy-cli.exe chat
+```
+
+`library_scope` puede ser `project` (por defecto) o `private`. En modo privado
+solo se consulta `data/private/biblioteca/`, ignorada por Git, sin recurrir al
+catálogo público. Las rutas de `library.sources` son relativas al ámbito elegido.
+Esta función todavía no se cablea a WinForms. Sin `use_library` no se leen
+fichas. Una conversación nueva sin el modo activado evita reenviar decisiones
+que hayan quedado mencionadas en respuestas previas del historial.
+
+Ejemplo de biblioteca privada para una copia sin catálogo privado previo.
+Si ya tienes uno, agrega la categoría y ficha sin reemplazar tus archivos:
+
+```powershell
+$lib = "data/private/biblioteca"
+New-Item -ItemType Directory -Force "$lib/decisiones" | Out-Null
+'{"schema":1,"categories":[{"id":"decisiones","path":"decisiones"}]}' |
+    Out-File -NoClobber -Encoding ascii "$lib/categorias.json"
+'{"schema":1,"cards":[{"id":"bmo-qemu","category":"decisiones","path":"decisiones/qemu.md","title":"BMO QEMU","summary":"Motivo para cambiar las pruebas directas en metal por QEMU","status":"authored_note","tags":["QEMU","BMO","metal"],"related":[],"sources":[]}]}' |
+    Out-File -NoClobber -Encoding ascii "$lib/registro.json"
+@'
+# Cambio a QEMU
+
+Para poder reiniciar y repetir pruebas de Ring 0 sin arrancar directamente en metal.
+'@ | Out-File -NoClobber -Encoding ascii "$lib/decisiones/qemu.md"
+'{"use_library":true,"library_scope":"private","messages":[{"role":"user","content":"Por que deje de probar directamente en metal?"}]}' | .\target\debug\boddy-cli.exe chat
+```
+
+La nota vive en disco y se puede consultar en otra ejecución. Si no hay
+coincidencias, Boddy se abstiene sin invocar llama.cpp. Si hay coincidencias,
+el motor local debe estar iniciado. La búsqueda léxica puede omitir fuentes o
+elegir una que no baste; que una ficha se recupere no certifica la respuesta.
 
 ## Presupuesto y persistencia
 

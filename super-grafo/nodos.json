@@ -62,7 +62,7 @@
     {
       "id": "boddy-inference",
       "path": "crates/boddy-inference",
-      "purpose": "Chat con motor local por loopback, sin herramientas",
+      "purpose": "Chat por loopback con contexto opcional del host, sin herramientas",
       "status": "implemented",
       "no_std": false,
       "dependencies": [],
@@ -98,7 +98,7 @@
     {
       "id": "boddy-app",
       "path": "crates/boddy-app",
-      "purpose": "Casos de uso de la aplicacion",
+      "purpose": "Casos de uso de la aplicacion y contexto optativo de Biblioteca para el chat",
       "status": "implemented",
       "no_std": false,
       "dependencies": [
