@@ -8,6 +8,7 @@ use std::{
 };
 
 pub mod lexical;
+pub mod moe;
 pub mod multilayer;
 pub const FEATURES: usize = 256;
 pub const WIDE_FEATURES: usize = 1024;

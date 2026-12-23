@@ -183,6 +183,22 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{}", boddy_lab::bpe_school::evaluate_model(root(), id)?);
             Ok(())
         }
+        [command] if command == "super-moe-perfil" => {
+            let r = boddy_lab::moe_cuda::effort(root())?;
+            println!("{}", r);
+            if r["passed"] != true {
+                return Err("MoE effort check failed".into());
+            }
+            Ok(())
+        }
+        [command] if command == "moe-cuda" => {
+            let r = boddy_lab::moe_cuda::verify(root())?;
+            println!("{}", r);
+            if r["passed"] != true {
+                return Err("MoE CUDA parity failed".into());
+            }
+            Ok(())
+        }
         [command] if command == "transformer-paridad" => {
             println!("{}", boddy_lab::bpe_school::multilayer::parity(root())?);
             Ok(())

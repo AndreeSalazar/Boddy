@@ -160,7 +160,10 @@ fn decode(c: Shape, steps: usize, grad: bool, b: &[u8], elapsed: u128) -> Result
 }
 // Build script records the installed NVIDIA toolkit path; do not change global PATH.
 fn toolkit(root: &Path) -> Result<PathBuf, String> {
-    let p = root.join("target/cuda/multilayer-toolkit.txt");
+    toolkit_for(root, "multilayer-toolkit.txt")
+}
+fn toolkit_for(root: &Path, filename: &str) -> Result<PathBuf, String> {
+    let p = root.join("target/cuda").join(filename);
     let mut b = String::new();
     std::fs::File::open(p)
         .map_err(|e| e.to_string())?
@@ -198,14 +201,29 @@ pub fn train(
     decode(c, samples.len(), grad, &bytes, elapsed)
 }
 fn invoke(root: &Path, input: Vec<u8>, bound: usize) -> Result<(Vec<u8>, u128), String> {
+    invoke_backend(
+        root,
+        input,
+        bound,
+        "boddy-cuda-multilayer.exe",
+        "multilayer-toolkit.txt",
+    )
+}
+pub(crate) fn invoke_backend(
+    root: &Path,
+    input: Vec<u8>,
+    bound: usize,
+    executable: &str,
+    toolkit_file: &str,
+) -> Result<(Vec<u8>, u128), String> {
     if !cfg!(windows) {
         return Err("Backend multilayer requiere Windows".into());
     }
-    let exe = root.join("target/cuda/boddy-cuda-multilayer.exe");
+    let exe = root.join("target/cuda").join(executable);
     if !exe.is_file() {
         return Err("Compila tools/Build-CudaMultilayer.ps1".into());
     }
-    let mut paths = vec![toolkit(root)?];
+    let mut paths = vec![toolkit_for(root, toolkit_file)?];
     if let Some(path) = std::env::var_os("PATH") {
         paths.extend(std::env::split_paths(&path));
     }

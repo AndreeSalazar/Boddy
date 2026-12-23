@@ -24,6 +24,7 @@ pub mod curriculum;
 pub mod dialogue_curriculum;
 pub mod distillation;
 pub mod lexical_chat;
+pub mod moe_cuda;
 pub mod natural;
 pub mod pc_curriculum;
 pub mod position_student;
