@@ -1,0 +1,8 @@
+{
+  "deep_correct": 383,
+  "normal_correct": 383,
+  "rows": 384,
+  "scope": "synthetic structured review; no general language or consciousness",
+  "supervised_correct": 384,
+  "unsafe_answer_proposals": 0
+}

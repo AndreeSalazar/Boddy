@@ -20,7 +20,7 @@
     {
       "id": "boddy-core",
       "path": "crates/boddy-core",
-      "purpose": "Estados, cupos y evidencia",
+      "purpose": "Estados, cupos, evidencia y revision funcional no_std",
       "status": "implemented",
       "no_std": true,
       "dependencies": [
@@ -283,6 +283,14 @@
       "status": "partial",
       "dependencies": [],
       "layer": 0
+    },
+    {
+      "id": "review-moe-lab-v1",
+      "path": "python/boddy_lab/evaluation/metacognition.py",
+      "purpose": "MoE experimental de revision estructurada; predicciones auditadas por Rust, sin activar chat",
+      "status": "partial",
+      "dependencies": [],
+      "layer": 1
     },
     {
       "id": "biblioteca-agora",

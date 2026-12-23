@@ -58,6 +58,7 @@ fn demo() -> Result<(), String> {
     result.map_err(|e| format!("{e:?}"))
 }
 
+mod review_exam;
 pub fn run(args: &[String]) -> Result<(), String> {
     match args {
         [command, options @ ..] if command == "guion" => {
@@ -181,6 +182,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
         [command, id] if command == "bpe-examen" => {
             println!("{}", boddy_lab::bpe_school::evaluate_model(root(), id)?);
+            Ok(())
+        }
+        [command] if command == "metacognicion-examen" => {
+            println!("{}", review_exam::exam(root())?);
             Ok(())
         }
         [command] if command == "super-moe-perfil" => {
