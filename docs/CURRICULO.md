@@ -45,3 +45,47 @@ En cinco preguntas naturales fuera del formato conocido acertó tres;
 división y raíz entera generaron texto incorrecto. No es un programador
 general. Siguiente: comprensión de instrucciones y programas completos.
 Ver evals/curriculum-rust-python-v2.json.
+
+## Escuela v3: comprensión de solicitudes
+
+El corpus v3 conserva 72 filas verificadas del v2 y añade 48 reformulaciones
+en español de las 12 operaciones comprobadas. No presenta paráfrasis como
+nuevas habilidades. Se mantienen modelos v1 y v2; el corpus derivado se
+reconstruye y verifica contra el v2 original. Las 12 preguntas reservadas
+no se incluyen en el entrenamiento.
+
+```powershell
+.\target\debug\boddy-cli.exe destilar-rust --ampliar-natural <distill2-id>
+.\target\debug\boddy-cli.exe destilar-rust --examen-natural <pos-id>
+```
+
+Resident registra separadamente el examen natural de los pesos propios:
+una cadena válida en la gramática no demuestra comprensión general.
+Los resultados no se ejecutan ni se promocionan automáticamente.
+No se añade C++ a la escuela ni se emplea otro profesor para reformular.
+
+## Biblioteca oficial y ruta de maestría
+
+SUPER GRAFO versiona el catálogo de 15 documentos (10 de Rust/Cargo y
+5 de Python 3.13, la rama instalada). Resident estudia una página por
+ciclo hasta completar el catálogo. Las capturas íntegras, hashes y
+citas recuperables en SQLite son memoria externa, no pesos entrenados.
+El resultado indica cobertura de fuentes separada de los controles de citas.
+
+| Nivel | Rust | Python |
+|---|---|---|
+| 1 | Tipos, funciones, Option, Result | Enteros, math, control de flujo |
+| 2 | Ownership, préstamos, lifetimes | Fracciones, decimal, estadística |
+| 3 | Traits, iteradores, colecciones | Algoritmos, estructuras de datos |
+| 4 | Concurrencia, pruebas, Cargo | Álgebra lineal, optimización, probabilidad |
+| 5 | Arquitectura, APIs y proyectos | Modelado matemático y científico |
+
+Acreditar cada nivel exige una tarea ejecutable nueva, casos límite y
+pruebas no vistas; almacenar una página no acredita un nivel.
+Los niveles 2–5 completos permanecen pendientes.
+Resultado real v3: 120 filas; Resident entrenó en CUDA durante 50 épocas,
+36/36 reformulaciones de control. Examen natural reservado: generación
+2/12 → 4/12, selección cerrada 5/12 → 6/12, por separado.
+15/15 capturas oficiales y 17/17 controles de citas de revisión vigente.
+No es dominio de Rust/Python; los errores se conservan como diagnóstico.
+Ver evals/curriculum-natural-v3.json.

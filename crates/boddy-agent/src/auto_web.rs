@@ -2,8 +2,24 @@
 use serde_json::{json, Value};
 use std::path::Path;
 
-const SOURCES: [&str; 3] = ["cargo-test", "cargo-build", "rust-hola"];
-const CHECKS: [(&str, &str, &str, &str); 5] = [
+pub const SOURCES: [&str; 15] = [
+    "cargo-test",
+    "cargo-build",
+    "rust-hola",
+    "rust-propiedad",
+    "rust-prestamos",
+    "rust-errores",
+    "rust-traits",
+    "rust-vidas",
+    "rust-iteradores",
+    "rust-concurrencia",
+    "python-tutorial",
+    "python-math",
+    "python-statistics",
+    "python-fractions",
+    "python-decimal",
+];
+const CHECKS: [(&str, &str, &str, &str); 17] = [
     (
         "cargo-test",
         "--no-run",
@@ -29,6 +45,78 @@ const CHECKS: [(&str, &str, &str, &str); 5] = [
         "build optimized artifacts",
     ),
     ("rust-hola", "rustc main.rs", "listing-1-1", "rustc main.rs"),
+    (
+        "rust-propiedad",
+        "ownership rules",
+        "ownership-rules",
+        "each value in rust has an owner",
+    ),
+    (
+        "rust-prestamos",
+        "one mutable reference",
+        "the-rules-of-references",
+        "either one mutable reference",
+    ),
+    (
+        "rust-errores",
+        "Result recoverable errors",
+        "recoverable-errors-with-result",
+        "enum result<t, e>",
+    ),
+    (
+        "rust-traits",
+        "trait shared behavior",
+        "defining-shared-behavior-with-traits",
+        "trait bounds",
+    ),
+    (
+        "rust-vidas",
+        "lifetime annotations",
+        "lifetime-annotation-syntax",
+        "multiple references",
+    ),
+    (
+        "rust-iteradores",
+        "iterator next",
+        "the-iterator-trait-and-the-next-method",
+        "fn next(&mut self)",
+    ),
+    (
+        "rust-concurrencia",
+        "Send Sync",
+        "fearless-concurrency",
+        "concurrency guarantees",
+    ),
+    (
+        "python-tutorial",
+        "end point never part generated sequence",
+        "tut-range",
+        "end point is never part",
+    ),
+    (
+        "python-math",
+        "greatest common divisor",
+        "math.gcd",
+        "greatest common divisor",
+    ),
+    (
+        "python-statistics",
+        "arithmetic mean",
+        "statistics.mean",
+        "sample arithmetic mean",
+    ),
+    (
+        "python-fractions",
+        "support rational number arithmetic",
+        "fractions-rational-numbers",
+        "rational number arithmetic",
+    ),
+    (
+        "python-decimal",
+        "exact decimal floating point arithmetic",
+        "decimal-decimal-fixed-point-and-floating-point-arithmetic",
+        "decimal numbers can be represented exactly",
+    ),
 ];
 
 fn latest(history: &Value, source: &str) -> Option<u64> {
@@ -116,10 +204,14 @@ pub fn study(root: &Path, refresh: bool, source: Option<&str>) -> Result<Value, 
             json!({"source":source,"query":query,"passed":citation.is_some(),"citation":citation}),
         );
     }
+    let captured = SOURCES
+        .iter()
+        .filter(|source| latest(&history, source).is_some())
+        .count();
     let passed = checks.iter().filter(|row| row["passed"] == true).count();
     Ok(
-        json!({"schema":1,"state":if passed == CHECKS.len() {"Completed"} else {"Incomplete"},
-        "next_source":select(&history)?,"updated":update,"network_requested":refresh,
+        json!({"schema":1,"state":if passed == CHECKS.len() && captured == SOURCES.len() {"Completed"} else {"Incomplete"},
+        "sources_captured":captured,"sources_total":SOURCES.len(),"next_source":select(&history)?,"updated":update,"network_requested":refresh,
         "checked":CHECKS.len(),"passed":passed,"checks":checks,"llm_calls":0,
         "auto_publish":false,"weights_updated":false,"method":"citas de revisión exacta; controles textuales, no comprensión general"}),
     )
@@ -140,6 +232,8 @@ mod tests {
             {"fuente":"cargo-test","revision":6}, {"fuente":"cargo-test","revision":1},
             {"fuente":"cargo-build","revision":3}, {"fuente":"rust-hola","revision":4}
         ]});
+        assert_eq!(select(&complete).unwrap(), Some("rust-propiedad"));
+        let complete = json!({"revisiones": SOURCES.iter().map(|source|json!({"fuente":source,"revision":1})).collect::<Vec<_>>()});
         assert_eq!(select(&complete).unwrap(), None);
     }
 

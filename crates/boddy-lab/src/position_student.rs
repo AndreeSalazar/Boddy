@@ -156,6 +156,60 @@ fn exam(weights: &[f32]) -> Result<Value, String> {
         json!({"passed":items.iter().filter(|x|x["passed"]==true).count(),"total":items.len(),"items":items}),
     )
 }
+fn select_expression(weights: &[f32], prompt: &str) -> Result<Value, String> {
+    let language = prompt.split_whitespace().next().ok_or("Idioma ausente")?;
+    let x = features(&format!("{prompt}: "))?;
+    let positions = positions_for_weights(weights.len()).ok_or("Forma inválida")?;
+    let scores: Vec<_> = (0..positions)
+        .map(|pos| distribution(weights, pos, &x))
+        .collect();
+    let mut ranked = Vec::new();
+    for expr in super::natural::candidates(language) {
+        let ids: Vec<_> = expr
+            .bytes()
+            .chain(std::iter::once(b'\n'))
+            .map(|b| symbol(b).ok_or("Símbolo inválido"))
+            .collect::<Result<_, _>>()?;
+        if ids.len() > positions {
+            continue;
+        }
+        let score = ids
+            .iter()
+            .enumerate()
+            .map(|(pos, t)| scores[pos][*t].max(1e-20).ln())
+            .sum::<f32>()
+            / ids.len() as f32;
+        ranked.push((expr, score));
+    }
+    ranked.sort_by(|a, b| b.1.total_cmp(&a.1));
+    Ok(
+        json!({"candidate":ranked.first().map(|r|r.0),"score":ranked.first().map(|r|r.1),
+        "margin":ranked.first().zip(ranked.get(1)).map(|(a,b)|a.1-b.1),
+        "verified":false,"method":"ranking de expresiones cerradas; no generación ni probabilidad calibrada"}),
+    )
+}
+
+pub fn select_natural(root: &Path, id: &str, prompt: &str) -> Result<Value, String> {
+    let (_, weights) = load(root, id)?;
+    select_expression(&weights, prompt)
+}
+
+fn natural_exam(weights: &[f32]) -> Result<Value, String> {
+    let mut items = Vec::new();
+    for (prompt, expected) in super::natural::held() {
+        let (text, end) = predict(weights, &format!("{prompt}: "))?;
+        let selected = select_expression(weights, prompt)?;
+        items.push(json!({"prompt":prompt,"expected":expected,"generated":text,"passed":end&&text==expected,
+            "selected":selected["candidate"],"selection_passed":selected["candidate"]==expected}));
+    }
+    Ok(
+        json!({"passed":items.iter().filter(|x|x["passed"]==true).count(),"selection_passed":items.iter().filter(|x|x["selection_passed"]==true).count(),"total":items.len(),"items":items}),
+    )
+}
+pub fn test_natural(root: &Path, id: &str) -> Result<Value, String> {
+    let (_, weights) = load(root, id)?;
+    natural_exam(&weights)
+}
 fn hash(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
@@ -218,7 +272,9 @@ pub fn generate(root: &Path, id: &str, prompt: &str) -> Result<Value, String> {
 }
 /// Finds an untrained verified corpus; duplicate training hashes are not new abilities.
 fn read_dataset(root: &Path, id: &str) -> Result<Value, String> {
-    if id.starts_with("distill2-") {
+    if id.starts_with("distill3-") {
+        super::natural::read(root, id)
+    } else if id.starts_with("distill2-") {
         super::curriculum::read(root, id)
     } else {
         super::distillation::read(root, id)
@@ -258,10 +314,9 @@ pub fn pending_corpus(
             }
         }
     }
-    for id in ids
-        .iter()
-        .filter(|id| id.starts_with("distill-") || id.starts_with("distill2-"))
-    {
+    for id in ids.iter().filter(|id| {
+        id.starts_with("distill-") || id.starts_with("distill2-") || id.starts_with("distill3-")
+    }) {
         let data = read_dataset(root, id)?;
         let hash = data["training_sha256"]
             .as_str()
@@ -303,7 +358,7 @@ fn train_backend(
     }
     let data = read_dataset(root, dataset_id)?;
     let corpus = data["training_text"].as_str().ok_or("Corpus ausente")?;
-    let positions = if data["schema"] == 2 {
+    let positions = if data["schema"] == 2 || data["schema"] == 3 {
         EXTENDED_POSITIONS
     } else {
         POSITIONS
@@ -357,7 +412,11 @@ fn train_backend(
             .map(|(a, b)| (a - b).abs())
             .fold(0.0, f32::max);
         let loss_error = (loss(&reference, &rows) - loss(&trained.weights, &rows)).abs();
-        if error > 1e-4 || loss_error > 1e-5 || exam(&reference)? != exam(&trained.weights)? {
+        if error > 1e-4
+            || loss_error > 1e-5
+            || exam(&reference)? != exam(&trained.weights)?
+            || natural_exam(&reference)? != natural_exam(&trained.weights)?
+        {
             return Err(format!(
                 "CUDA no coincide con la referencia: pesos {error}, pérdida {loss_error}"
             ));
@@ -411,7 +470,7 @@ fn train_backend(
     }
     let report = json!({"id":id,"parameters":parameters,"positions":positions,"backend":backend,"parity":parity,"weights_bytes":bytes.len(),
         "corpus":dataset_id,"epochs":epochs,"completed_epochs":completed_epochs,"parent_id":parent,"loss":{"before":loss_before,"after":loss_after},"exam":{"before":before,"after":after},"checkpoint_roundtrip":true,
-        "llm_calls":0,"production_model_changed":false});
+        "natural_exam":natural_exam(&weights)?,"llm_calls":0,"production_model_changed":false});
     super::write_new(
         &root.join(rel).join("metrics.json"),
         &serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?,
@@ -458,6 +517,14 @@ mod tests {
         fs::remove_dir(root.join(SCOPE)).unwrap();
         fs::remove_dir(root.join("data")).unwrap();
         fs::remove_dir(root).unwrap();
+    }
+    #[test]
+    fn closed_selection_cannot_invent_expression_or_execute() {
+        let w = vec![0.0; FEATURES * VOCAB * EXTENDED_POSITIONS];
+        let result = select_expression(&w, "rust suma").unwrap();
+        assert!(super::super::natural::candidates("rust").any(|p| result["candidate"] == p));
+        assert_eq!(result["verified"], false);
+        assert!(select_expression(&w, "otro lenguaje").unwrap()["candidate"].is_null());
     }
     #[test]
     fn decoder_learns_bytes_instead_of_replaying_answer() {

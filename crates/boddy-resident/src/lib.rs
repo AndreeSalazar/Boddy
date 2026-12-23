@@ -9,7 +9,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-const SOURCES: [&str; 3] = ["cargo-test", "cargo-build", "rust-hola"];
+use boddy_agent::auto_web::SOURCES;
 const WEEK: u64 = 7 * 24 * 3600;
 const RETRY: u64 = 6 * 3600;
 
@@ -87,11 +87,11 @@ fn tick(root: &Path, memory: &mut Memory, web: bool, cuda: bool) -> Result<(), S
                         root,
                         memory,
                         "trained_cuda",
-                        json!({"dataset":id,"model":result["id"],"passed":result["exam"]["after"]["passed"],"total":result["exam"]["after"]["total"],"parity":result["parity"],"active_model_changed":false}),
+                        json!({"dataset":id,"model":result["id"],"passed":result["exam"]["after"]["passed"],"total":result["exam"]["after"]["total"],"parity":result["parity"],"natural_exam":result["natural_exam"],"active_model_changed":false}),
                     );
                 }
             }
-            // Solo las tres páginas oficiales del catálogo; no se siguen enlaces.
+            // Solo páginas oficiales del catálogo; no se siguen enlaces.
             let current = boddy_agent::auto_web::study(root, false, None)?;
             let time = journal::now();
             if web && time >= memory.web_retry_at {
@@ -118,7 +118,7 @@ fn tick(root: &Path, memory: &mut Memory, web: bool, cuda: bool) -> Result<(), S
                         root,
                         memory,
                         "web_checked",
-                        json!({"source":source,"passed":result["passed"],"checked":result["checked"],"next_source":result["next_source"],"update":result["updated"]}),
+                        json!({"source":source,"sources_captured":result["sources_captured"],"sources_total":result["sources_total"],"passed":result["passed"],"checked":result["checked"],"next_source":result["next_source"],"update":result["updated"]}),
                     );
                 }
                 if memory.web_refresh_at == 0 && current["next_source"].is_null() {
@@ -130,7 +130,7 @@ fn tick(root: &Path, memory: &mut Memory, web: bool, cuda: bool) -> Result<(), S
                 memory,
                 "waiting",
                 json!({"plan":plan["plan"],"web_passed":current["passed"],"web_checked":current["checked"],
-                "next_source":current["next_source"],"web_enabled":web,"cuda_enabled":cuda,"resources":sample,
+                "sources_captured":current["sources_captured"],"sources_total":current["sources_total"],"next_source":current["next_source"],"web_enabled":web,"cuda_enabled":cuda,"resources":sample,
                 "reason":"No hay nueva habilidad pendiente; no repite entrenamiento."}),
             )
         }
