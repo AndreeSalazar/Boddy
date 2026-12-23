@@ -285,6 +285,22 @@
       "layer": 0
     },
     {
+      "id": "own-language-foundation",
+      "path": "python/boddy_lab/evaluation/own_language.py",
+      "purpose": "Decoder bilingue inicializado desde cero; corpus publico sin hechos aprobados; checkpoints propios, CPU/CUDA",
+      "status": "implemented",
+      "dependencies": [],
+      "layer": 1
+    },
+    {
+      "id": "own-language-host",
+      "path": "crates/boddy-app/src/own_language.rs",
+      "purpose": "Modo experimental explicito sin Qwen; carga CPU acotada y salida no verificada",
+      "status": "implemented",
+      "dependencies": ["own-language-foundation"],
+      "layer": 2
+    },
+    {
       "id": "session-context",
       "path": "crates/boddy-app/src/session_context.rs",
       "purpose": "Historial efimero acotado; contexto de dialogo y consulta de evidencia, nunca autoridad de acciones",

@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "checkpoint": "Boddy-owned scratch weights",
+  "initialization_seed": 19473,
+  "external_base": null,
+  "parameter_count": 8753280,
+  "vocab": 4096,
+  "width": 320,
+  "heads": 5,
+  "layers": 6,
+  "context": 192,
+  "device": "cuda",
+  "parent": "v2",
+  "optimizer_sha256": "9f89f3abc22ff66058bf19c7cc5d52fd540088c8bb06c2b8a0a41e880b4c678b",
+  "updates": 1800,
+  "target_tokens": 3686400,
+  "train_rows": 10454,
+  "held_rows": 1158,
+  "train_tokens": 2457607,
+  "held_tokens": 276069,
+  "initial_loss": 4.235917309919993,
+  "final_held_loss": 3.646262248357137,
+  "elapsed_seconds": 43.0898397000019,
+  "model_sha256": "afaf1aff49bea0a49e08f0d89de83cf4327f45b3a24abcf83a43ed935e46940e",
+  "tokenizer_sha256": "4fe7f352d4c261ecc50c448b1259a77070f3e4fb13d5df27f9e07b892f77ae22",
+  "corpus_manifest_sha256": "31d7fd03247b9eb3813c520d669304271a571b2a16450fdf1bda2fc117700770",
+  "roundtrip": 4,
+  "progress": [
+    {
+      "step": 100,
+      "train_loss": 4.075377941131592,
+      "seconds": 2.46
+    },
+    {
+      "step": 200,
+      "train_loss": 3.9108190536499023,
+      "seconds": 4.81
+    },
+    {
+      "step": 300,
+      "train_loss": 4.119867324829102,
+      "seconds": 7.15
+    },
+    {
+      "step": 400,
+      "train_loss": 3.914855480194092,
+      "seconds": 9.38
+    },
+    {
+      "step": 500,
+      "train_loss": 3.884617567062378,
+      "seconds": 11.62
+    },
+    {
+      "step": 600,
+      "train_loss": 3.791883707046509,
+      "seconds": 13.88
+    },
+    {
+      "step": 700,
+      "train_loss": 3.34732723236084,
+      "seconds": 16.16
+    },
+    {
+      "step": 800,
+      "train_loss": 3.6212143898010254,
+      "seconds": 18.54
+    },
+    {
+      "step": 900,
+      "train_loss": 3.861093521118164,
+      "seconds": 20.88
+    },
+    {
+      "step": 1000,
+      "train_loss": 3.461268424987793,
+      "seconds": 23.22
+    },
+    {
+      "step": 1100,
+      "train_loss": 3.8513314723968506,
+      "seconds": 25.58
+    },
+    {
+      "step": 1200,
+      "train_loss": 3.807880163192749,
+      "seconds": 27.91
+    },
+    {
+      "step": 1300,
+      "train_loss": 3.348053216934204,
+      "seconds": 30.29
+    },
+    {
+      "step": 1400,
+      "train_loss": 3.5876052379608154,
+      "seconds": 32.68
+    },
+    {
+      "step": 1500,
+      "train_loss": 3.486764430999756,
+      "seconds": 35.09
+    },
+    {
+      "step": 1600,
+      "train_loss": 3.129356622695923,
+      "seconds": 37.44
+    },
+    {
+      "step": 1700,
+      "train_loss": 3.3199005126953125,
+      "seconds": 39.79
+    },
+    {
+      "step": 1800,
+      "train_loss": 3.492034673690796,
+      "seconds": 42.13
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Hola, ¿cómo estás?",
+      "answer": "Hola, pero estoy encantado para poder ayudarte."
+    },
+    {
+      "question": "What is a university?",
+      "answer": "There are the key features of the key features of the key features of the key-value pairs, and the key-value pairs are used to find the key-value pairs of values. The function should return a dictionary where the keys"
+    },
+    {
+      "question": "¿Qué es una biblioteca?",
+      "answer": "La biblioteca de la biblioteca de la biblioteca de la biblioteca de la biblioteca de la bibliografía"
+    },
+    {
+      "question": "Explain why the sky is blue.",
+      "answer": "There are called \"There are the first day of the day, then it's a says of the slices of the slices of the slices of the slices of the slices. The"
+    },
+    {
+      "question": "¿Para qué sirve Rust?",
+      "answer": "En el primer lugar de la historia de la historia de la historia de la historia de la historia de la historia de la historia de la historia de la historia de la historia de la historia de la historia de la historia de la historia de"
+    },
+    {
+      "question": "Tell me a short story about a cat.",
+      "answer": "I'm here to help you with that. I'm here to help. I'm here to help. I'm here to help you with your writing. Please, come on the text you're facing with the text you're facing"
+    }
+  ],
+  "promoted": false,
+  "scope": "Language data only, not verified knowledge; open questions ungraded; no Qwen invocation"
+}

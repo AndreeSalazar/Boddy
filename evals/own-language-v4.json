@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "checkpoint": "Boddy-owned scratch weights",
+  "initialization_seed": 19473,
+  "external_base": null,
+  "parameter_count": 8753280,
+  "vocab": 4096,
+  "width": 320,
+  "heads": 5,
+  "layers": 6,
+  "context": 192,
+  "device": "cuda",
+  "parent": "v3",
+  "optimizer_sha256": "9a68876182c72942c593bc4ab712b1a8a8783d2007d33043e99372f27fbbf23c",
+  "updates": 1200,
+  "target_tokens": 2340590,
+  "objective": "answer_only",
+  "sft_train_examples": 8497,
+  "sft_held_examples": 948,
+  "initial_answer_loss": 4.091667384532939,
+  "final_answer_loss": 3.3920017170222403,
+  "train_rows": 10454,
+  "held_rows": 1158,
+  "train_tokens": 2457607,
+  "held_tokens": 276069,
+  "initial_loss": 3.646262248357137,
+  "final_held_loss": 3.5566572348276773,
+  "elapsed_seconds": 41.569459300000744,
+  "model_sha256": "907969a7159d3057586b6e80dc3feb18df9185375fad3756e0752c7a11d48bf0",
+  "tokenizer_sha256": "4fe7f352d4c261ecc50c448b1259a77070f3e4fb13d5df27f9e07b892f77ae22",
+  "corpus_manifest_sha256": "31d7fd03247b9eb3813c520d669304271a571b2a16450fdf1bda2fc117700770",
+  "roundtrip": 4,
+  "progress": [
+    {
+      "step": 100,
+      "train_loss": 3.4015374183654785,
+      "seconds": 3.39
+    },
+    {
+      "step": 200,
+      "train_loss": 2.748424768447876,
+      "seconds": 6.68
+    },
+    {
+      "step": 300,
+      "train_loss": 3.1999144554138184,
+      "seconds": 9.93
+    },
+    {
+      "step": 400,
+      "train_loss": 3.225088596343994,
+      "seconds": 13.19
+    },
+    {
+      "step": 500,
+      "train_loss": 3.221320867538452,
+      "seconds": 16.46
+    },
+    {
+      "step": 600,
+      "train_loss": 3.0117101669311523,
+      "seconds": 19.74
+    },
+    {
+      "step": 700,
+      "train_loss": 3.2032148838043213,
+      "seconds": 23.07
+    },
+    {
+      "step": 800,
+      "train_loss": 2.977902412414551,
+      "seconds": 26.4
+    },
+    {
+      "step": 900,
+      "train_loss": 3.2051918506622314,
+      "seconds": 29.88
+    },
+    {
+      "step": 1000,
+      "train_loss": 2.545870542526245,
+      "seconds": 33.41
+    },
+    {
+      "step": 1100,
+      "train_loss": 2.9276504516601562,
+      "seconds": 36.93
+    },
+    {
+      "step": 1200,
+      "train_loss": 3.0406529903411865,
+      "seconds": 40.42
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Hola, ¿cómo estás?",
+      "answer": "Hola! ¿Cómo puedo ayudarte hoy?"
+    },
+    {
+      "question": "What is a university?",
+      "answer": "A universal is a set of university, which is a set of atom. It is a set of atom, typically consists of the university, which is a set of atomoms, typically consists of"
+    },
+    {
+      "question": "¿Qué es una biblioteca?",
+      "answer": "La biblioteca es una biblioteca de la biblioteca de la biblioteca de la biblioteca de la biblioteca de"
+    },
+    {
+      "question": "Explain why the sky is blue.",
+      "answer": "The sun is the sun, which is the sun, the sun, the sun is the sun, the sun, and the sun is the sun. The sun is the sun, the sun, the sun, the sun, the sun,"
+    },
+    {
+      "question": "¿Para qué sirve Rust?",
+      "answer": "Para crear una sencilla de la sáfica de la séfera, puedes usar la siguiente:\n\nfunction requests(word) {\n  let s = str.length();\n  for (let i ="
+    },
+    {
+      "question": "Tell me a short story about a cat.",
+      "answer": "I'm sorry, but I'm sorry for the station of the star of the star of the star of the star of the star of the star of the star of the star"
+    }
+  ],
+  "promoted": false,
+  "scope": "Language data only, not verified knowledge; open questions ungraded; no Qwen invocation"
+}

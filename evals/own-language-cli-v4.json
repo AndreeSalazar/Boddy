@@ -1,0 +1,58 @@
+{
+  "default_unchanged": true,
+  "schema": 1,
+  "cases": [
+    {
+      "q": "Hola, ¿cómo estás?",
+      "answer": "Hola! ┬┐C├│mo puedo ayudarte hoy?\n\n[Experimental: pesos propios, sin Qwen. No verificado.]",
+      "model": "boddy-own-language-v4",
+      "external_base": null,
+      "parameters": 8753280,
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 11
+      },
+      "ms": 2233,
+      "experimental": true
+    },
+    {
+      "q": "¿Qué es una universidad?",
+      "answer": "La universidad es una teor├¡a de la teor├¡a universal que se puede utilizar en la teoria de la relatividad de la sociedad y la teoraci├│n de la cultura de la tecnolog├¡a.\n\n[Experimental: pesos propios, sin Qwen. No verificado.]",
+      "model": "boddy-own-language-v4",
+      "external_base": null,
+      "parameters": 8753280,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 10
+      },
+      "ms": 2263,
+      "experimental": true
+    },
+    {
+      "q": "What is a university?",
+      "answer": "A universal is a set of university, which is a fundamental concept in mathematics. It is a measure of mathematics that can be used to represent the relationship between the two independent events. This processes that are fundamental, a process of creating a linear relationship between two independence, such as the independ\n\n[Experimental: pesos propios, sin Qwen. No verificado.]",
+      "model": "boddy-own-language-v4",
+      "external_base": null,
+      "parameters": 8753280,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 9
+      },
+      "ms": 2441,
+      "experimental": true
+    },
+    {
+      "q": "¿Para qué sirve Python?",
+      "answer": "Para crear un listado de una funci├│n en JavaScript, puedes usar la siguiente funci├│n en C# para crear un ejemplo de c├│digo en JavaScript para crear una funci├│n de JavaScript.\n\nfunction getDate(data) {\n  if (data ==== value: {\n    return (data.value, value.value\n\n[Experimental: pesos propios, sin Qwen. No verificado.]",
+      "model": "boddy-own-language-v4",
+      "external_base": null,
+      "parameters": 8753280,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 11
+      },
+      "ms": 2382,
+      "experimental": true
+    }
+  ]
+}

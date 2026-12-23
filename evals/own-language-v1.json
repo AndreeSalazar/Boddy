@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "checkpoint": "Boddy-owned scratch weights",
+  "initialization_seed": 19473,
+  "external_base": null,
+  "parameter_count": 8753280,
+  "vocab": 4096,
+  "width": 320,
+  "heads": 5,
+  "layers": 6,
+  "context": 192,
+  "device": "cpu",
+  "parent": null,
+  "optimizer_sha256": "6fd0e53129c32e68d10cf17c979d85a7bcde011ea4ade9321441dff827eac97c",
+  "updates": 220,
+  "target_tokens": 112640,
+  "train_rows": 10454,
+  "held_rows": 1158,
+  "train_tokens": 2457607,
+  "held_tokens": 276069,
+  "initial_loss": 8.352942307790121,
+  "final_held_loss": 6.32824703057607,
+  "elapsed_seconds": 47.967080300000816,
+  "model_sha256": "2a61bd70679fdf471debe51d431b85d0970960324e95c5b8a17b062269fddb7e",
+  "tokenizer_sha256": "4fe7f352d4c261ecc50c448b1259a77070f3e4fb13d5df27f9e07b892f77ae22",
+  "corpus_manifest_sha256": "31d7fd03247b9eb3813c520d669304271a571b2a16450fdf1bda2fc117700770",
+  "roundtrip": 4,
+  "progress": [
+    {
+      "step": 100,
+      "train_loss": 6.663589000701904,
+      "seconds": 20.34
+    },
+    {
+      "step": 200,
+      "train_loss": 6.544926643371582,
+      "seconds": 40.69
+    },
+    {
+      "step": 220,
+      "train_loss": 6.174561023712158,
+      "seconds": 44.74
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Hola, ¿cómo estás?",
+      "answer": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "question": "What is a university?",
+      "answer": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "question": "¿Qué es una biblioteca?",
+      "answer": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "question": "Explain why the sky is blue.",
+      "answer": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "question": "¿Para qué sirve Rust?",
+      "answer": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "question": "Tell me a short story about a cat.",
+      "answer": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    }
+  ],
+  "promoted": false,
+  "scope": "Language data only, not verified knowledge; open questions ungraded; no Qwen invocation"
+}

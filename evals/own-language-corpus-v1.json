@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "unverified",
+  "sources": {
+    "smol-smoltalk-en": {
+      "scanned": 22653,
+      "accepted": 8000
+    },
+    "oasst2-es": {
+      "scanned": 16200,
+      "accepted": 3612
+    }
+  },
+  "splits": {
+    "train": {
+      "rows": 10454,
+      "bytes": 10876832,
+      "sha256": "cb3f8aa02d5e6ee41aa80a850c9cd090e3a20afd646e110a3b0a82b9ba2bafb5"
+    },
+    "held": {
+      "rows": 1158,
+      "bytes": 1211800,
+      "sha256": "1d8e82c17122e705e3b502cc82c96f5a4c79e8048d2565e00af84668491976a6"
+    }
+  },
+  "train_held_prompt_overlap": 0,
+  "source_pins_sha256": "51591726c314295e19f2782eefbbadb1cbf829f2009084675ef011564f15a64b",
+  "limits": {
+    "rows_per_source": 8000,
+    "scan_per_source": 40000
+  },
+  "note": "Public dialogue sample; basic screening only, knowledge not fact-verified, never execute or automatically promote."
+}

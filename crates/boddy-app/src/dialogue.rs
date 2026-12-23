@@ -171,6 +171,11 @@ pub fn run(
             return Ok(json!({"status":"reply","intent":"python_library","model":"super-grafo-python-biblioteca","content":text,"executed":false,"free_form_model_generation":false,"source_catalog":pack}));
         }
     }
+    if confirmed.is_none() && model.is_none() {
+        if let Some(q)=question.strip_prefix("/propio ").or_else(||question.strip_prefix("/own ")) {
+            return super::own_language::run(root,q);
+        }
+    }
     const HOST_INTENT: &str = "boddy-host-intent-v1";
     if let (Some(action),Some(HOST_INTENT))=(confirmed,model){
         let q=neural::normalize(question)?;

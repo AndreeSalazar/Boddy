@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "checkpoint": "Boddy-owned scratch weights",
+  "initialization_seed": 19473,
+  "external_base": null,
+  "parameter_count": 8753280,
+  "vocab": 4096,
+  "width": 320,
+  "heads": 5,
+  "layers": 6,
+  "context": 192,
+  "device": "cuda",
+  "parent": "v1",
+  "optimizer_sha256": "542ef7eb24e5422f686face04534c44825bcc02b141151df4d1c42507822c8d8",
+  "updates": 1800,
+  "target_tokens": 3686400,
+  "train_rows": 10454,
+  "held_rows": 1158,
+  "train_tokens": 2457607,
+  "held_tokens": 276069,
+  "initial_loss": 6.3282463153203325,
+  "final_held_loss": 4.235917309919993,
+  "elapsed_seconds": 42.90704569999798,
+  "model_sha256": "40fd177b6fefcdddb324947559409a4dcc3a140601ae4fc04e70551d7f1c1736",
+  "tokenizer_sha256": "4fe7f352d4c261ecc50c448b1259a77070f3e4fb13d5df27f9e07b892f77ae22",
+  "corpus_manifest_sha256": "31d7fd03247b9eb3813c520d669304271a571b2a16450fdf1bda2fc117700770",
+  "roundtrip": 4,
+  "progress": [
+    {
+      "step": 100,
+      "train_loss": 5.619234085083008,
+      "seconds": 2.56
+    },
+    {
+      "step": 200,
+      "train_loss": 5.492452621459961,
+      "seconds": 4.89
+    },
+    {
+      "step": 300,
+      "train_loss": 5.287350177764893,
+      "seconds": 7.19
+    },
+    {
+      "step": 400,
+      "train_loss": 5.315082550048828,
+      "seconds": 9.42
+    },
+    {
+      "step": 500,
+      "train_loss": 4.980704307556152,
+      "seconds": 11.68
+    },
+    {
+      "step": 600,
+      "train_loss": 5.113947868347168,
+      "seconds": 13.93
+    },
+    {
+      "step": 700,
+      "train_loss": 4.660703659057617,
+      "seconds": 16.27
+    },
+    {
+      "step": 800,
+      "train_loss": 4.572032451629639,
+      "seconds": 18.54
+    },
+    {
+      "step": 900,
+      "train_loss": 4.803421497344971,
+      "seconds": 20.84
+    },
+    {
+      "step": 1000,
+      "train_loss": 4.747745990753174,
+      "seconds": 23.17
+    },
+    {
+      "step": 1100,
+      "train_loss": 4.473808288574219,
+      "seconds": 25.51
+    },
+    {
+      "step": 1200,
+      "train_loss": 4.250000953674316,
+      "seconds": 27.84
+    },
+    {
+      "step": 1300,
+      "train_loss": 4.431642532348633,
+      "seconds": 30.18
+    },
+    {
+      "step": 1400,
+      "train_loss": 4.319579124450684,
+      "seconds": 32.52
+    },
+    {
+      "step": 1500,
+      "train_loss": 4.1553544998168945,
+      "seconds": 34.84
+    },
+    {
+      "step": 1600,
+      "train_loss": 3.9949722290039062,
+      "seconds": 37.16
+    },
+    {
+      "step": 1700,
+      "train_loss": 3.9754228591918945,
+      "seconds": 39.49
+    },
+    {
+      "step": 1800,
+      "train_loss": 3.9879093170166016,
+      "seconds": 41.83
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Hola, ¿cómo estás?",
+      "answer": "Para ayudar a los sisión de la forma de la tabría de la tabrada de la tabla.\n\n\n\nEn la tabla de la tabla de la tabla de"
+    },
+    {
+      "question": "What is a university?",
+      "answer": "To find the problem, we need to calculate the average of the average of the average of the average of the average of the average of the average of the average of the average of the average of the average of the average of the average of"
+    },
+    {
+      "question": "¿Qué es una biblioteca?",
+      "answer": "La es la fórmula de la tabla de la ciencia de la ciencia de la ciencia de la ciencia de la ciencia de la fórmula.\n\n\nEn la tabla de"
+    },
+    {
+      "question": "Explain why the sky is blue.",
+      "answer": "To find the first need to find the first step of the two sentences, we can use the following question:\n\n```python\ndef calculate_b_b_b_b_b_b_b_b_b_"
+    },
+    {
+      "question": "¿Para qué sirve Rust?",
+      "answer": "Para hacer una persona de la tabla de la tabla de la tabla de la tabla, la ciencia de la tabla, la ciencia de la ciencia de la ciencia de la c"
+    },
+    {
+      "question": "Tell me a short story about a cat.",
+      "answer": "I'm a bit concerned to be a bit of the deadline. I'm a bit concerned to share my thoughts on the latest project. I'm a bit more about the latest project. I'm a bit concerned to share my"
+    }
+  ],
+  "promoted": false,
+  "scope": "Language data only, not verified knowledge; open questions ungraded; no Qwen invocation"
+}
