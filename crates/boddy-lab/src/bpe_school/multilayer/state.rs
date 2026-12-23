@@ -166,10 +166,69 @@ fn metrics(out: &Report, samples: &[gpu::Sample]) -> Value {
     json!({"windows":samples.len(),"tokens":total,"cross_entropy":loss,"perplexity":loss.exp(),"next_token_accuracy":accuracy,"kernel_ms":out.kernel_ms,"elapsed_ms":out.elapsed_ms})
 }
 pub fn train(root: &Path, steps: usize, parent: Option<&str>) -> Result<Value, String> {
-    train_profile(root, steps, parent, false)
+    train_profile(root, steps, parent, false, false)
 }
 pub fn train_300(root: &Path, steps: usize) -> Result<Value, String> {
-    train_profile(root, steps, None, true)
+    train_profile(root, steps, None, true, false)
+}
+pub fn train_python_lab(root: &Path, steps: usize) -> Result<Value, String> {
+    train_profile(root, steps, None, false, true)
+}
+fn lab_profile(vocab: usize) -> (cpu::Config, f32) {
+    (
+        cpu::Config {
+            vocab,
+            dim: 384,
+            heads: 8,
+            layers: 6,
+            ff: 1536,
+            context: 96,
+        },
+        0.0003,
+    )
+}
+fn data_rows(lab: bool) -> Result<Vec<super::super::Row>, String> {
+    if lab {
+        super::lab_data::rows()
+    } else {
+        curriculum(true)
+    }
+}
+fn data_held(lab: bool) -> Result<Vec<super::super::Row>, String> {
+    if lab {
+        super::lab_data::held_rows()
+    } else {
+        extra_rows(super::EXPANDED_HELD)
+    }
+}
+fn curriculum_name(lab: bool) -> &'static str {
+    if lab {
+        super::lab_data::NAME
+    } else {
+        "expanded-v1"
+    }
+}
+fn metadata(root: &Path, id: &str) -> Result<Value, String> {
+    if !id
+        .strip_prefix("multi-")
+        .is_some_and(|s| !s.is_empty() && s.len() <= 30 && s.bytes().all(|b| b.is_ascii_digit()))
+    {
+        return Err("Invalid checkpoint id".into());
+    }
+    let rel = Path::new("data/lexical").join(id).join("checkpoint.json");
+    boddy_reader::plain_path(root, &rel)?;
+    let p = root.join(rel);
+    if fs::metadata(&p).map_err(|e| e.to_string())?.len() > 16384 {
+        return Err("Metadata limit".into());
+    }
+    serde_json::from_slice(&fs::read(p).map_err(|e| e.to_string())?).map_err(|e| e.to_string())
+}
+fn is_lab(m: &Value) -> Result<bool, String> {
+    match m["curriculum"].as_str() {
+        Some("expanded-v1") => Ok(false),
+        Some(super::lab_data::NAME) => Ok(true),
+        _ => Err("Unknown curriculum".into()),
+    }
 }
 fn profile(vocab: usize, large: bool) -> (cpu::Config, f32) {
     let (dim, heads, layers, ff, rate) = if large {
@@ -194,6 +253,7 @@ fn train_profile(
     steps: usize,
     parent: Option<&str>,
     large: bool,
+    lab: bool,
 ) -> Result<Value, String> {
     if !(1..=20000).contains(&steps) {
         return Err("Pasos 1..20000".into());
@@ -204,10 +264,20 @@ fn train_profile(
     if math["passed"] != true || state_proof["passed"] != true {
         return Err(format!("Paridad no aprobada: {math} / {state_proof}"));
     }
-    let rows = curriculum(true)?;
+    let parent_meta = parent.map(|id| metadata(root, id)).transpose()?;
+    let lab = if let Some(m) = &parent_meta {
+        is_lab(m)?
+    } else {
+        lab
+    };
+    let rows = data_rows(lab)?;
     let bpe = tokenizer(&rows, 2400)?;
     let e = Encoding::new(bpe, &rows);
-    let (mut c, mut rate) = profile(e.config().vocab, large);
+    let (mut c, mut rate) = if lab {
+        lab_profile(e.config().vocab)
+    } else {
+        profile(e.config().vocab, large)
+    };
     c.validate().map_err(str::to_owned)?;
     let corpus = serde_json::to_vec(
         &rows
@@ -222,28 +292,13 @@ fn train_profile(
     let schedule = 6000usize;
     let mut prior = None;
     if let Some(id) = parent {
-        if !id.strip_prefix("multi-").is_some_and(|s| {
-            !s.is_empty() && s.len() <= 30 && s.bytes().all(|b| b.is_ascii_digit())
-        }) {
-            return Err("ID inválido".into());
-        }
-        let rel = Path::new("data/lexical").join(id);
-        boddy_reader::plain_path(root, &rel)?;
-        let dir = root.join(rel);
-        let meta_path = dir.join("checkpoint.json");
-        if fs::metadata(&meta_path).map_err(|e| e.to_string())?.len() > 16384 {
-            return Err("Metadatos excesivos".into());
-        }
-        boddy_reader::plain_path(
-            root,
-            &Path::new("data/lexical").join(id).join("checkpoint.json"),
-        )?;
-        let m: Value = serde_json::from_slice(&fs::read(meta_path).map_err(|e| e.to_string())?)
-            .map_err(|e| e.to_string())?;
-        (c, rate) = match (m["dim"].as_u64(), m["layers"].as_u64()) {
-            (Some(768), Some(16)) => profile(e.config().vocab, false),
-            (Some(1024), Some(24)) => profile(e.config().vocab, true),
-            _ => return Err("Perfil desconocido".into()),
+        let dir = root.join("data/lexical").join(id);
+        let m = parent_meta.as_ref().ok_or("Missing checkpoint metadata")?;
+        (c, rate) = match (lab, m["dim"].as_u64(), m["layers"].as_u64()) {
+            (false, Some(768), Some(16)) => profile(e.config().vocab, false),
+            (false, Some(1024), Some(24)) => profile(e.config().vocab, true),
+            (true, Some(384), Some(6)) => lab_profile(e.config().vocab),
+            _ => return Err("Unknown profile".into()),
         };
         c.validate().map_err(str::to_owned)?;
         offset = m["total_steps"]
@@ -317,7 +372,7 @@ fn train_profile(
         final_set.extend(windows(&e, &r, c.context)?);
     }
     let mut transfer = Vec::new();
-    for r in extra_rows(super::EXPANDED_HELD)? {
+    for r in data_held(lab)? {
         transfer.extend(windows(&e, &r, c.context)?);
     }
     let eval = |p: &Path, s: &[gpu::Sample]| {
@@ -366,7 +421,7 @@ fn train_profile(
     let after = eval(&dest.weights, &dev)?;
     let final_after = eval(&dest.weights, &final_set)?;
     let transfer_after = eval(&dest.weights, &transfer)?;
-    let meta = json!({"schema":1,"state_format":"adam-fp32-stream-v1","architecture":"causal-multihead-rms-ffn-v1","curriculum":"expanded-v1",
+    let meta = json!({"schema":1,"state_format":"adam-fp32-stream-v1","architecture":"causal-multihead-rms-ffn-v1","curriculum":curriculum_name(lab),
  "vocab":c.vocab,"dim":c.dim,"heads":c.heads,"layers":c.layers,"ff":c.ff,"context":c.context,"parameters":c.parameters(),"seed":2027,"sampler":"lcg404-hi24","steps":steps,"total_steps":offset+steps,"schedule":schedule,"parent":parent,"rate":rate,
  "weights_sha256":digest(&dest.weights)?,"adam_m_sha256":digest(&dest.first)?,"adam_v_sha256":digest(&dest.second)?,
  "training_sha256":hash(&corpus),"merges_sha256":hash(&merges),"labels_sha256":hash(&labels)});
@@ -431,7 +486,8 @@ fn generate_evaluation(root: &Path, id: &str, full: bool) -> Result<Value, Strin
         context: m["context"].as_u64().ok_or("context")? as usize,
     };
     c.validate().map_err(str::to_owned)?;
-    let rows = curriculum(true)?;
+    let lab = is_lab(&m)?;
+    let rows = data_rows(lab)?;
     let e = Encoding::new(tokenizer(&rows, 2400)?, &rows);
     let corpus = serde_json::to_vec(
         &rows
@@ -456,7 +512,7 @@ fn generate_evaluation(root: &Path, id: &str, full: bool) -> Result<Value, Strin
         return Err("Checkpoint incompatible".into());
     }
     let old = exam_rows();
-    let extra = extra_rows(super::EXPANDED_HELD)?;
+    let extra = data_held(lab)?;
     let reserved = final_rows();
     let cases: Vec<_> = if full {
         reserved.iter().chain(extra.iter()).collect()

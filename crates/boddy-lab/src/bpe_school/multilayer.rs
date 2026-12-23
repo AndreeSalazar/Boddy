@@ -1,4 +1,5 @@
 //! First full causal multilayer training experiment on the BPE school corpus.
+mod lab_data;
 pub mod state;
 use super::{exam_rows, final_rows, hash, tokenizer, train_rows, Encoding, MERGES};
 use boddy_cuda::multilayer as gpu;

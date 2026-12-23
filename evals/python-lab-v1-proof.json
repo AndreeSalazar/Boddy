@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "generator": "original:python-lab-v1",
+  "passed": true,
+  "train_rows": 1748,
+  "held_rows": 260,
+  "train_groups": 490,
+  "held_groups": 130,
+  "train_by_kind": {
+    "code_rust": 768,
+    "code_python": 768,
+    "paragraph_es": 96,
+    "paragraph_en": 96,
+    "learning": 10,
+    "learning_en": 10
+  },
+  "held_by_kind": {
+    "code_rust": 96,
+    "code_python": 96,
+    "paragraph_es": 24,
+    "paragraph_en": 24,
+    "learning": 10,
+    "learning_en": 10
+  },
+  "verification": {
+    "rust_programs": 480,
+    "python_programs": 480,
+    "passed": true
+  },
+  "train_held_prompt_overlap": 0,
+  "train_held_code_story_answer_overlap": 0,
+  "sha256": {
+    "boddy-python-lab-v1.jsonl": "a93e8e08000a2a8b7a28c1fbbb96e6524e5e7fc259abf7f5616a96e1929e470f",
+    "boddy-python-lab-held-v1.jsonl": "bcf1a2ef2ed9485412cee135e3018d6c4f4e0256e1338b8c2f273e7e6eafd4b5"
+  },
+  "limitations": "Controlled synthetic exercises and original templated stories; facts paraphrased from official docs. Fact holdout tests retained knowledge, not new concepts."
+}

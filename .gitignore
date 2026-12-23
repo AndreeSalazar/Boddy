@@ -14,3 +14,6 @@
 /.super-grafo-cache*
 /evals/operative-runs/
 /data/lexical/
+
+/python/**/__pycache__/
+/python/**/*.pyc

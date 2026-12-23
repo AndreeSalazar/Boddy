@@ -236,6 +236,16 @@ pub fn run(args: &[String]) -> Result<(), String> {
             );
             Ok(())
         }
+        [command, steps] if command == "transformer-python-lab" => {
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::state::train_python_lab(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos invalidos")?
+                )?
+            );
+            Ok(())
+        }
         [command, steps] if command == "transformer-300m" => {
             println!(
                 "{}",
