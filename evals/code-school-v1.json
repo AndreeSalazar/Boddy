@@ -1,0 +1,112 @@
+{
+  "items": [
+    {
+      "actual": "Hola mundo\n",
+      "expected": "Hola mundo\n",
+      "id": "hello-rust",
+      "language": "rust",
+      "passed": true,
+      "source": "fn main() {\n    println!(\"Hola mundo\");\n}\n"
+    },
+    {
+      "actual": "Hola mundo\n",
+      "expected": "Hola mundo\n",
+      "id": "hello-python",
+      "language": "python",
+      "passed": true,
+      "source": "print('Hola mundo')\n"
+    },
+    {
+      "actual": "42\n",
+      "expected": "42\n",
+      "id": "function-rust",
+      "language": "rust",
+      "passed": true,
+      "source": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(21));\n}\n"
+    },
+    {
+      "actual": "1\n2\n3\n",
+      "expected": "1\n2\n3\n",
+      "id": "loop-rust",
+      "language": "rust",
+      "passed": true,
+      "source": "fn main() {\n    for i in 1..=3 {\n        println!(\"{i}\");\n    }\n}\n"
+    },
+    {
+      "actual": "Some(42)\nNone\n",
+      "expected": "Some(42)\nNone\n",
+      "id": "checked-rust",
+      "language": "rust",
+      "passed": true,
+      "source": "fn suma(a: i32, b: i32) -> Option<i32> {\n    a.checked_add(b)\n}\nfn main() {\n    println!(\"{:?}\", suma(20, 22));\n    println!(\"{:?}\", suma(i32::MAX, 1));\n}\n"
+    },
+    {
+      "actual": "6\n",
+      "expected": "6\n",
+      "id": "vector-rust",
+      "language": "rust",
+      "passed": true,
+      "source": "fn main() {\n    let datos = vec![1, 2, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n"
+    },
+    {
+      "actual": "4\nRust\n",
+      "expected": "4\nRust\n",
+      "id": "borrow-rust",
+      "language": "rust",
+      "passed": true,
+      "source": "fn longitud(s: &str) -> usize {\n    s.len()\n}\nfn main() {\n    let texto = String::from(\"Rust\");\n    println!(\"{}\", longitud(&texto));\n    println!(\"{texto}\");\n}\n"
+    },
+    {
+      "actual": "42\ntrue\n",
+      "expected": "42\ntrue\n",
+      "id": "result-rust",
+      "language": "rust",
+      "passed": true,
+      "source": "fn numero(s: &str) -> Result<i32, std::num::ParseIntError> {\n    s.parse()\n}\nfn main() {\n    match numero(\"42\") {\n        Ok(n) => println!(\"{n}\"),\n        Err(_) => println!(\"Error\"),\n    }\n    println!(\"{}\", numero(\"abc\").is_err());\n}\n"
+    },
+    {
+      "actual": "42\n",
+      "expected": "42\n",
+      "id": "function-python",
+      "language": "python",
+      "passed": true,
+      "source": "def doble(n):\n    return n * 2\n\nprint(doble(21))\n"
+    },
+    {
+      "actual": "1\n2\n3\n",
+      "expected": "1\n2\n3\n",
+      "id": "loop-python",
+      "language": "python",
+      "passed": true,
+      "source": "for i in range(1, 4):\n    print(i)\n"
+    },
+    {
+      "actual": "20\n",
+      "expected": "20\n",
+      "id": "mean-python",
+      "language": "python",
+      "passed": true,
+      "source": "from statistics import mean\n\ndatos = [10, 20, 30]\nprint(mean(datos))\n"
+    },
+    {
+      "actual": "6\n",
+      "expected": "6\n",
+      "id": "gcd-python",
+      "language": "python",
+      "passed": true,
+      "source": "from math import gcd\n\nprint(gcd(18, 12))\n"
+    },
+    {
+      "actual": "6\n",
+      "expected": "6\n",
+      "id": "list-python",
+      "language": "python",
+      "passed": true,
+      "source": "datos = [1, 2, 3]\nprint(sum(datos))\n"
+    }
+  ],
+  "method": "programas de lección cerrados; no generación libre",
+  "passed": 13,
+  "path": "data/distillation\\code-exam-1798036581436056900",
+  "total": 13
+}

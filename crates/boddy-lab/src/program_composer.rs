@@ -64,7 +64,7 @@ fn python_oracle(expr: &str, a: i128, b: i128) -> Option<i128> {
         _ => None,
     }
 }
-fn executable(name: &str) -> Result<PathBuf, String> {
+pub(super) fn executable(name: &str) -> Result<PathBuf, String> {
     std::env::split_paths(&std::env::var_os("PATH").ok_or("PATH ausente")?)
         .filter(|p| p.is_absolute())
         .map(|p| p.join(name))

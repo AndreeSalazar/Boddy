@@ -167,6 +167,26 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             Ok(())
         }
+        [command] if command == "escala-modelo" => {
+            println!("{}",boddy_lab::bpe_school::scale_report()?);
+            Ok(())
+        }
+        [command] if command == "tokenizador-examen" => {
+            println!("{}",boddy_lab::bpe_school::inspect_tokenizer()?);
+            Ok(())
+        }
+        [command, id] if command == "bpe-examen" => {
+            println!("{}",boddy_lab::bpe_school::evaluate_model(root(),id)?);
+            Ok(())
+        }
+        [command, steps] if command == "bpe-entrenar" => {
+            println!("{}",boddy_lab::bpe_school::train(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            Ok(())
+        }
+        [command] if command == "codigo-examen" => {
+            println!("{}",boddy_lab::code_school::exam(root())?);
+            Ok(())
+        }
         [command, id] if command == "parrafo-examen" => {
             println!("{}", boddy_lab::lexical_chat::paragraph::evaluate_model(root(),id)?);
             Ok(())

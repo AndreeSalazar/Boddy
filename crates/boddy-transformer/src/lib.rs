@@ -2,6 +2,8 @@
 //! Decoder experimental de un bloque, una cabeza causal, RMSNorm y FFN tanh.
 //! La cinta escalar es referencia verificable; no es un kernel optimizado.
 extern crate alloc;
+pub mod bpe;
+pub mod scale;
 pub mod lexical;
 use alloc::{string::String, vec, vec::Vec};
 pub const VOCAB: usize = 256;

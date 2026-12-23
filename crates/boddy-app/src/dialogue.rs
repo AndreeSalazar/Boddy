@@ -120,6 +120,9 @@ pub fn run(
             return Ok(reply(text,"boddy-calculator-v1","calculation"));
         }
         if let Ok(normalized)=neural::normalize(question) {
+            if let Some(lesson)=boddy_lab::code_school::answer(&normalized) {
+                return Ok(lesson);
+            }
             if let Some(content)=social(&normalized) {
                 return Ok(reply(content,"boddy-social-host-v1","social"));
             }

@@ -1,0 +1,62 @@
+{
+  "note": "Presupuesto sin activaciones, buffers, cuantización real ni modelo entrenado. Pesos compartidos, Q/K/V/O y FFN convencional.",
+  "planned_only": true,
+  "stages": [
+    {
+      "adagrad_fp32_min_bytes": 15742464,
+      "adam_fp32_min_bytes": 20989952,
+      "dimensions": 128,
+      "ffn": 512,
+      "fits_12g_full_adagrad_before_activations": true,
+      "fp16_weights_bytes": 2623744,
+      "fp32_weights_bytes": 5247488,
+      "heads": 4,
+      "layers": 4,
+      "parameters": 1311872,
+      "q4_weights_lower_bound_bytes": 655936,
+      "vocab": 4096
+    },
+    {
+      "adagrad_fp32_min_bytes": 165210624,
+      "adam_fp32_min_bytes": 220280832,
+      "dimensions": 384,
+      "ffn": 1536,
+      "fits_12g_full_adagrad_before_activations": true,
+      "fp16_weights_bytes": 27535104,
+      "fp32_weights_bytes": 55070208,
+      "heads": 6,
+      "layers": 6,
+      "parameters": 13767552,
+      "q4_weights_lower_bound_bytes": 6883776,
+      "vocab": 8192
+    },
+    {
+      "adagrad_fp32_min_bytes": 1170441216,
+      "adam_fp32_min_bytes": 1560588288,
+      "dimensions": 768,
+      "ffn": 3072,
+      "fits_12g_full_adagrad_before_activations": true,
+      "fp16_weights_bytes": 195073536,
+      "fp32_weights_bytes": 390147072,
+      "heads": 12,
+      "layers": 12,
+      "parameters": 97536768,
+      "q4_weights_lower_bound_bytes": 48768384,
+      "vocab": 16384
+    },
+    {
+      "adagrad_fp32_min_bytes": 17699266560,
+      "adam_fp32_min_bytes": 23599022080,
+      "dimensions": 2048,
+      "ffn": 8192,
+      "fits_12g_full_adagrad_before_activations": false,
+      "fp16_weights_bytes": 2949877760,
+      "fp32_weights_bytes": 5899755520,
+      "heads": 16,
+      "layers": 28,
+      "parameters": 1474938880,
+      "q4_weights_lower_bound_bytes": 737469440,
+      "vocab": 32000
+    }
+  ]
+}
