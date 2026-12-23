@@ -1,0 +1,768 @@
+{
+  "scope": "on-policy grouped sampled completions, group-normalized exact reward, clipped policy ratio and sampled KL to frozen base; experimental not promoted",
+  "groups": 64,
+  "group_size": 4,
+  "rollouts": 256,
+  "informative_groups": 7,
+  "optimizer_updates": 14,
+  "reward_mean": 0.21484375,
+  "clip": 0.2,
+  "kl_weight": 0.015,
+  "parameters": 18464768,
+  "seconds": 53.7675018000009,
+  "peak_allocated_mib": 3731.19482421875,
+  "before": {
+    "rows": 16,
+    "strict": 3,
+    "correct": 3,
+    "by_lang": {
+      "rust": {
+        "correct": 2,
+        "total": 8
+      },
+      "python": {
+        "correct": 1,
+        "total": 8
+      }
+    },
+    "items": [
+      {
+        "group": "grpo-rust-32",
+        "lang": "rust",
+        "expected": "61",
+        "output": "40\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.263,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-32",
+        "lang": "python",
+        "expected": "61",
+        "output": "40",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.263,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-33",
+        "lang": "rust",
+        "expected": "84",
+        "output": "46",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.263,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-33",
+        "lang": "python",
+        "expected": "84",
+        "output": "49\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.263,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-34",
+        "lang": "rust",
+        "expected": "40",
+        "output": "40\n",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.354,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-34",
+        "lang": "python",
+        "expected": "4 17",
+        "output": "3 [8, 22, 18, 17]\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.354,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-35",
+        "lang": "rust",
+        "expected": "30",
+        "output": "30\n",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.354,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-35",
+        "lang": "python",
+        "expected": "30",
+        "output": "30",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.354,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-36",
+        "lang": "rust",
+        "expected": "68",
+        "output": "33\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.086,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-36",
+        "lang": "python",
+        "expected": "68",
+        "output": "35",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.086,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-37",
+        "lang": "rust",
+        "expected": "100",
+        "output": "42",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.086,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-37",
+        "lang": "python",
+        "expected": "100",
+        "output": "46\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.086,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-38",
+        "lang": "rust",
+        "expected": "23",
+        "output": "26\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.378,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-38",
+        "lang": "python",
+        "expected": "4 28",
+        "output": "6 [13, 12, 11, 28]\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.378,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-39",
+        "lang": "rust",
+        "expected": "41",
+        "output": "20\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.378,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-39",
+        "lang": "python",
+        "expected": "41",
+        "output": "22",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.378,
+        "usage": null
+      }
+    ]
+  },
+  "after": {
+    "rows": 16,
+    "strict": 4,
+    "correct": 4,
+    "by_lang": {
+      "rust": {
+        "correct": 2,
+        "total": 8
+      },
+      "python": {
+        "correct": 2,
+        "total": 8
+      }
+    },
+    "items": [
+      {
+        "group": "grpo-rust-32",
+        "lang": "rust",
+        "expected": "61",
+        "output": "40\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.094,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-32",
+        "lang": "python",
+        "expected": "61",
+        "output": "40",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.094,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-33",
+        "lang": "rust",
+        "expected": "84",
+        "output": "49\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.094,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-33",
+        "lang": "python",
+        "expected": "84",
+        "output": "45\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.094,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-34",
+        "lang": "rust",
+        "expected": "40",
+        "output": "40\n",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.394,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-34",
+        "lang": "python",
+        "expected": "4 17",
+        "output": "3 [8, 22, 18, 17]\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.394,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-35",
+        "lang": "rust",
+        "expected": "30",
+        "output": "30\n",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.394,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-35",
+        "lang": "python",
+        "expected": "30",
+        "output": "30\n",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.394,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-36",
+        "lang": "rust",
+        "expected": "68",
+        "output": "33\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.093,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-36",
+        "lang": "python",
+        "expected": "68",
+        "output": "35",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.093,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-37",
+        "lang": "rust",
+        "expected": "100",
+        "output": "42",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.093,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-37",
+        "lang": "python",
+        "expected": "100",
+        "output": "46\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.093,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-38",
+        "lang": "rust",
+        "expected": "23",
+        "output": "24\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.392,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-38",
+        "lang": "python",
+        "expected": "4 28",
+        "output": "4 [13, 12, 11, 28]\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.392,
+        "usage": null
+      },
+      {
+        "group": "grpo-rust-39",
+        "lang": "rust",
+        "expected": "41",
+        "output": "20\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.392,
+        "usage": null
+      },
+      {
+        "group": "grpo-python-39",
+        "lang": "python",
+        "expected": "41",
+        "output": "41\n",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.392,
+        "usage": null
+      }
+    ]
+  },
+  "crux_before": {
+    "rows": 32,
+    "correct": 7,
+    "scope": "CRUXEval-O 32 pinned samples, literal comparison, not official full metric",
+    "items": [
+      {
+        "id": "sample_103",
+        "expected": "'abcdefghij'",
+        "output": "'aBCdefghij'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_515",
+        "expected": "[10, 8, 6, 4, 2]",
+        "output": "[10, 8, 6, 4, 2]",
+        "correct": true
+      },
+      {
+        "id": "sample_488",
+        "expected": "'5ezmgvn 651h'",
+        "output": "'tezmghvn h'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_307",
+        "expected": "'px|||||cznyf'",
+        "output": "'p|xc|zny|f'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_316",
+        "expected": "'| i am your father |'",
+        "output": "'| i am your father |'",
+        "correct": true
+      },
+      {
+        "id": "sample_401",
+        "expected": "'mathematics'",
+        "output": "'math'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_730",
+        "expected": "2",
+        "output": "3",
+        "correct": false
+      },
+      {
+        "id": "sample_475",
+        "expected": "1",
+        "output": "1",
+        "correct": true
+      },
+      {
+        "id": "sample_762",
+        "expected": "'this and cpanel'",
+        "output": "'ThcPancl'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_489",
+        "expected": "'cifysu'",
+        "output": "'fysiu'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_647",
+        "expected": "['/alcm@ an)t//eprw)/e!/d', 'ujv']",
+        "output": "'/alcm@ an)t//eprw)/e!/d\\nujv'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_460",
+        "expected": "'GENERAL NAGOOR'",
+        "output": "' |     GENERAL NAGOOR | '\n",
+        "correct": false
+      },
+      {
+        "id": "sample_318",
+        "expected": "1",
+        "output": "3",
+        "correct": false
+      },
+      {
+        "id": "sample_136",
+        "expected": "'  a  \\n  bc \\n     \\n  d  \\n  ef '",
+        "output": "\"\"\"\nprint(f\"a\\nbc\\n\\nd\\nef\", 5)\n\"\"\"\nbcd.ef",
+        "correct": false
+      },
+      {
+        "id": "sample_539",
+        "expected": "['']",
+        "output": "['']\n",
+        "correct": true
+      },
+      {
+        "id": "sample_337",
+        "expected": "'LL'",
+        "output": "'IlL6'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_229",
+        "expected": "['9', 'm', 'm', 'A', '1', '0', 'L', 'k']",
+        "output": "[9m, mA, Lk]\n",
+        "correct": false
+      },
+      {
+        "id": "sample_179",
+        "expected": "[2, 0, 6, 2, 1, 7, 1, 2, 6, 0, 2]",
+        "output": "[0, 2, 2, 6, 7, 1]",
+        "correct": false
+      },
+      {
+        "id": "sample_604",
+        "expected": "True",
+        "output": "True",
+        "correct": true
+      },
+      {
+        "id": "sample_734",
+        "expected": "[5, 3, 3, 7]",
+        "output": "[5, 7]\n",
+        "correct": false
+      },
+      {
+        "id": "sample_455",
+        "expected": "'?XyZ'",
+        "output": "'?XYZZ'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_305",
+        "expected": "'o hoseto'",
+        "output": "'ohystore'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_341",
+        "expected": "{}",
+        "output": "{}",
+        "correct": true
+      },
+      {
+        "id": "sample_294",
+        "expected": "'2$z&5H3*1a@#a*1hris'",
+        "output": "\"$$xz&5H3*1a@#a*1hris\"\n",
+        "correct": false
+      },
+      {
+        "id": "sample_434",
+        "expected": "8",
+        "output": "6",
+        "correct": false
+      },
+      {
+        "id": "sample_366",
+        "expected": "''",
+        "output": "'ello , World!'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_632",
+        "expected": "[0, 0, 1, 4, 5, 7, 9, 25, 63, 87]",
+        "output": "[0, 0, 1, 25, 4, 63, 87, 9, 5, 7]\n",
+        "correct": false
+      },
+      {
+        "id": "sample_22",
+        "expected": "[0]",
+        "output": "0",
+        "correct": false
+      },
+      {
+        "id": "sample_525",
+        "expected": "('TEXT', 'CODE')",
+        "output": "(3, 7)",
+        "correct": false
+      },
+      {
+        "id": "sample_420",
+        "expected": "True",
+        "output": "True",
+        "correct": true
+      },
+      {
+        "id": "sample_660",
+        "expected": "4",
+        "output": "10",
+        "correct": false
+      },
+      {
+        "id": "sample_360",
+        "expected": "'g'",
+        "output": "'ggg...'\n",
+        "correct": false
+      }
+    ]
+  },
+  "crux_after": {
+    "rows": 32,
+    "correct": 6,
+    "scope": "CRUXEval-O 32 pinned samples, literal comparison, not official full metric",
+    "items": [
+      {
+        "id": "sample_103",
+        "expected": "'abcdefghij'",
+        "output": "'aBCdefghij'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_515",
+        "expected": "[10, 8, 6, 4, 2]",
+        "output": "[10, 8, 6, 4, 2]",
+        "correct": true
+      },
+      {
+        "id": "sample_488",
+        "expected": "'5ezmgvn 651h'",
+        "output": "'tezmghvn h'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_307",
+        "expected": "'px|||||cznyf'",
+        "output": "'p|xcznyf|'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_316",
+        "expected": "'| i am your father |'",
+        "output": "| i | a | m | y | o | r | f | a | t | h | e | r | |\n",
+        "correct": false
+      },
+      {
+        "id": "sample_401",
+        "expected": "'mathematics'",
+        "output": "' mathematics'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_730",
+        "expected": "2",
+        "output": "3",
+        "correct": false
+      },
+      {
+        "id": "sample_475",
+        "expected": "1",
+        "output": "1",
+        "correct": true
+      },
+      {
+        "id": "sample_762",
+        "expected": "'this and cpanel'",
+        "output": "'ThcPancl'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_489",
+        "expected": "'cifysu'",
+        "output": "'fysiu'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_647",
+        "expected": "['/alcm@ an)t//eprw)/e!/d', 'ujv']",
+        "output": "'/alcm@ an)t//eprw)/e!/d\\nujv'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_460",
+        "expected": "'GENERAL NAGOOR'",
+        "output": "' |     GENERAL NAGOOR | '\n",
+        "correct": false
+      },
+      {
+        "id": "sample_318",
+        "expected": "1",
+        "output": "3",
+        "correct": false
+      },
+      {
+        "id": "sample_136",
+        "expected": "'  a  \\n  bc \\n     \\n  d  \\n  ef '",
+        "output": "\"\"\"\n    a   b   c   \n    d   e   f\n\"\"\"\n",
+        "correct": false
+      },
+      {
+        "id": "sample_539",
+        "expected": "['']",
+        "output": "['']\n",
+        "correct": true
+      },
+      {
+        "id": "sample_337",
+        "expected": "'LL'",
+        "output": "'IlL6'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_229",
+        "expected": "['9', 'm', 'm', 'A', '1', '0', 'L', 'k']",
+        "output": "[9m, mA, Lk]\n",
+        "correct": false
+      },
+      {
+        "id": "sample_179",
+        "expected": "[2, 0, 6, 2, 1, 7, 1, 2, 6, 0, 2]",
+        "output": "[0, 2, 2, 6, 7, 1]",
+        "correct": false
+      },
+      {
+        "id": "sample_604",
+        "expected": "True",
+        "output": "True",
+        "correct": true
+      },
+      {
+        "id": "sample_734",
+        "expected": "[5, 3, 3, 7]",
+        "output": "[5, 7]\n",
+        "correct": false
+      },
+      {
+        "id": "sample_455",
+        "expected": "'?XyZ'",
+        "output": "'?XYZZ'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_305",
+        "expected": "'o hoseto'",
+        "output": "'ohsteto'\n",
+        "correct": false
+      },
+      {
+        "id": "sample_341",
+        "expected": "{}",
+        "output": "{}",
+        "correct": true
+      },
+      {
+        "id": "sample_294",
+        "expected": "'2$z&5H3*1a@#a*1hris'",
+        "output": "\"$$xz&5H3*1a@#a*1hris\"\n",
+        "correct": false
+      },
+      {
+        "id": "sample_434",
+        "expected": "8",
+        "output": "6\n",
+        "correct": false
+      },
+      {
+        "id": "sample_366",
+        "expected": "''",
+        "output": "'ello '\n",
+        "correct": false
+      },
+      {
+        "id": "sample_632",
+        "expected": "[0, 0, 1, 4, 5, 7, 9, 25, 63, 87]",
+        "output": "[0, 0, 1, 25, 4, 63, 87, 9, 5, 7]\n",
+        "correct": false
+      },
+      {
+        "id": "sample_22",
+        "expected": "[0]",
+        "output": "0",
+        "correct": false
+      },
+      {
+        "id": "sample_525",
+        "expected": "('TEXT', 'CODE')",
+        "output": "(3, 7)\n",
+        "correct": false
+      },
+      {
+        "id": "sample_420",
+        "expected": "True",
+        "output": "True",
+        "correct": true
+      },
+      {
+        "id": "sample_660",
+        "expected": "4",
+        "output": "10",
+        "correct": false
+      },
+      {
+        "id": "sample_360",
+        "expected": "'g'",
+        "output": "'ggg...'\n",
+        "correct": false
+      }
+    ]
+  },
+  "base_unchanged": true,
+  "adapter_sha256": "3cb40ce8701a6ca7e60f0778f28de649c731d0f784df6f7ef9fac579509a7c2c"
+}
