@@ -285,6 +285,14 @@
       "layer": 0
     },
     {
+      "id": "pretrained-student-lab-v2",
+      "path": "python/boddy_lab/evaluation/pretrained_student.py",
+      "purpose": "Adaptador LoRA experimental de Qwen 0.5B con curriculum local y examen reservado; no activo en chat",
+      "status": "partial",
+      "dependencies": [],
+      "layer": 1
+    },
+    {
       "id": "review-moe-lab-v1",
       "path": "python/boddy_lab/evaluation/metacognition.py",
       "purpose": "MoE experimental de revision estructurada; predicciones auditadas por Rust, sin activar chat",
