@@ -1,0 +1,1047 @@
+{
+  "scope": "new output-tracing exam; curated fixtures executed, never model outputs; no promotion",
+  "teacher": {
+    "rows": 24,
+    "strict": 12,
+    "correct": 12,
+    "by_lang": {
+      "rust": {
+        "correct": 5,
+        "total": 12
+      },
+      "python": {
+        "correct": 7,
+        "total": 12
+      }
+    },
+    "items": [
+      {
+        "group": "challenge-rust-0",
+        "lang": "rust",
+        "expected": "30",
+        "output": "58",
+        "strict": false,
+        "correct": false,
+        "seconds": 6.177,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 120,
+          "total_tokens": 123,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-1",
+        "lang": "rust",
+        "expected": "[6, 1, 7]",
+        "output": "[3, 1, 7]",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.423,
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 102,
+          "total_tokens": 112,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-2",
+        "lang": "rust",
+        "expected": "16",
+        "output": "16",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.211,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 98,
+          "total_tokens": 101,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-3",
+        "lang": "rust",
+        "expected": "9",
+        "output": "0",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.217,
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 100,
+          "total_tokens": 102,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-4",
+        "lang": "rust",
+        "expected": "8",
+        "output": "16",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.221,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 101,
+          "total_tokens": 104,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-5",
+        "lang": "rust",
+        "expected": "5 4",
+        "output": "4 4",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.219,
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 91,
+          "total_tokens": 95,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-6",
+        "lang": "rust",
+        "expected": "26",
+        "output": "26",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.236,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 107,
+          "total_tokens": 110,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-7",
+        "lang": "rust",
+        "expected": "72",
+        "output": "12",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.185,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 98,
+          "total_tokens": 101,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-8",
+        "lang": "rust",
+        "expected": "18",
+        "output": "24",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.243,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 102,
+          "total_tokens": 105,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-9",
+        "lang": "rust",
+        "expected": "ERROR",
+        "output": "ERROR",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.171,
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 86,
+          "total_tokens": 88,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-10",
+        "lang": "rust",
+        "expected": "31",
+        "output": "31",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.183,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 97,
+          "total_tokens": 100,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-rust-11",
+        "lang": "rust",
+        "expected": "None",
+        "output": "None",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.179,
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 89,
+          "total_tokens": 91,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-0",
+        "lang": "python",
+        "expected": "4 [4, 9]",
+        "output": "3 [4, 9]",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.341,
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 94,
+          "total_tokens": 102,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-1",
+        "lang": "python",
+        "expected": "9 1",
+        "output": "9 1",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.219,
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 96,
+          "total_tokens": 100,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-2",
+        "lang": "python",
+        "expected": "30",
+        "output": "20",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.199,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 91,
+          "total_tokens": 94,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-3",
+        "lang": "python",
+        "expected": "[40, 20]",
+        "output": "[40, 20]",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.324,
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 86,
+          "total_tokens": 95,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-4",
+        "lang": "python",
+        "expected": "53",
+        "output": "24",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.195,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 84,
+          "total_tokens": 87,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-5",
+        "lang": "python",
+        "expected": "b",
+        "output": "b",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.16,
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 88,
+          "total_tokens": 90,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-6",
+        "lang": "python",
+        "expected": "[1, 9]",
+        "output": "[1, 9]",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.279,
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 84,
+          "total_tokens": 91,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-7",
+        "lang": "python",
+        "expected": "4 5",
+        "output": "4 6",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.198,
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 79,
+          "total_tokens": 83,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-8",
+        "lang": "python",
+        "expected": "3 2",
+        "output": "3 2",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.214,
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 93,
+          "total_tokens": 97,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-9",
+        "lang": "python",
+        "expected": "ERROR",
+        "output": "ZeroDivisionError: integer division or modulo by zero",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.376,
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 68,
+          "total_tokens": 79,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-10",
+        "lang": "python",
+        "expected": "[4, 7]",
+        "output": "[4, 7]",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.261,
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 81,
+          "total_tokens": 88,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      },
+      {
+        "group": "challenge-python-11",
+        "lang": "python",
+        "expected": "14",
+        "output": "14",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.193,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 85,
+          "total_tokens": 88,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        }
+      }
+    ]
+  },
+  "before": {
+    "rows": 24,
+    "strict": 7,
+    "correct": 7,
+    "by_lang": {
+      "rust": {
+        "correct": 2,
+        "total": 12
+      },
+      "python": {
+        "correct": 5,
+        "total": 12
+      }
+    },
+    "items": [
+      {
+        "group": "challenge-rust-0",
+        "lang": "rust",
+        "expected": "30",
+        "output": "24",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.407,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-1",
+        "lang": "rust",
+        "expected": "[6, 1, 7]",
+        "output": "[1, 9, 7]\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.407,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-2",
+        "lang": "rust",
+        "expected": "16",
+        "output": "16",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.407,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-3",
+        "lang": "rust",
+        "expected": "9",
+        "output": "10\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.407,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-4",
+        "lang": "rust",
+        "expected": "8",
+        "output": "24\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.119,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-5",
+        "lang": "rust",
+        "expected": "5 4",
+        "output": "4 6\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.119,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-6",
+        "lang": "rust",
+        "expected": "26",
+        "output": "24",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.119,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-7",
+        "lang": "rust",
+        "expected": "72",
+        "output": "120\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.119,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-8",
+        "lang": "rust",
+        "expected": "18",
+        "output": "24\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.097,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-9",
+        "lang": "rust",
+        "expected": "ERROR",
+        "output": "test\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.097,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-10",
+        "lang": "rust",
+        "expected": "31",
+        "output": "31\n",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.097,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-11",
+        "lang": "rust",
+        "expected": "None",
+        "output": "135",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.097,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-0",
+        "lang": "python",
+        "expected": "4 [4, 9]",
+        "output": "3 [4]\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.206,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-1",
+        "lang": "python",
+        "expected": "9 1",
+        "output": "9 2\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.206,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-2",
+        "lang": "python",
+        "expected": "30",
+        "output": "37\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.206,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-3",
+        "lang": "python",
+        "expected": "[40, 20]",
+        "output": "[40, 20]\n",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.206,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-4",
+        "lang": "python",
+        "expected": "53",
+        "output": "6\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.16,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-5",
+        "lang": "python",
+        "expected": "b",
+        "output": "z",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.16,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-6",
+        "lang": "python",
+        "expected": "[1, 9]",
+        "output": "[1, 9]\n",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.16,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-7",
+        "lang": "python",
+        "expected": "4 5",
+        "output": "4 6",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.16,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-8",
+        "lang": "python",
+        "expected": "3 2",
+        "output": "3 2\n",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.169,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-9",
+        "lang": "python",
+        "expected": "ERROR",
+        "output": "ERROR",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.169,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-10",
+        "lang": "python",
+        "expected": "[4, 7]",
+        "output": "[4, 6]\n",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.169,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-11",
+        "lang": "python",
+        "expected": "14",
+        "output": "14",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.169,
+        "usage": null
+      }
+    ]
+  },
+  "after": {
+    "rows": 24,
+    "strict": 5,
+    "correct": 5,
+    "by_lang": {
+      "rust": {
+        "correct": 3,
+        "total": 12
+      },
+      "python": {
+        "correct": 2,
+        "total": 12
+      }
+    },
+    "items": [
+      {
+        "group": "challenge-rust-0",
+        "lang": "rust",
+        "expected": "30",
+        "output": "48",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.223,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-1",
+        "lang": "rust",
+        "expected": "[6, 1, 7]",
+        "output": "[1, 3, 7]",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.223,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-2",
+        "lang": "rust",
+        "expected": "16",
+        "output": "16",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.223,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-3",
+        "lang": "rust",
+        "expected": "9",
+        "output": "9",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.223,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-4",
+        "lang": "rust",
+        "expected": "8",
+        "output": "4",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.094,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-5",
+        "lang": "rust",
+        "expected": "5 4",
+        "output": "3 3",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.094,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-6",
+        "lang": "rust",
+        "expected": "26",
+        "output": "25",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.094,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-7",
+        "lang": "rust",
+        "expected": "72",
+        "output": "15",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.094,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-8",
+        "lang": "rust",
+        "expected": "18",
+        "output": "19",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.089,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-9",
+        "lang": "rust",
+        "expected": "ERROR",
+        "output": "test",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.089,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-10",
+        "lang": "rust",
+        "expected": "31",
+        "output": "31",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.089,
+        "usage": null
+      },
+      {
+        "group": "challenge-rust-11",
+        "lang": "rust",
+        "expected": "None",
+        "output": "135",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.089,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-0",
+        "lang": "python",
+        "expected": "4 [4, 9]",
+        "output": "3 4",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.195,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-1",
+        "lang": "python",
+        "expected": "9 1",
+        "output": "9 2",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.195,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-2",
+        "lang": "python",
+        "expected": "30",
+        "output": "9",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.195,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-3",
+        "lang": "python",
+        "expected": "[40, 20]",
+        "output": "[30, 10]",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.195,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-4",
+        "lang": "python",
+        "expected": "53",
+        "output": "6",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.088,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-5",
+        "lang": "python",
+        "expected": "b",
+        "output": "b",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.088,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-6",
+        "lang": "python",
+        "expected": "[1, 9]",
+        "output": "{1}",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.088,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-7",
+        "lang": "python",
+        "expected": "4 5",
+        "output": "3 4",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.088,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-8",
+        "lang": "python",
+        "expected": "3 2",
+        "output": "3 3",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.232,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-9",
+        "lang": "python",
+        "expected": "ERROR",
+        "output": "ERROR",
+        "strict": true,
+        "correct": true,
+        "seconds": 0.232,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-10",
+        "lang": "python",
+        "expected": "[4, 7]",
+        "output": "[2, 5, 8]",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.232,
+        "usage": null
+      },
+      {
+        "group": "challenge-python-11",
+        "lang": "python",
+        "expected": "14",
+        "output": "18",
+        "strict": false,
+        "correct": false,
+        "seconds": 0.232,
+        "usage": null
+      }
+    ]
+  },
+  "training_examples": 532,
+  "transfer_examples": 384,
+  "replay_examples": 148,
+  "target_tokens": 8857,
+  "trainable": 18464768,
+  "elapsed_seconds": 140.15472569999838,
+  "peak_allocated_mib": 4446.57080078125,
+  "losses": [
+    {
+      "step": 24,
+      "loss": 0.7272411584854126
+    },
+    {
+      "step": 48,
+      "loss": 2.156700849533081
+    },
+    {
+      "step": 72,
+      "loss": 0.0014215948758646846
+    },
+    {
+      "step": 96,
+      "loss": 0.00010024092625826597
+    },
+    {
+      "step": 120,
+      "loss": 0.00022164444089867175
+    },
+    {
+      "step": 144,
+      "loss": 3.069082021713257
+    },
+    {
+      "step": 168,
+      "loss": 0.0026216546539217234
+    },
+    {
+      "step": 192,
+      "loss": 0.001141758868470788
+    },
+    {
+      "step": 216,
+      "loss": 6.670879520243034e-05
+    },
+    {
+      "step": 240,
+      "loss": 0.017645806074142456
+    },
+    {
+      "step": 264,
+      "loss": 6.842259608674794e-05
+    },
+    {
+      "step": 288,
+      "loss": 0.0004886269452981651
+    },
+    {
+      "step": 312,
+      "loss": 1.9251128435134888
+    },
+    {
+      "step": 336,
+      "loss": 2.073421001434326
+    },
+    {
+      "step": 360,
+      "loss": 0.0010099258506670594
+    },
+    {
+      "step": 384,
+      "loss": 0.001271601184271276
+    },
+    {
+      "step": 408,
+      "loss": 0.0001502072555013001
+    },
+    {
+      "step": 432,
+      "loss": 1.5932551622390747
+    },
+    {
+      "step": 456,
+      "loss": 0.00013784300244878978
+    },
+    {
+      "step": 480,
+      "loss": 1.4724452495574951
+    },
+    {
+      "step": 504,
+      "loss": 0.00011307714157737792
+    },
+    {
+      "step": 528,
+      "loss": 0.00038282337482087314
+    }
+  ],
+  "retention": {
+    "rows": 12,
+    "before_exact": 6,
+    "after_exact": 8
+  },
+  "base_unchanged": true,
+  "prior_adapter_unchanged": true,
+  "new_adapter_sha256": "e8977a71b45851e6035b313192dc020dda7b95109d226532dc8c750701101e9a"
+}

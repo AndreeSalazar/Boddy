@@ -1,0 +1,194 @@
+[
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet a=[3,9,12,5]; let s:i32=a.iter().enumerate().filter(|(i,_)|i%2==0).map(|(_,v)|v*2).sum(); println!(\"{s}\");\n}",
+    "group": "challenge-rust-0",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet a=[3,9,12,5]; let s:i32=a.iter().enumerate().filter(|(i,_)|i%2==0).map(|(_,v)|v*2).sum(); println!(\"{s}\");\n}",
+    "a": "30"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet mut v=vec![1,4,7]; let x=v.remove(1); v.insert(0,x+2); println!(\"{:?}\",v);\n}",
+    "group": "challenge-rust-1",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet mut v=vec![1,4,7]; let x=v.remove(1); v.insert(0,x+2); println!(\"{:?}\",v);\n}",
+    "a": "[6, 1, 7]"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet r:Result<i32,&str>=Ok(9); println!(\"{}\",r.map(|x|x+7).unwrap_or(0));\n}",
+    "group": "challenge-rust-2",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet r:Result<i32,&str>=Ok(9); println!(\"{}\",r.map(|x|x+7).unwrap_or(0));\n}",
+    "a": "16"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet a:Option<i32>=None; println!(\"{}\",a.or(Some(19)).map(|x|x/2).unwrap_or(0));\n}",
+    "group": "challenge-rust-3",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet a:Option<i32>=None; println!(\"{}\",a.or(Some(19)).map(|x|x/2).unwrap_or(0));\n}",
+    "a": "9"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet a=[8,2,4,6]; let b=&a[1..3]; println!(\"{}\",b.iter().product::<i32>());\n}",
+    "group": "challenge-rust-4",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet a=[8,2,4,6]; let b=&a[1..3]; println!(\"{}\",b.iter().product::<i32>());\n}",
+    "a": "8"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet s=String::from(\"café\"); println!(\"{} {}\",s.len(),s.chars().count());\n}",
+    "group": "challenge-rust-5",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet s=String::from(\"café\"); println!(\"{} {}\",s.len(),s.chars().count());\n}",
+    "a": "5 4"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet mut x=18; let inc=|n:&mut i32|*n+=4; inc(&mut x); inc(&mut x); println!(\"{x}\");\n}",
+    "group": "challenge-rust-6",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet mut x=18; let inc=|n:&mut i32|*n+=4; inc(&mut x); inc(&mut x); println!(\"{x}\");\n}",
+    "a": "26"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet a=[2,3,5]; println!(\"{}\",a.iter().fold(1,|acc,x|acc*(*x+1)));\n}",
+    "group": "challenge-rust-7",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet a=[2,3,5]; println!(\"{}\",a.iter().fold(1,|acc,x|acc*(*x+1)));\n}",
+    "a": "72"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet v=vec![6,8,10]; let s:i32=v.iter().rev().take(2).sum(); println!(\"{s}\");\n}",
+    "group": "challenge-rust-8",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet v=vec![6,8,10]; let s:i32=v.iter().rev().take(2).sum(); println!(\"{s}\");\n}",
+    "a": "18"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet s=String::from(\"test\"); let t=s; println!(\"{}\",s);\n}",
+    "group": "challenge-rust-9",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet s=String::from(\"test\"); let t=s; println!(\"{}\",s);\n}",
+    "a": "ERROR"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet a=[1,4,9,16]; println!(\"{}\",a.get(5).copied().unwrap_or(31));\n}",
+    "group": "challenge-rust-10",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet a=[1,4,9,16]; println!(\"{}\",a.get(5).copied().unwrap_or(31));\n}",
+    "a": "31"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet n:i8=120; println!(\"{:?}\",n.checked_add(15));\n}",
+    "group": "challenge-rust-11",
+    "split": "held",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet n:i8=120; println!(\"{:?}\",n.checked_add(15));\n}",
+    "a": "None"
+  },
+  {
+    "lang": "python",
+    "source_code": "a=[1,4,9]; b=a; b.append(16); c=a[1:]; c.pop(); print(len(a),c)",
+    "group": "challenge-python-0",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\na=[1,4,9]; b=a; b.append(16); c=a[1:]; c.pop(); print(len(a),c)",
+    "a": "4 [4, 9]"
+  },
+  {
+    "lang": "python",
+    "source_code": "d={\"x\":2,\"y\":7}; d[\"x\"]=d.get(\"x\",0)+d.pop(\"y\"); print(d[\"x\"],len(d))",
+    "group": "challenge-python-1",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\nd={\"x\":2,\"y\":7}; d[\"x\"]=d.get(\"x\",0)+d.pop(\"y\"); print(d[\"x\"],len(d))",
+    "a": "9 1"
+  },
+  {
+    "lang": "python",
+    "source_code": "v=[2,5,7,10]; print(sum(i*x for i,x in enumerate(v) if x%2==0))",
+    "group": "challenge-python-2",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\nv=[2,5,7,10]; print(sum(i*x for i,x in enumerate(v) if x%2==0))",
+    "a": "30"
+  },
+  {
+    "lang": "python",
+    "source_code": "a=[10,20,30,40,50]; print(a[-2::-2])",
+    "group": "challenge-python-3",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\na=[10,20,30,40,50]; print(a[-2::-2])",
+    "a": "[40, 20]"
+  },
+  {
+    "lang": "python",
+    "source_code": "x=8\nfor n in range(1,4): x=x*2-n\nprint(x)",
+    "group": "challenge-python-4",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\nx=8\nfor n in range(1,4): x=x*2-n\nprint(x)",
+    "a": "53"
+  },
+  {
+    "lang": "python",
+    "source_code": "a=[(2,\"b\"),(1,\"z\"),(2,\"a\")]; print(sorted(a)[-1][1])",
+    "group": "challenge-python-5",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\na=[(2,\"b\"),(1,\"z\"),(2,\"a\")]; print(sorted(a)[-1][1])",
+    "a": "b"
+  },
+  {
+    "lang": "python",
+    "source_code": "a={1,3,5}; b={3,5,9}; print(sorted(a^b))",
+    "group": "challenge-python-6",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\na={1,3,5}; b={3,5,9}; print(sorted(a^b))",
+    "a": "[1, 9]"
+  },
+  {
+    "lang": "python",
+    "source_code": "s=\"café\"; print(len(s),len(s.encode(\"utf-8\")))",
+    "group": "challenge-python-7",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\ns=\"café\"; print(len(s),len(s.encode(\"utf-8\")))",
+    "a": "4 5"
+  },
+  {
+    "lang": "python",
+    "source_code": "def f(a):\n    a=a+[7]\n    return len(a)\nv=[1,2]; print(f(v),len(v))",
+    "group": "challenge-python-8",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\ndef f(a):\n    a=a+[7]\n    return len(a)\nv=[1,2]; print(f(v),len(v))",
+    "a": "3 2"
+  },
+  {
+    "lang": "python",
+    "source_code": "print(3//0)",
+    "group": "challenge-python-9",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\nprint(3//0)",
+    "a": "ERROR"
+  },
+  {
+    "lang": "python",
+    "source_code": "print([x for x in range(2,9) if x%3==1])",
+    "group": "challenge-python-10",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\nprint([x for x in range(2,9) if x%3==1])",
+    "a": "[4, 7]"
+  },
+  {
+    "lang": "python",
+    "source_code": "def f(*args):\n    return sum(args[1:])\nprint(f(4,6,8))",
+    "group": "challenge-python-11",
+    "split": "held",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\ndef f(*args):\n    return sum(args[1:])\nprint(f(4,6,8))",
+    "a": "14"
+  }
+]
