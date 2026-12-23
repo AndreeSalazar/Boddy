@@ -5,7 +5,7 @@
     {
       "id": "boddy-agent",
       "path": "crates/boddy-agent",
-      "purpose": "Investigador de lectura y controlador Rust de ranking, propuesta y verificacion acotada",
+      "purpose": "Investigador de lectura y autoescuela Rust de seleccion, verificacion y transferencia acotada",
       "status": "implemented",
       "no_std": false,
       "dependencies": [

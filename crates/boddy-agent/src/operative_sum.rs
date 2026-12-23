@@ -2,7 +2,7 @@
 //! Los planes son cerrados y los argumentos solo se pasan al verificador.
 use crate::operative_practice::{checked, new_run, write_new};
 use crate::operative_variant::installed_compiler;
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 use std::{fs, path::Path, process::Command};
 
 const EXERCISE: &str = "suma-segura-rust";
@@ -154,8 +154,7 @@ fn attempt(
         no,
         plan,
         Operation::Add,
-        &LESSON,
-        &EXAM,
+        (&LESSON, &EXAM),
     )
 }
 
@@ -166,9 +165,9 @@ fn evaluate(
     no: u8,
     plan: Plan,
     operation: Operation,
-    lesson: &[Case],
-    exam: &[Case],
+    cases: (&[Case], &[Case]),
 ) -> Result<Value, String> {
+    let (lesson, exam) = cases;
     let rel = parent.join(format!("intento-{no}"));
     let dir = checked(root, &rel)?;
     fs::create_dir(&dir).map_err(|e| e.to_string())?;
@@ -300,7 +299,7 @@ fn proof_id(path: &str) -> Option<&str> {
     Some(id)
 }
 
-fn stored_skill(packet: &Value) -> Result<&Value, String> {
+pub(super) fn stored_skill(packet: &Value) -> Result<&Value, String> {
     if packet["decision"]["estado"] == "fuente_por_revisar" {
         return Err(
             "SUPER GRAFO detectó que la prueba cambió o falta; no se reutiliza la regla.".into(),
@@ -377,16 +376,18 @@ pub fn save_rules(root: &Path) -> Result<Value, String> {
     }))
 }
 
+pub(super) fn query_skill(root: &Path) -> Result<Value, String> {
+    boddy_supergrafo::knowledge(
+        root,
+        false,
+        &json!({"clave":SKILL_KEY,"pregunta":"regla de aritmética comprobada i32"}),
+    )
+}
+
 pub fn transfer(root: &Path, use_memory: bool) -> Result<Value, String> {
     let root = root.canonicalize().map_err(|e| e.to_string())?;
     let (proven, origin, verified, report) = if use_memory {
-        let packet = boddy_supergrafo::knowledge(
-            &root,
-            false,
-            &json!({
-                "clave":SKILL_KEY,"pregunta":"regla de aritmética comprobada i32"
-            }),
-        )?;
+        let packet = query_skill(&root)?;
         let fiche = stored_skill(&packet)?;
         // Interpret only the closed rule, never executable text from the graph.
         let plan = Plan {
@@ -441,8 +442,7 @@ fn transfer_verified(
             num,
             plan,
             Operation::Multiply,
-            &[],
-            cases,
+            (&[], cases),
         )
     };
     let plain = run_product(1, baseline, &PRODUCT)?;
@@ -526,22 +526,18 @@ mod tests {
         assert!(stored_skill(&make(SKILL_VERSION, SKILL_CLAIM, valid)).is_ok());
         assert!(stored_skill(&make("otro", SKILL_CLAIM, valid)).is_err());
         assert!(stored_skill(&make(SKILL_VERSION, "texto externo", valid)).is_err());
-        assert!(
-            stored_skill(&make(
-                SKILL_VERSION,
-                SKILL_CLAIM,
-                "evals/operative-runs/../secrets.txt"
-            ))
-            .is_err()
-        );
-        assert!(
-            stored_skill(&make(
-                SKILL_VERSION,
-                SKILL_CLAIM,
-                "evals/operative-runs/suma-segura-rust-+1-2.txt"
-            ))
-            .is_err()
-        );
+        assert!(stored_skill(&make(
+            SKILL_VERSION,
+            SKILL_CLAIM,
+            "evals/operative-runs/../secrets.txt"
+        ))
+        .is_err());
+        assert!(stored_skill(&make(
+            SKILL_VERSION,
+            SKILL_CLAIM,
+            "evals/operative-runs/suma-segura-rust-+1-2.txt"
+        ))
+        .is_err());
         let mut changed = make(SKILL_VERSION, SKILL_CLAIM, valid);
         changed["decision"]["estado"] = json!("fuente_por_revisar");
         assert!(stored_skill(&changed).is_err());

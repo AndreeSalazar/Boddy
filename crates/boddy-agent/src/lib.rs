@@ -5,6 +5,8 @@ mod report;
 pub mod rust_school;
 pub mod operative_practice;
 pub mod operative_sum;
+pub mod auto_school;
+pub mod auto_web;
 pub mod operative_variant;
 use boddy_core::{Mission, Policy, Task, Tool};
 use serde_json::{json, Value};

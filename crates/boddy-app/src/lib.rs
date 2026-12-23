@@ -132,6 +132,28 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{result}");
             Ok(())
         }
+        [command, flags @ ..] if command == "autoescuela-web" => {
+            let (refresh, source) = match flags {
+                [] => (false, None),
+                [flag] if flag == "--actualizar" => (true, None),
+                [flag, source] if flag == "--actualizar" => (true, Some(source.as_str())),
+                _ => return Err("Uso: autoescuela-web [--actualizar [fuente]]".into()),
+            };
+            println!("{}", boddy_agent::auto_web::study(root(), refresh, source)?);
+            Ok(())
+        }
+        [command, flags @ ..] if command == "autoescuela-rust" => {
+            let result = match flags {
+                [flag] if flag == "--estado" => boddy_agent::auto_school::status(root())?,
+                [flag] if flag == "--ciclo" => boddy_agent::auto_school::cycle(root())?,
+                _ => return Err("Uso: autoescuela-rust --estado|--ciclo".into()),
+            };
+            println!("{result}");
+            if result["state"] == "Stopped" {
+                return Err("El ciclo se detuvo; revisa la evidencia o el examen.".into());
+            }
+            Ok(())
+        }
         [command, exercise, options @ ..] if command == "practica" && exercise == "saludo-rust" => {
             let register = match options {
                 [] => false,
@@ -340,7 +362,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         [] => {
-            println!("Boddy — IA personal local\n\nComandos:\n  practica hola-mundo|hola-rust (genera y verifica un archivo de práctica)\n  practica saludo-rust [--registrar] (compila y prueba dos planes cerrados)\n  practica suma-segura-rust (examen local de formato y desbordamiento)\n  practica guardar-reglas-rust (verifica y guarda en SUPER GRAFO)\n  practica transferencia-rust [--desde-memoria] (reutiliza correcciones con control de contrato)\n  guion [--borrador-local|--simular|--arco] (continuidad de personajes, JSON por stdin)\n  profesor (JSON: estado o consultar pregunta pública a NVIDIA)\n  web-rust (JSON: catalogo, actualizar, consultar, historial, valorar)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
+            println!("Boddy — IA personal local\n\nComandos:\n  autoescuela-web [--actualizar [fuente]] (capturas oficiales y comprobación de citas)\n  autoescuela-rust --estado|--ciclo (aprendizaje acotado y transferencia con SUPER GRAFO)\n  practica hola-mundo|hola-rust (genera y verifica un archivo de práctica)\n  practica saludo-rust [--registrar] (compila y prueba dos planes cerrados)\n  practica suma-segura-rust (examen local de formato y desbordamiento)\n  practica guardar-reglas-rust (verifica y guarda en SUPER GRAFO)\n  practica transferencia-rust [--desde-memoria] (reutiliza correcciones con control de contrato)\n  guion [--borrador-local|--simular|--arco] (continuidad de personajes, JSON por stdin)\n  profesor (JSON: estado o consultar pregunta pública a NVIDIA)\n  web-rust (JSON: catalogo, actualizar, consultar, historial, valorar)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
             Ok(())
         }
         [command] if command == "proposito" => {

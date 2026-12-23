@@ -1,7 +1,7 @@
 # Nodos de Boddy
 
 ## crates/boddy-agent
-Investigador de lectura y controlador Rust de ranking, propuesta y verificacion acotada. Estado: implemented. Dependencias: boddy-core, boddy-inference, boddy-reader, boddy-rust-tasks, boddy-supergrafo.
+Investigador de lectura y autoescuela Rust de seleccion, verificacion y transferencia acotada. Estado: implemented. Dependencias: boddy-core, boddy-inference, boddy-reader, boddy-rust-tasks, boddy-supergrafo.
 
 ## crates/boddy-core
 Estados, cupos y evidencia. Estado: implemented. Dependencias: boddy-contracts, boddy-mission, boddy-policy.

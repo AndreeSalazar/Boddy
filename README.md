@@ -115,6 +115,12 @@ La capacidad real del motor se consulta antes de preparar el chat; si
 pides 8K con el perfil de 4K, Boddy aplica el presupuesto menor.
 El lanzador no reinicia una instancia que ya esté atendiendo.
 
+## Autoescuela Rust
+
+`autoescuela-rust --estado` diagnostica una habilidad vigente o ausente;
+`--ciclo` elige la lección o reutiliza la regla y verifica la transferencia.
+Consulta [Autoescuela](docs/AUTOESCUELA.md) para ejecutar y comprobar sus límites.
+
 ## Catálogo de modelos locales
 
 La CLI muestra el inventario acotado de GGUF y checkpoints propios:

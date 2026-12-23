@@ -16,7 +16,7 @@ const descriptions = {
  'boddy-window':'Lanzador grafico Windows sin consola',
  'boddy-telemetry':'Muestra de VRAM y uso de GPU, independiente del modelo',
  'boddy-reader':'Lectura de fuentes acotada y evidencia con SHA256',
- 'boddy-agent':'Investigador de lectura y controlador Rust de ranking, propuesta y verificacion acotada',
+ 'boddy-agent':'Investigador de lectura y autoescuela Rust de seleccion, verificacion y transferencia acotada',
  'boddy-desktop':'Acciones manuales de escritorio registradas y auditadas',
  'boddy-neural':'MLP no_std de siguiente caracter y gradientes CPU de referencia',
  'boddy-transformer':'Decoder no_std con embeddings, atencion causal, RMSNorm y autodiferenciacion de referencia',

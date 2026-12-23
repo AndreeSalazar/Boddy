@@ -176,7 +176,7 @@ fn simulate(
                  "por_que":"mismo personaje, interlocutor, intención y contexto; conducta pertinente",
                  "postura":if matches!(r.postura,Position::Respalda){"respalda"}else{"contradice"}})).collect::<Vec<_>>()}));
     }
-    supported.sort_by(|a, b| b.1.cmp(&a.1));
+    supported.sort_by_key(|a| std::cmp::Reverse(a.1));
     let preference = match supported.as_slice() {
         [first, second, ..] if first.1 == second.1 => None,
         [first, ..] => Some(first.0),

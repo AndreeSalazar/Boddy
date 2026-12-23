@@ -14,7 +14,7 @@ de la herramienta `guardar`: el ejecutable disponible aÃºn no la implementa.
 
 | Ruta | Papel | Depende de |
 |---|---|---|
-| `crates/boddy-agent` | Investigador de lectura y controlador Rust de ranking, propuesta y verificacion acotada (implemented) | boddy-core, boddy-inference, boddy-reader, boddy-rust-tasks, boddy-supergrafo |
+| `crates/boddy-agent` | Investigador de lectura y autoescuela Rust de seleccion, verificacion y transferencia acotada (implemented) | boddy-core, boddy-inference, boddy-reader, boddy-rust-tasks, boddy-supergrafo |
 | `crates/boddy-core` | Estados, cupos y evidencia (implemented) | boddy-contracts, boddy-mission, boddy-policy |
 | `crates/boddy-contracts` | Errores compartidos sin plataforma (implemented) |  |
 | `crates/boddy-mission` | Razon, objetivo y aceptacion (implemented) | boddy-contracts |
