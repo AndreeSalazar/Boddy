@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "method": "two same-model formalizations and bounded exact host search; no semantic guarantee",
+  "cases": [
+    {
+      "question": "Si el archivo existe entonces puede leerse. El archivo existe. ¿Se deduce que puede leerse?",
+      "expected": "entailed",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 10640,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "Si llueve, el suelo esta mojado. El suelo esta mojado. ¿Se deduce que llueve?",
+      "expected": "undetermined",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 1708,
+      "content": "No puedo demostrarlo: las dos formalizaciones discrepan. No voy a inventar una conclusion."
+    },
+    {
+      "question": "Si el sensor funciona, la luz enciende. La luz no enciende. ¿Se deduce que el sensor no funciona?",
+      "expected": "entailed",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 988,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "La puerta esta abierta y la puerta no esta abierta. ¿Se deduce que el reloj funciona?",
+      "expected": "inconsistent",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 1085,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "Exactly one of the red or blue lamps is on. The red lamp is on. Is the blue lamp on?",
+      "expected": "refuted",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 1353,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "If Ada runs the test, the report is created. Ada does not run the test. Is the report necessarily absent?",
+      "expected": "undetermined",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 1046,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "The file is signed if and only if it is trusted. It is trusted if and only if it is accepted. Is the file signed if and only if it is accepted?",
+      "expected": "entailed",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 1509,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "If the build passes or the patch is approved, deployment is possible. The patch is approved. Is deployment possible?",
+      "expected": "entailed",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 1065,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    }
+  ],
+  "matching": 0,
+  "abstained": 8
+}

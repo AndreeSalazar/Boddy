@@ -10,6 +10,7 @@ mod pc_plan;
 mod python_trace;
 mod repo_qa;
 mod reason;
+mod logic;
 mod story;
 mod story_arc;
 mod story_sim;

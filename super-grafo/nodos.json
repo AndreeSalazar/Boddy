@@ -285,6 +285,14 @@
       "layer": 0
     },
     {
+      "id": "formal-logic",
+      "path": "crates/boddy-app/src/logic.rs",
+      "purpose": "Prueba proposicional Rust acotada y contraejemplos; doble formalizacion local opcional, no prueba del significado natural",
+      "status": "implemented",
+      "dependencies": ["boddy-inference"],
+      "layer": 1
+    },
+    {
       "id": "python-restricted-trace",
       "path": "python/boddy_lab/verification/python_trace.py",
       "purpose": "Interprete AST Python acotado, ruta automatica de preguntas de salida, CRUXEval externo y trazas",

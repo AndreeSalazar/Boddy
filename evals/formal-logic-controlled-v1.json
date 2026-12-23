@@ -1,0 +1,160 @@
+{
+  "passed": 6,
+  "cases": [
+    {
+      "question": "si \"llueve\" entonces \"suelo mojado\"; \"suelo mojado\"; ¿\"llueve\"?",
+      "expected": "undetermined",
+      "actual": "undetermined",
+      "proof": {
+        "conclusion_false": 1,
+        "conclusion_true": 1,
+        "consistent_worlds": 2,
+        "counterexample": [
+          {
+            "atom": "A",
+            "meaning": "llueve",
+            "value": false
+          },
+          {
+            "atom": "B",
+            "meaning": "suelo mojado",
+            "value": true
+          }
+        ],
+        "verdict": "undetermined",
+        "witness": [
+          {
+            "atom": "A",
+            "meaning": "llueve",
+            "value": true
+          },
+          {
+            "atom": "B",
+            "meaning": "suelo mojado",
+            "value": true
+          }
+        ],
+        "worlds_checked": 4
+      },
+      "content": "La conclusi├│n no se deduce: existen mundos compatibles donde es verdadera y otros donde es falsa.\nA = llueve; B = suelo mojado\nPremisas: [[\"implies\",\"A\",\"B\"],\"B\"]. Conclusi├│n: \"A\".\nRust comprob├│ 4 mundos; 2 compatibles. Contraejemplo: A=F, B=V.\nPremisas proporcionadas explicitamente, sin modelo generativo.",
+      "no_model": true,
+      "elapsed_ms": 500
+    },
+    {
+      "question": "if \"test passes\" then \"release permitted\"; not \"release permitted\"; ?not \"test passes\"",
+      "expected": "entailed",
+      "actual": "entailed",
+      "proof": {
+        "conclusion_false": 0,
+        "conclusion_true": 1,
+        "consistent_worlds": 1,
+        "counterexample": null,
+        "verdict": "entailed",
+        "witness": [
+          {
+            "atom": "A",
+            "meaning": "test passes",
+            "value": false
+          },
+          {
+            "atom": "B",
+            "meaning": "release permitted",
+            "value": false
+          }
+        ],
+        "worlds_checked": 4
+      },
+      "content": "La conclusi├│n se deduce necesariamente de las premisas.\nA = test passes; B = release permitted\nPremisas: [[\"implies\",\"A\",\"B\"],[\"not\",\"B\"]]. Conclusi├│n: [\"not\",\"A\"].\nRust comprob├│ 4 mundos; 1 compatibles. Contraejemplo: ninguno.\nPremisas proporcionadas explicitamente, sin modelo generativo.",
+      "no_model": true,
+      "elapsed_ms": 11
+    },
+    {
+      "question": "\"puerta abierta\" y no \"puerta abierta\"; ¿\"luz encendida\"?",
+      "expected": "inconsistent",
+      "actual": "inconsistent",
+      "proof": {
+        "conclusion_false": 0,
+        "conclusion_true": 0,
+        "consistent_worlds": 0,
+        "counterexample": null,
+        "verdict": "inconsistent",
+        "witness": null,
+        "worlds_checked": 4
+      },
+      "content": "Premisas incompatibles; no acepto una conclusi├│n por contradicci├│n.\nA = puerta abierta; B = luz encendida\nPremisas: [[\"and\",\"A\",[\"not\",\"A\"]]]. Conclusi├│n: \"B\".\nRust comprob├│ 4 mundos; 0 compatibles. Contraejemplo: ninguno.\nPremisas proporcionadas explicitamente, sin modelo generativo.",
+      "no_model": true,
+      "elapsed_ms": 10
+    },
+    {
+      "question": "\"north lamp active\" xor \"south lamp active\"; \"south lamp active\"; ?\"north lamp active\"",
+      "expected": "refuted",
+      "actual": "refuted",
+      "proof": {
+        "conclusion_false": 1,
+        "conclusion_true": 0,
+        "consistent_worlds": 1,
+        "counterexample": [
+          {
+            "atom": "A",
+            "meaning": "north lamp active",
+            "value": false
+          },
+          {
+            "atom": "B",
+            "meaning": "south lamp active",
+            "value": true
+          }
+        ],
+        "verdict": "refuted",
+        "witness": null,
+        "worlds_checked": 4
+      },
+      "content": "La conclusi├│n es falsa en todos los mundos compatibles.\nA = north lamp active; B = south lamp active\nPremisas: [[\"xor\",\"A\",\"B\"],\"B\"]. Conclusi├│n: \"A\".\nRust comprob├│ 4 mundos; 1 compatibles. Contraejemplo: A=F, B=V.\nPremisas proporcionadas explicitamente, sin modelo generativo.",
+      "no_model": true,
+      "elapsed_ms": 11
+    },
+    {
+      "question": "si (\"archivo correcto\" o \"parche confirmado\") entonces \"compilar\"; \"parche confirmado\"; ¿\"compilar\"?",
+      "expected": "entailed",
+      "actual": "entailed",
+      "proof": {
+        "conclusion_false": 0,
+        "conclusion_true": 2,
+        "consistent_worlds": 2,
+        "counterexample": null,
+        "verdict": "entailed",
+        "witness": [
+          {
+            "atom": "A",
+            "meaning": "archivo correcto",
+            "value": false
+          },
+          {
+            "atom": "B",
+            "meaning": "parche confirmado",
+            "value": true
+          },
+          {
+            "atom": "C",
+            "meaning": "compilar",
+            "value": true
+          }
+        ],
+        "worlds_checked": 8
+      },
+      "content": "La conclusi├│n se deduce necesariamente de las premisas.\nA = archivo correcto; B = parche confirmado; C = compilar\nPremisas: [[\"implies\",[\"or\",\"A\",\"B\"],\"C\"],\"B\"]. Conclusi├│n: \"C\".\nRust comprob├│ 8 mundos; 2 compatibles. Contraejemplo: ninguno.\nPremisas proporcionadas explicitamente, sin modelo generativo.",
+      "no_model": true,
+      "elapsed_ms": 11
+    },
+    {
+      "question": "\"A\" y \"B\" o \"C\"; ¿\"A\"?",
+      "expected": "abstain",
+      "actual": "abstain",
+      "proof": null,
+      "content": "No puedo demostrarlo: separa premisas con ; y comienza la conclusion con ┬┐ o ?. No voy a inventar una conclusion.",
+      "no_model": true,
+      "elapsed_ms": 12
+    }
+  ],
+  "schema": 1
+}

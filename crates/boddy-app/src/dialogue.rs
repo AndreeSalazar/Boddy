@@ -148,6 +148,14 @@ pub fn run(
             return super::python_trace::run(root,code);
         }
     }
+    if confirmed.is_none() && model.is_none() {
+        if let Some(input) = question.strip_prefix("/logica-json ").or_else(||question.strip_prefix("/logic-json ")) {
+            return Ok(super::logic::solve(input));
+        }
+        if let Some(input) = question.strip_prefix("/logica ").or_else(||question.strip_prefix("/lógica ")).or_else(||question.strip_prefix("/logic ")).or_else(||question.strip_prefix("/razona logica: ")).or_else(||question.strip_prefix("/razona lógica: ")) {
+            return Ok(super::logic::natural(input));
+        }
+    }
     const HOST_INTENT: &str = "boddy-host-intent-v1";
     if let (Some(action),Some(HOST_INTENT))=(confirmed,model){
         let q=neural::normalize(question)?;

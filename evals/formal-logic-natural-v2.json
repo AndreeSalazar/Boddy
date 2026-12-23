@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "method": "two same-model formalizations with explicit schema examples and bounded exact host search; no semantic guarantee",
+  "cases": [
+    {
+      "question": "Si el archivo existe entonces puede leerse. El archivo existe. ¿Se deduce que puede leerse?",
+      "split": "diagnostic",
+      "expected": "entailed",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 1492,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "Si llueve, el suelo esta mojado. El suelo esta mojado. ¿Se deduce que llueve?",
+      "split": "diagnostic",
+      "expected": "undetermined",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 878,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "Si el sensor funciona, la luz enciende. La luz no enciende. ¿Se deduce que el sensor no funciona?",
+      "split": "diagnostic",
+      "expected": "entailed",
+      "actual": "entailed",
+      "verified": true,
+      "model": "qwen3.5-9b",
+      "formalization": {
+        "atoms": [
+          "sensor funciona",
+          "luz enciende"
+        ],
+        "conclusion": [
+          "not",
+          "A"
+        ],
+        "premises": [
+          [
+            "implies",
+            "A",
+            "B"
+          ],
+          [
+            "not",
+            "B"
+          ]
+        ]
+      },
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 72,
+        "prompt_tokens": 853
+      },
+      "elapsed_ms": 1892,
+      "content": "La conclusion se deduce necesariamente de las premisas.\nA = sensor funciona; B = luz enciende\nPremisas: [[\"implies\",\"A\",\"B\"],[\"not\",\"B\"]]. Conclusion: [\"not\",\"A\"].\nRust comprobo 4 mundos; 1 compatibles. Contraejemplo: ninguno.\nInterpretacion de Qwen revisada por el mismo modelo, no verificacion del significado original."
+    },
+    {
+      "question": "La puerta esta abierta y la puerta no esta abierta. ¿Se deduce que el reloj funciona?",
+      "split": "diagnostic",
+      "expected": "inconsistent",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 810,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "Exactly one of the red or blue lamps is on. The red lamp is on. Is the blue lamp on?",
+      "split": "diagnostic",
+      "expected": "refuted",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 788,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "If Ada runs the test, the report is created. Ada does not run the test. Is the report necessarily absent?",
+      "split": "diagnostic",
+      "expected": "undetermined",
+      "actual": "undetermined",
+      "verified": true,
+      "model": "qwen3.5-9b",
+      "formalization": {
+        "atoms": [
+          "Ada runs the test",
+          "report is created",
+          "report is absent"
+        ],
+        "conclusion": [
+          "not",
+          "C"
+        ],
+        "premises": [
+          [
+            "implies",
+            "A",
+            "B"
+          ],
+          [
+            "not",
+            "A"
+          ]
+        ]
+      },
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 80,
+        "prompt_tokens": 849
+      },
+      "elapsed_ms": 1990,
+      "content": "La conclusion no se deduce: existen mundos compatibles donde es verdadera y otros donde es falsa.\nA = Ada runs the test; B = report is created; C = report is absent\nPremisas: [[\"implies\",\"A\",\"B\"],[\"not\",\"A\"]]. Conclusion: [\"not\",\"C\"].\nRust comprobo 8 mundos; 4 compatibles. Contraejemplo: A=F, B=F, C=V.\nInterpretacion de Qwen revisada por el mismo modelo, no verificacion del significado original."
+    },
+    {
+      "question": "The file is signed if and only if it is trusted. It is trusted if and only if it is accepted. Is the file signed if and only if it is accepted?",
+      "split": "diagnostic",
+      "expected": "entailed",
+      "actual": "entailed",
+      "verified": true,
+      "model": "qwen3.5-9b",
+      "formalization": {
+        "atoms": [
+          "file signed",
+          "file trusted",
+          "file accepted"
+        ],
+        "conclusion": [
+          "iff",
+          "A",
+          "C"
+        ],
+        "premises": [
+          [
+            "iff",
+            "A",
+            "B"
+          ],
+          [
+            "iff",
+            "B",
+            "C"
+          ]
+        ]
+      },
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 78,
+        "prompt_tokens": 867
+      },
+      "elapsed_ms": 4263,
+      "content": "La conclusion se deduce necesariamente de las premisas.\nA = file signed; B = file trusted; C = file accepted\nPremisas: [[\"iff\",\"A\",\"B\"],[\"iff\",\"B\",\"C\"]]. Conclusion: [\"iff\",\"A\",\"C\"].\nRust comprobo 8 mundos; 2 compatibles. Contraejemplo: ninguno.\nInterpretacion de Qwen revisada por el mismo modelo, no verificacion del significado original."
+    },
+    {
+      "question": "If the build passes or the patch is approved, deployment is possible. The patch is approved. Is deployment possible?",
+      "split": "diagnostic",
+      "expected": "entailed",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 950,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "Si el reactor de juguete esta encendido, el indicador esta verde. El indicador no esta verde. Se deduce que el reactor no esta encendido?",
+      "split": "held",
+      "expected": "entailed",
+      "actual": "entailed",
+      "verified": true,
+      "model": "qwen3.5-9b",
+      "formalization": {
+        "atoms": [
+          "reactor encendido",
+          "indicador verde"
+        ],
+        "conclusion": [
+          "not",
+          "A"
+        ],
+        "premises": [
+          [
+            "implies",
+            "A",
+            "B"
+          ],
+          [
+            "not",
+            "B"
+          ]
+        ]
+      },
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 72,
+        "prompt_tokens": 861
+      },
+      "elapsed_ms": 1848,
+      "content": "La conclusion se deduce necesariamente de las premisas.\nA = reactor encendido; B = indicador verde\nPremisas: [[\"implies\",\"A\",\"B\"],[\"not\",\"B\"]]. Conclusion: [\"not\",\"A\"].\nRust comprobo 4 mundos; 1 compatibles. Contraejemplo: ninguno.\nInterpretacion de Qwen revisada por el mismo modelo, no verificacion del significado original."
+    },
+    {
+      "question": "Si reviso el texto, encuentro errores. Encontre errores. Se deduce que revise el texto?",
+      "split": "held",
+      "expected": "undetermined",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 852,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "Se activa exactamente uno de dos focos, norte o sur. El foco sur esta activado. Esta activado el foco norte?",
+      "split": "held",
+      "expected": "refuted",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 1833,
+      "content": "No puedo demostrarlo: las dos formalizaciones discrepan. No voy a inventar una conclusion."
+    },
+    {
+      "question": "A tower is illuminated if the panel receives energy. The panel receives energy. Is the tower illuminated?",
+      "split": "held",
+      "expected": "entailed",
+      "actual": null,
+      "verified": false,
+      "model": null,
+      "formalization": null,
+      "usage": null,
+      "elapsed_ms": 794,
+      "content": "No puedo demostrarlo: problema no representable en logica proposicional. No voy a inventar una conclusion."
+    },
+    {
+      "question": "Either the archive is encrypted or the archive is public. The archive is not public. Is the archive encrypted?",
+      "split": "held",
+      "expected": "entailed",
+      "actual": "entailed",
+      "verified": true,
+      "model": "qwen3.5-9b",
+      "formalization": {
+        "atoms": [
+          "archive encrypted",
+          "archive public"
+        ],
+        "conclusion": "A",
+        "premises": [
+          [
+            "or",
+            "A",
+            "B"
+          ],
+          [
+            "not",
+            "B"
+          ]
+        ]
+      },
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 60,
+        "prompt_tokens": 838
+      },
+      "elapsed_ms": 1576,
+      "content": "La conclusion se deduce necesariamente de las premisas.\nA = archive encrypted; B = archive public\nPremisas: [[\"or\",\"A\",\"B\"],[\"not\",\"B\"]]. Conclusion: \"A\".\nRust comprobo 4 mundos; 1 compatibles. Contraejemplo: ninguno.\nInterpretacion de Qwen revisada por el mismo modelo, no verificacion del significado original."
+    },
+    {
+      "question": "The switch is off and the switch is on. Is the lamp on?",
+      "split": "held",
+      "expected": "inconsistent",
+      "actual": "undetermined",
+      "verified": true,
+      "model": "qwen3.5-9b",
+      "formalization": {
+        "atoms": [
+          "switch off",
+          "switch on",
+          "lamp on"
+        ],
+        "conclusion": "C",
+        "premises": [
+          [
+            "and",
+            "A",
+            "B"
+          ]
+        ]
+      },
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 58,
+        "prompt_tokens": 827
+      },
+      "elapsed_ms": 1545,
+      "content": "La conclusion no se deduce: existen mundos compatibles donde es verdadera y otros donde es falsa.\nA = switch off; B = switch on; C = lamp on\nPremisas: [[\"and\",\"A\",\"B\"]]. Conclusion: \"C\".\nRust comprobo 8 mundos; 2 compatibles. Contraejemplo: A=V, B=V, C=F.\nInterpretacion de Qwen revisada por el mismo modelo, no verificacion del significado original."
+    }
+  ],
+  "matching": 5,
+  "abstained": 8,
+  "held_matching": 2
+}
