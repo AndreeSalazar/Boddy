@@ -1,0 +1,130 @@
+[
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet a=[3,6,8,11]; let n:i32=a.iter().filter(|&&x|x>5).map(|x|x-2).sum(); println!(\"{n}\");\n}",
+    "group": "strong-rust-0",
+    "split": "strong",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet a=[3,6,8,11]; let n:i32=a.iter().filter(|&&x|x>5).map(|x|x-2).sum(); println!(\"{n}\");\n}",
+    "a": "19"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet mut v=vec![2,4]; v.insert(1,9); println!(\"{:?}\",v);\n}",
+    "group": "strong-rust-1",
+    "split": "strong",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet mut v=vec![2,4]; v.insert(1,9); println!(\"{:?}\",v);\n}",
+    "a": "[2, 9, 4]"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet n:Option<i32>=Some(12); println!(\"{}\",n.filter(|v|*v>20).unwrap_or(4));\n}",
+    "group": "strong-rust-2",
+    "split": "strong",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet n:Option<i32>=Some(12); println!(\"{}\",n.filter(|v|*v>20).unwrap_or(4));\n}",
+    "a": "4"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet s=String::from(\"é😀\"); println!(\"{} {}\",s.len(),s.chars().count());\n}",
+    "group": "strong-rust-3",
+    "split": "strong",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet s=String::from(\"é😀\"); println!(\"{} {}\",s.len(),s.chars().count());\n}",
+    "a": "6 2"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet a=[4,8,12,16]; println!(\"{}\",a[1..].iter().rev().take(2).sum::<i32>());\n}",
+    "group": "strong-rust-4",
+    "split": "strong",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet a=[4,8,12,16]; println!(\"{}\",a[1..].iter().rev().take(2).sum::<i32>());\n}",
+    "a": "28"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet r:Result<i32,&str>=Err(\"oops\"); println!(\"{}\",r.unwrap_or_else(|_|5)*3);\n}",
+    "group": "strong-rust-5",
+    "split": "strong",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet r:Result<i32,&str>=Err(\"oops\"); println!(\"{}\",r.unwrap_or_else(|_|5)*3);\n}",
+    "a": "15"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet mut x=7; for _ in 0..3 {x=x*2-1;} println!(\"{x}\");\n}",
+    "group": "strong-rust-6",
+    "split": "strong",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet mut x=7; for _ in 0..3 {x=x*2-1;} println!(\"{x}\");\n}",
+    "a": "49"
+  },
+  {
+    "lang": "rust",
+    "source_code": "fn main() {\nlet s=String::from(\"nuevo\"); let t=s; println!(\"{}\",s.len());\n}",
+    "group": "strong-rust-7",
+    "split": "strong",
+    "q": "What does this rust program print? Return only its output, or ERROR if it fails.\nfn main() {\nlet s=String::from(\"nuevo\"); let t=s; println!(\"{}\",s.len());\n}",
+    "a": "ERROR"
+  },
+  {
+    "lang": "python",
+    "source_code": "a=[2,4,6,8,10]; print(a[1:4:2])",
+    "group": "strong-python-0",
+    "split": "strong",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\na=[2,4,6,8,10]; print(a[1:4:2])",
+    "a": "[4, 8]"
+  },
+  {
+    "lang": "python",
+    "source_code": "a=[2,5]; b=a; b[0]+=7; print(a,b)",
+    "group": "strong-python-1",
+    "split": "strong",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\na=[2,5]; b=a; b[0]+=7; print(a,b)",
+    "a": "[9, 5] [9, 5]"
+  },
+  {
+    "lang": "python",
+    "source_code": "d={\"x\":3,\"y\":4}; print(d.pop(\"y\")*d.get(\"x\",0),len(d))",
+    "group": "strong-python-2",
+    "split": "strong",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\nd={\"x\":3,\"y\":4}; print(d.pop(\"y\")*d.get(\"x\",0),len(d))",
+    "a": "12 1"
+  },
+  {
+    "lang": "python",
+    "source_code": "print(sum(x-i for i,x in enumerate([5,8,2,9]) if x>4))",
+    "group": "strong-python-3",
+    "split": "strong",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\nprint(sum(x-i for i,x in enumerate([5,8,2,9]) if x>4))",
+    "a": "18"
+  },
+  {
+    "lang": "python",
+    "source_code": "x=5\nfor i in range(1,4): x=x*2+i\nprint(x)",
+    "group": "strong-python-4",
+    "split": "strong",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\nx=5\nfor i in range(1,4): x=x*2+i\nprint(x)",
+    "a": "51"
+  },
+  {
+    "lang": "python",
+    "source_code": "s=\"aé😀\"; print(len(s),len(s.encode(\"utf-8\")))",
+    "group": "strong-python-5",
+    "split": "strong",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\ns=\"aé😀\"; print(len(s),len(s.encode(\"utf-8\")))",
+    "a": "3 7"
+  },
+  {
+    "lang": "python",
+    "source_code": "a={2,4,6};b={4,8};print(sorted((a|b)-(a&b)))",
+    "group": "strong-python-6",
+    "split": "strong",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\na={2,4,6};b={4,8};print(sorted((a|b)-(a&b)))",
+    "a": "[2, 6, 8]"
+  },
+  {
+    "lang": "python",
+    "source_code": "print({\"a\":1}[\"z\"])",
+    "group": "strong-python-7",
+    "split": "strong",
+    "q": "What does this python program print? Return only its output, or ERROR if it fails.\nprint({\"a\":1}[\"z\"])",
+    "a": "ERROR"
+  }
+]

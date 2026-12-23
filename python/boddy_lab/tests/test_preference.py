@@ -15,3 +15,14 @@ class PreferenceTests(unittest.TestCase):
         self.assertGreater(float(loss[0]),float(loss[1]))
         self.assertGreater(float(loss[1]),float(loss[2]))
         self.assertAlmostEqual(float(loss[1]),0.693147,places=5)
+
+    def test_stronger_preference_gradient(self):
+        margin=torch.tensor(0.0,requires_grad=True)
+        old=-2.0*logsigmoid(.25*margin)
+        old.backward(); g1=float(margin.grad)
+        margin.grad.zero_()
+        stronger=-4.0*logsigmoid(.35*margin)
+        stronger.backward(); g2=float(margin.grad)
+        self.assertAlmostEqual(g1,-.25,places=5)
+        self.assertAlmostEqual(g2,-.70,places=5)
+        self.assertAlmostEqual(g2/g1,2.8,places=5)
