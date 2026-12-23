@@ -86,3 +86,7 @@ del archivo de bloqueo. El estado se consulta cada diez segundos.
 Compañero v2: escribe "pc" seguido de una orden para obtener una propuesta
 del alumno local. Confirmar o Cancelar son controles explícitos, no órdenes
 que el modelo pueda pulsar. Consulta docs/CEREBRO-V5.md.
+Compañero v3: puedes escribir en español normal sin prefijo. El modelo
+clasifica intenciones; el host responde con personalidad local o consulta
+fuentes oficiales. Las acciones del PC continúan requiriendo confirmación.
+Ver docs/DIALOGO-V6.md.

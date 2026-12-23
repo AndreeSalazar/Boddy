@@ -49,7 +49,16 @@ fn guarded(question: &str, action: &str) -> bool {
     match action {
         "resident_status" => {
             query(&["resident", "boddy", "aprendizaje", "estudio", "estudiando"])
-                && query(&["estado", "activo", "progreso", "estudiando", "sigue"])
+                && query(&[
+                    "estado",
+                    "activo",
+                    "progreso",
+                    "estudiando",
+                    "sigue",
+                    "avance",
+                    "avanzado",
+                    "aprendido",
+                ])
         }
         "resources" => {
             query(&[
@@ -60,7 +69,9 @@ fn guarded(question: &str, action: &str) -> bool {
                 "gráfico",
                 "gráficos",
                 "tarjeta",
-            ]) && query(&["uso", "consumo", "libre", "recursos", "memoria"])
+            ]) && query(&[
+                "uso", "consumo", "libre", "recursos", "memoria", "sobra", "queda",
+            ])
         }
         "source_list" => {
             query(&["codigo", "código", "fuentes", "archivos", "rust"])
@@ -71,16 +82,34 @@ fn guarded(question: &str, action: &str) -> bool {
                     "que archivos",
                     "qué archivos",
                     "muestra",
+                    "muestrame",
                 ])
         }
         "open_project" => {
             query(&["carpeta", "directorio", "explorador"])
-                && query(&["abre", "abrir", "lleva", "quiero ver", "muestra"])
+                && query(&[
+                    "abre",
+                    "abrir",
+                    "lleva",
+                    "quiero ver",
+                    "muestra",
+                    "muestrame",
+                    "abreme",
+                    "ábreme",
+                ])
                 && query(&["proyecto", "boddy"])
         }
         "open_graph" => {
             query(&["grafo", "memoria visual", "red de conocimiento"])
-                && query(&["abre", "abrir", "muestra", "visor"])
+                && query(&[
+                    "abre",
+                    "abrir",
+                    "muestra",
+                    "visor",
+                    "muestrame",
+                    "abreme",
+                    "ábreme",
+                ])
         }
         _ => false,
     }
@@ -96,6 +125,15 @@ pub fn run(
     }
     let choice = boddy_lab::position_student::select_natural(root, id, question)?;
     let action = choice["candidate"].as_str().ok_or("Sin propuesta")?;
+    route(root, id, question, action, confirmed)
+}
+pub fn route(
+    root: &Path,
+    id: &str,
+    question: &str,
+    action: &str,
+    confirmed: Option<&str>,
+) -> Result<Value, String> {
     if !guarded(question, action) {
         return Ok(
             json!({"status":"abstained","action":action,"executed":false,"reason":"La intención no cumple el contrato de acciones locales permitidas."}),

@@ -1,6 +1,7 @@
 mod chat_library;
 mod repo_qa;
 mod pc_plan;
+mod dialogue;
 mod model_catalog;
 mod knowledge_chat;
 mod knowledge_flow;
@@ -148,6 +149,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             Ok(())
         }
+        [command] if command=="dialogo" => {
+            let mut input=String::new();io::stdin().take(4097).read_to_string(&mut input).map_err(|e|e.to_string())?;
+            if input.len()>4096{return Err("Diálogo demasiado grande".into());}
+            let r:serde_json::Value=serde_json::from_str(&input).map_err(|e|e.to_string())?;
+            let question=r["question"].as_str().ok_or("Falta pregunta")?;
+            println!("{}",dialogue::run(root(),question,r["confirmed"].as_str(),r["model"].as_str())?);
+            Ok(())
+        }
         [command] if command=="cerebro-pc" => {
             let mut input=String::new();io::stdin().take(4097).read_to_string(&mut input).map_err(|e|e.to_string())?;
             if input.len()>4096{return Err("Petición PC demasiado grande".into());}
@@ -170,6 +179,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let result = match flags {
                 [flag,base] if flag=="--ampliar-natural" => boddy_lab::natural::save(root(),base)?,
                 [flag,base] if flag=="--escuela-pc" => boddy_lab::pc_curriculum::save(root(),base)?,
+                [flag,base] if flag=="--escuela-dialogo" => boddy_lab::dialogue_curriculum::save(root(),base)?,
                 [flag,id] if flag=="--examen-pc" => boddy_lab::position_student::test_pc(root(),id)?,
                 [flag,id] if flag=="--examen-natural" => boddy_lab::position_student::test_natural(root(),id)?,
                 [flag,id,prompt] if flag=="--seleccionar" => boddy_lab::position_student::select_natural(root(),id,prompt)?,

@@ -389,7 +389,7 @@ impl Panel {
             answer: GREETING.into(),
             busy: false,
             speaking: false,
-            notice: "Modo local · escribe pc + una orden".into(),
+            notice: "Modo local · habla naturalmente".into(),
             pending_pc: None,
             _sub: sub,
         }
@@ -401,47 +401,7 @@ impl Panel {
         }
         self.input.update(cx, |s, cx| s.set_value("", w, cx));
         self.pending_pc = None;
-        let lower = q.to_lowercase();
-        if lower.starts_with("pc ") {
-            self.request_pc(q, None, cx);
-            return;
-        }
-        if ["hola", "hola boddy", "buenos dias", "buenos días"].contains(&lower.as_str()) {
-            self.answer = GREETING.into();
-            cx.notify();
-            return;
-        }
-        if lower.contains("estudiando")
-            || lower.contains("qué haces")
-            || lower.contains("que haces")
-        {
-            self.answer = format!("{}: {}", self.current.state, self.current.detail);
-            cx.notify();
-            return;
-        }
-        self.busy = true;
-        cx.notify();
-        let services = self.services.clone();
-        let task = cx
-            .background_executor()
-            .spawn(async move { services.call("decision", &json!({"pregunta":q})) });
-        cx.spawn(async move |weak, cx| {
-            let reply = task.await;
-            let _ = weak.update(cx, |this, cx| {
-                this.busy = false;
-                this.answer = match reply {
-                    Ok(v) => v["content"]
-                        .as_str()
-                        .unwrap_or("No encontré evidencia suficiente.")
-                        .chars()
-                        .take(1800)
-                        .collect(),
-                    Err(e) => e,
-                };
-                cx.notify();
-            });
-        })
-        .detach();
+        self.request_pc(q, None, cx);
     }
     fn request_pc(
         &mut self,
@@ -454,13 +414,18 @@ impl Panel {
         let s = self.services.clone();
         let question = q.clone();
         let task = cx.background_executor().spawn(async move {
+            let command = if question.to_lowercase().starts_with("pc ") {
+                "cerebro-pc"
+            } else {
+                "dialogo"
+            };
             let payload = match approval {
                 Some((model, action)) => {
                     json!({"question":question,"model":model,"confirmed":action})
                 }
                 None => json!({"question":question}),
             };
-            s.call("cerebro-pc", &payload)
+            s.call(command, &payload)
         });
         cx.spawn(async move|weak,cx|{
             let result=task.await;

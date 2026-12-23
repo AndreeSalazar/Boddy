@@ -67,6 +67,7 @@ impl Services {
                 | "resident-pause"
                 | "resident-resume"
                 | "cerebro-pc"
+                | "dialogo"
         ) {
             return Err("La interfaz no permite ese comando.".into());
         }

@@ -22,6 +22,7 @@ pub mod curriculum;
 pub mod natural;
 pub mod repair;
 pub mod pc_curriculum;
+pub mod dialogue_curriculum;
 pub mod program_composer;
 pub mod position_student;
 pub mod checkpoints;

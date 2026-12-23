@@ -9,6 +9,7 @@ use std::{
 
 pub const FEATURES: usize = 256;
 pub const WIDE_FEATURES: usize = 1024;
+pub const DIALOGUE_FEATURES: usize = 4096;
 pub const VOCAB: usize = 96;
 pub const POSITIONS: usize = 12;
 pub const EXTENDED_POSITIONS: usize = 32;
@@ -16,7 +17,9 @@ pub const PARAMETERS: usize = FEATURES * VOCAB * POSITIONS;
 const MAGIC: u32 = 0x42444331;
 const VERSION: u32 = 1;
 pub fn positions_for_weights(count: usize) -> Option<usize> {
-    if count == WIDE_FEATURES * VOCAB * EXTENDED_POSITIONS {
+    if count == WIDE_FEATURES * VOCAB * EXTENDED_POSITIONS
+        || count == DIALOGUE_FEATURES * VOCAB * EXTENDED_POSITIONS
+    {
         Some(EXTENDED_POSITIONS)
     } else {
         [POSITIONS, EXTENDED_POSITIONS]
@@ -49,7 +52,7 @@ fn encode(initial: &[f32], rows: &[Example<'_>], epochs: u64) -> Result<Vec<u8>,
     let positions = positions_for_weights(initial.len()).ok_or("Forma CUDA incompatible.")?;
     let features = features_for_weights(initial.len()).ok_or("Forma CUDA incompatible.")?;
     if initial.iter().any(|v| !v.is_finite())
-        || !(1..=160).contains(&rows.len())
+        || !(1..=256).contains(&rows.len())
         || !(1..=100).contains(&epochs)
     {
         return Err("Contrato CUDA fuera de límites.".into());

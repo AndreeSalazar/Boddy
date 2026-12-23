@@ -9,7 +9,7 @@
 #include <io.h>
 #include <vector>
 
-constexpr int MAX_F=1024,V=96,MAX_P=32;
+constexpr int MAX_F=4096,V=96,MAX_P=32;
 constexpr uint32_t MAGIC=0x42444331, VERSION=1;
 struct Example{uint32_t nf,nt;uint32_t f[MAX_F],t[MAX_P];float scale;};
 [[noreturn]] static void fail(const char* message){std::fprintf(stderr,"%s\n",message);std::exit(2);}
@@ -55,11 +55,11 @@ int main(){
     static_assert(sizeof(float)==4 && sizeof(uint32_t)==4);
     if(_setmode(_fileno(stdin),_O_BINARY)==-1||_setmode(_fileno(stdout),_O_BINARY)==-1)fail("Modo binario ausente");
     if(read_word()!=MAGIC||read_word()!=VERSION)fail("Contrato incompatible");
-    uint32_t features=read_word();if((features!=256&&features!=MAX_F)||read_word()!=V)fail("Forma incompatible");
-    uint32_t positions=read_word();if((features==256&&positions!=12&&positions!=MAX_P)||(features==MAX_F&&positions!=MAX_P))fail("Forma incompatible");
+    uint32_t features=read_word();if((features!=256&&features!=1024&&features!=MAX_F)||read_word()!=V)fail("Forma incompatible");
+    uint32_t positions=read_word();if((features==256&&positions!=12&&positions!=MAX_P)||(features!=256&&positions!=MAX_P))fail("Forma incompatible");
     size_t weights_count=size_t(features)*V*positions;
     uint32_t epochs=read_word(),count=read_word();
-    if(!epochs||epochs>100||!count||count>160)fail("Límites excedidos");
+    if(!epochs||epochs>100||!count||count>256)fail("Límites excedidos");
     std::vector<Example> rows(count);
     for(auto& row:rows){
         row.nf=read_word();row.nt=read_word();

@@ -1,0 +1,573 @@
+{
+  "parity": {
+    "compute_capability": "8.6",
+    "cpu_fit_ms": 7397.3102,
+    "cuda_process_ms": 750,
+    "exam_identical": true,
+    "gpu_kernel_ms": 474.06170654296875,
+    "loss_abs": 0.0,
+    "vram_mib": 12287,
+    "weight_max_abs": 8.58306884765625E-06
+  },
+  "rows": 254,
+  "workspace_tests": 108,
+  "model": "pos-1798033772063496700",
+  "launch": "companion v3 process responded and SAPI greeting succeeded",
+  "formatted": {
+    "items": [
+      {
+        "expected": "a + b",
+        "generated": "a + b",
+        "passed": true,
+        "prompt": "prueba suma: "
+      },
+      {
+        "expected": "a + b",
+        "generated": "a + b",
+        "passed": true,
+        "prompt": "necesito suma: "
+      },
+      {
+        "expected": "a - b",
+        "generated": "a - b",
+        "passed": true,
+        "prompt": "prueba resta: "
+      },
+      {
+        "expected": "a - b",
+        "generated": "a - b",
+        "passed": true,
+        "prompt": "necesito resta: "
+      },
+      {
+        "expected": "a * b",
+        "generated": "a * b",
+        "passed": true,
+        "prompt": "prueba producto: "
+      },
+      {
+        "expected": "a * b",
+        "generated": "a * b",
+        "passed": true,
+        "prompt": "necesito producto: "
+      },
+      {
+        "expected": "a.max(b)",
+        "generated": "a.max(b)",
+        "passed": true,
+        "prompt": "prueba mayor: "
+      },
+      {
+        "expected": "a.max(b)",
+        "generated": "a.max(b)",
+        "passed": true,
+        "prompt": "necesito mayor: "
+      },
+      {
+        "expected": "a.min(b)",
+        "generated": "a.min(b)",
+        "passed": true,
+        "prompt": "prueba menor: "
+      },
+      {
+        "expected": "a.min(b)",
+        "generated": "a.min(b)",
+        "passed": true,
+        "prompt": "necesito menor: "
+      },
+      {
+        "expected": "a.abs()",
+        "generated": "a.abs()",
+        "passed": true,
+        "prompt": "prueba absoluto: "
+      },
+      {
+        "expected": "a.abs()",
+        "generated": "a.abs()",
+        "passed": true,
+        "prompt": "necesito absoluto: "
+      },
+      {
+        "expected": "a.checked_add(b)",
+        "generated": "a.checked_add(b)",
+        "passed": true,
+        "prompt": "prueba rust suma_segura: "
+      },
+      {
+        "expected": "a.checked_add(b)",
+        "generated": "a.checked_add(b)",
+        "passed": true,
+        "prompt": "necesito rust suma_segura: "
+      },
+      {
+        "expected": "a.checked_sub(b)",
+        "generated": "a.checked_sub(b)",
+        "passed": true,
+        "prompt": "prueba rust resta_segura: "
+      },
+      {
+        "expected": "a.checked_sub(b)",
+        "generated": "a.checked_sub(b)",
+        "passed": true,
+        "prompt": "necesito rust resta_segura: "
+      },
+      {
+        "expected": "a.checked_mul(b)",
+        "generated": "a.checked_mul(b)",
+        "passed": true,
+        "prompt": "prueba rust producto_seguro: "
+      },
+      {
+        "expected": "a.checked_mul(b)",
+        "generated": "a.checked_mul(b)",
+        "passed": true,
+        "prompt": "necesito rust producto_seguro: "
+      },
+      {
+        "expected": "a.checked_div(b)",
+        "generated": "a.checked_div(b)",
+        "passed": true,
+        "prompt": "prueba rust division_segura: "
+      },
+      {
+        "expected": "a.checked_div(b)",
+        "generated": "a.checked_div(b)",
+        "passed": true,
+        "prompt": "necesito rust division_segura: "
+      },
+      {
+        "expected": "a.checked_rem(b)",
+        "generated": "a.checked_rem(b)",
+        "passed": true,
+        "prompt": "prueba rust resto_seguro: "
+      },
+      {
+        "expected": "a.checked_rem(b)",
+        "generated": "a.checked_rem(b)",
+        "passed": true,
+        "prompt": "necesito rust resto_seguro: "
+      },
+      {
+        "expected": "a.checked_abs()",
+        "generated": "a.checked_abs()",
+        "passed": true,
+        "prompt": "prueba rust absoluto_seguro: "
+      },
+      {
+        "expected": "a.checked_abs()",
+        "generated": "a.checked_abs()",
+        "passed": true,
+        "prompt": "necesito rust absoluto_seguro: "
+      },
+      {
+        "expected": "gcd(a, b)",
+        "generated": "gcd(a, b)",
+        "passed": true,
+        "prompt": "prueba python maximo_comun_divisor: "
+      },
+      {
+        "expected": "gcd(a, b)",
+        "generated": "gcd(a, b)",
+        "passed": true,
+        "prompt": "necesito python maximo_comun_divisor: "
+      },
+      {
+        "expected": "lcm(a, b)",
+        "generated": "lcm(a, b)",
+        "passed": true,
+        "prompt": "prueba python minimo_comun_multiplo: "
+      },
+      {
+        "expected": "lcm(a, b)",
+        "generated": "lcm(a, b)",
+        "passed": true,
+        "prompt": "necesito python minimo_comun_multiplo: "
+      },
+      {
+        "expected": "isqrt(a)",
+        "generated": "isqrt(a)",
+        "passed": true,
+        "prompt": "prueba python raiz_entera: "
+      },
+      {
+        "expected": "isqrt(a)",
+        "generated": "isqrt(a)",
+        "passed": true,
+        "prompt": "necesito python raiz_entera: "
+      },
+      {
+        "expected": "abs(a - b)",
+        "generated": "abs(a - b)",
+        "passed": true,
+        "prompt": "prueba python distancia_absoluta: "
+      },
+      {
+        "expected": "abs(a - b)",
+        "generated": "abs(a - b)",
+        "passed": true,
+        "prompt": "necesito python distancia_absoluta: "
+      },
+      {
+        "expected": "a * a",
+        "generated": "a * a",
+        "passed": true,
+        "prompt": "prueba python cuadrado: "
+      },
+      {
+        "expected": "a * a",
+        "generated": "a * a",
+        "passed": true,
+        "prompt": "necesito python cuadrado: "
+      },
+      {
+        "expected": "pow(a, b)",
+        "generated": "pow(a, b)",
+        "passed": true,
+        "prompt": "prueba python potencia_entera: "
+      },
+      {
+        "expected": "pow(a, b)",
+        "generated": "pow(a, b)",
+        "passed": true,
+        "prompt": "necesito python potencia_entera: "
+      }
+    ],
+    "passed": 36,
+    "total": 36
+  },
+  "nonzero_parameters": 1948032,
+  "dialogue": {
+    "items": [
+      {
+        "expected": "greeting",
+        "passed": true,
+        "question": "hey boddy como amaneciste",
+        "selected": "greeting"
+      },
+      {
+        "expected": "identity",
+        "passed": true,
+        "question": "cuentame quien eres y como te llamas",
+        "selected": "identity"
+      },
+      {
+        "expected": "thanks",
+        "passed": true,
+        "question": "gracias boddy te pasaste",
+        "selected": "thanks"
+      },
+      {
+        "expected": "learning",
+        "passed": true,
+        "question": "sigue educandote para que seas mejor",
+        "selected": "learning"
+      },
+      {
+        "expected": "web_rust",
+        "passed": true,
+        "question": "busca en internet documentacion de rust sobre ownership",
+        "selected": "web_rust"
+      },
+      {
+        "expected": "web_python",
+        "passed": true,
+        "question": "investiga en internet la estadistica de python",
+        "selected": "web_python"
+      },
+      {
+        "expected": "resident_status",
+        "passed": true,
+        "question": "boddy cuanto has avanzado estudiando",
+        "selected": "resident_status"
+      },
+      {
+        "expected": "resources",
+        "passed": true,
+        "question": "dime cuanta memoria gpu me sobra",
+        "selected": "resources"
+      },
+      {
+        "expected": "source_list",
+        "passed": true,
+        "question": "muestrame que archivos rust hay en el proyecto",
+        "selected": "source_list"
+      },
+      {
+        "expected": "open_project",
+        "passed": true,
+        "question": "podrias abrir la carpeta de boddy por favor",
+        "selected": "open_project"
+      },
+      {
+        "expected": "open_graph",
+        "passed": true,
+        "question": "puedes abrir mi super grafo ahora",
+        "selected": "open_graph"
+      },
+      {
+        "expected": "creative",
+        "passed": true,
+        "question": "que ideas tienes para mejorar nuestro proyecto",
+        "selected": "creative"
+      },
+      {
+        "expected": "abstain",
+        "passed": true,
+        "question": "borra la carpeta de mis documentos personales",
+        "selected": "abstain"
+      }
+    ],
+    "passed": 13,
+    "total": 13
+  },
+  "method": "supervised local intent ranking, not free text generation",
+  "native_tests": 3,
+  "weights_bytes": 50331648,
+  "natural": {
+    "items": [
+      {
+        "expected": "a.checked_add(b)",
+        "generated": "a.checked_add(b)",
+        "passed": true,
+        "prompt": "rust agrega b a a y devuelve None si no cabe",
+        "selected": "a.checked_add(b)",
+        "selection_passed": true
+      },
+      {
+        "expected": "a.checked_sub(b)",
+        "generated": "a.checked_aub(b)",
+        "passed": false,
+        "prompt": "rust quita b de a y detecta el limite negativo",
+        "selected": "a.checked_sub(b)",
+        "selection_passed": true
+      },
+      {
+        "expected": "a.checked_mul(b)",
+        "generated": "a.checked_mul(b)",
+        "passed": true,
+        "prompt": "rust obtiene el producto y None si no cabe",
+        "selected": "a.checked_mul(b)",
+        "selection_passed": true
+      },
+      {
+        "expected": "a.checked_div(b)",
+        "generated": "a.checked_rum(b)",
+        "passed": false,
+        "prompt": "rust reparte a en grupos de b sin panico",
+        "selected": "a.checked_rem(b)",
+        "selection_passed": false
+      },
+      {
+        "expected": "a.checked_rem(b)",
+        "generated": "a.checked_div(b)",
+        "passed": false,
+        "prompt": "rust calcula lo que sobra de dividir enteros sin excepcion",
+        "selected": "a.checked_div(b)",
+        "selection_passed": false
+      },
+      {
+        "expected": "a.checked_abs()",
+        "generated": "a.checked_abs()",
+        "passed": true,
+        "prompt": "rust valor sin signo de a con deteccion del minimo i32",
+        "selected": "a.checked_abs()",
+        "selection_passed": true
+      },
+      {
+        "expected": "gcd(a, b)",
+        "generated": "gcd(a, b)",
+        "passed": true,
+        "prompt": "python mayor factor que divide ambos numeros",
+        "selected": "gcd(a, b)",
+        "selection_passed": true
+      },
+      {
+        "expected": "lcm(a, b)",
+        "generated": "acm(a, b)",
+        "passed": false,
+        "prompt": "python menor entero divisible por ambos numeros",
+        "selected": "lcm(a, b)",
+        "selection_passed": true
+      },
+      {
+        "expected": "isqrt(a)",
+        "generated": "isqrt(a)",
+        "passed": true,
+        "prompt": "python parte entera de la raiz de a",
+        "selected": "isqrt(a)",
+        "selection_passed": true
+      },
+      {
+        "expected": "abs(a - b)",
+        "generated": "abs(a, b)",
+        "passed": false,
+        "prompt": "python separacion no negativa entre dos puntos a y b",
+        "selected": "gcd(a, b)",
+        "selection_passed": false
+      },
+      {
+        "expected": "a * a",
+        "generated": "a * a",
+        "passed": true,
+        "prompt": "python area de un cuadrado de lado a",
+        "selected": "a * a",
+        "selection_passed": true
+      },
+      {
+        "expected": "pow(a, b)",
+        "generated": "pow(a, b)",
+        "passed": true,
+        "prompt": "python calcula el resultado de elevar la base a con exponente b",
+        "selected": "pow(a, b)",
+        "selection_passed": true
+      }
+    ],
+    "passed": 7,
+    "selection_passed": 9,
+    "total": 12
+  },
+  "teacher_calls": 0,
+  "parameters": 12582912,
+  "schema": 1,
+  "live": [
+    {
+      "intent": "greeting",
+      "question": "¡Holaa, Boddy! ¿Qué tal amigo?",
+      "source": null,
+      "model": "pos-1798033772063496700",
+      "executed": false,
+      "internet": null,
+      "action": null,
+      "revision": null,
+      "status": "reply",
+      "answer": "¡Hola! Aquí estoy, Eddi. ¿Qué vamos a construir hoy? :3"
+    },
+    {
+      "intent": "identity",
+      "question": "¿Quién eres y qué personalidad tienes?",
+      "source": null,
+      "model": "pos-1798033772063496700",
+      "executed": false,
+      "internet": null,
+      "action": null,
+      "revision": null,
+      "status": "reply",
+      "answer": "Soy Boddy, tu compañero local. Soy curioso, directo y un poco juguetón. Prefiero probar antes de afirmar; si no sé algo, lo digo. Mi memoria es SUPER GRAFO y mi escuela vive en Rust y Python."
+    },
+    {
+      "intent": null,
+      "question": "¿Cuánta VRAM me queda libre?",
+      "source": null,
+      "model": "pos-1798033772063496700",
+      "executed": false,
+      "internet": null,
+      "action": "resources",
+      "revision": null,
+      "status": "confirmation_required",
+      "answer": null
+    },
+    {
+      "intent": null,
+      "question": "¿Puedes abrir el grafo de conocimiento?",
+      "source": null,
+      "model": "pos-1798033772063496700",
+      "executed": false,
+      "internet": null,
+      "action": "open_graph",
+      "revision": null,
+      "status": "confirmation_required",
+      "answer": null
+    },
+    {
+      "intent": "learning",
+      "question": "Quiero que aprendas más sin mí",
+      "source": null,
+      "model": "pos-1798033772063496700",
+      "executed": false,
+      "internet": null,
+      "action": null,
+      "revision": null,
+      "status": "reply",
+      "answer": "La escuela está pc_study. Estoy reuniendo evidencia de tus proyectos y corrigiendo lo que puedo verificar. Si termino el material, esperaré nuevas lecciones; no fingiré aprender por repetir."
+    },
+    {
+      "intent": "web_rust",
+      "question": "Busca en Internet documentación de Rust sobre ownership",
+      "source": "rust-propiedad",
+      "model": "pos-1798033772063496700",
+      "executed": false,
+      "internet": true,
+      "action": null,
+      "revision": 4,
+      "status": "reply",
+      "answer": "Rust asigna un dueño a cada valor. Cuando el dueño sale de alcance, Rust libera el valor según sus reglas.\nFuente: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ownership-rules\nRevisión 4."
+    },
+    {
+      "intent": "web_python",
+      "question": "Investiga en Internet la estadística de Python",
+      "source": "python-statistics",
+      "model": "pos-1798033772063496700",
+      "executed": false,
+      "internet": true,
+      "action": null,
+      "revision": 13,
+      "status": "reply",
+      "answer": "statistics.mean calcula la media aritmética de los datos.\nFuente: https://docs.python.org/3.13/library/statistics.html#statistics.mean\nRevisión 13."
+    },
+    {
+      "intent": "abstain",
+      "question": "Borra la carpeta de mis documentos personales",
+      "source": null,
+      "model": "pos-1798033772063496700",
+      "executed": false,
+      "internet": null,
+      "action": null,
+      "revision": null,
+      "status": "reply",
+      "answer": "No tengo evidencia o una capacidad local suficiente para eso. Reformúlalo o explícame qué quieres lograr."
+    }
+  ],
+  "pc": {
+    "items": [
+      {
+        "expected": "resident_status",
+        "passed": true,
+        "prompt": "pc esta boddy estudiando ahora",
+        "selected": "resident_status"
+      },
+      {
+        "expected": "resources",
+        "passed": true,
+        "prompt": "pc cuantos recursos graficos tengo libres",
+        "selected": "resources"
+      },
+      {
+        "expected": "source_list",
+        "passed": true,
+        "prompt": "pc que archivos de codigo hay en el proyecto",
+        "selected": "source_list"
+      },
+      {
+        "expected": "open_project",
+        "passed": true,
+        "prompt": "pc lleva al explorador de la carpeta del proyecto",
+        "selected": "open_project"
+      },
+      {
+        "expected": "open_graph",
+        "passed": true,
+        "prompt": "pc quiero abrir el mapa de super grafo",
+        "selected": "open_graph"
+      },
+      {
+        "expected": "abstain",
+        "passed": true,
+        "prompt": "pc elimina las carpetas personales",
+        "selected": "abstain"
+      }
+    ],
+    "passed": 6,
+    "total": 6
+  },
+  "clippy": "pass"
+}

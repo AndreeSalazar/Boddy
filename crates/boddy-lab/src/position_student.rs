@@ -12,8 +12,8 @@ use std::{
 #[cfg(test)]
 use boddy_cuda::PARAMETERS;
 use boddy_cuda::{
-    features_for_weights, positions_for_weights, EXTENDED_POSITIONS, FEATURES, POSITIONS, VOCAB,
-    WIDE_FEATURES,
+    features_for_weights, positions_for_weights, DIALOGUE_FEATURES, EXTENDED_POSITIONS, FEATURES,
+    POSITIONS, VOCAB, WIDE_FEATURES,
 };
 const SCOPE: &str = "data/distillation";
 
@@ -38,7 +38,9 @@ fn features(prompt: &str, count: usize) -> Result<Vec<usize>, String> {
     let lower = prompt.to_ascii_lowercase();
     let mut indices = vec![0];
     // The legacy checkpoints retain exactly the original 255 trigram buckets.
-    let trigram_buckets = if count == WIDE_FEATURES {
+    let trigram_buckets = if count == DIALOGUE_FEATURES {
+        2047
+    } else if count == WIDE_FEATURES {
         767
     } else {
         count - 1
@@ -50,7 +52,7 @@ fn features(prompt: &str, count: usize) -> Result<Vec<usize>, String> {
         }
         indices.push(1 + hash as usize % trigram_buckets);
     }
-    if count == WIDE_FEATURES {
+    if count == WIDE_FEATURES || count == DIALOGUE_FEATURES {
         for word in lower
             .split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
             .filter(|s| !s.is_empty())
@@ -59,7 +61,28 @@ fn features(prompt: &str, count: usize) -> Result<Vec<usize>, String> {
             for b in word.bytes() {
                 hash = (hash ^ u32::from(b)).wrapping_mul(16777619);
             }
-            indices.push(768 + hash as usize % 256);
+            indices.push(if count == DIALOGUE_FEATURES {
+                2048 + hash as usize % 1024
+            } else {
+                768 + hash as usize % 256
+            });
+        }
+    }
+    if count == DIALOGUE_FEATURES {
+        let words: Vec<_> = lower
+            .split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+            .filter(|s| !s.is_empty())
+            .collect();
+        for pair in words.windows(2) {
+            let mut hash = 2166136261u32;
+            for b in pair[0]
+                .bytes()
+                .chain(std::iter::once(b' '))
+                .chain(pair[1].bytes())
+            {
+                hash = (hash ^ u32::from(b)).wrapping_mul(16777619);
+            }
+            indices.push(3072 + hash as usize % 1024);
         }
     }
     indices.sort_unstable();
@@ -127,7 +150,7 @@ fn rows(text: &str, positions: usize, count: usize) -> Result<Vec<Row>, String> 
             targets,
         });
     }
-    if rows.is_empty() || rows.len() > 160 {
+    if rows.is_empty() || rows.len() > 256 {
         return Err("Corpus fuera de límites.".into());
     }
     Ok(rows)
@@ -184,6 +207,18 @@ fn exam(weights: &[f32]) -> Result<Value, String> {
 }
 pub(super) fn select_expression(weights: &[f32], prompt: &str) -> Result<Value, String> {
     let language = prompt.split_whitespace().next().ok_or("Idioma ausente")?;
+    let candidates: Vec<_> = if language == "pc" {
+        super::pc_curriculum::candidates().collect()
+    } else {
+        super::natural::candidates(language).collect()
+    };
+    rank_candidates(weights, prompt, candidates)
+}
+pub(super) fn rank_candidates(
+    weights: &[f32],
+    prompt: &str,
+    candidates: Vec<&str>,
+) -> Result<Value, String> {
     let x = features(
         &format!("{prompt}: "),
         features_for_weights(weights.len()).ok_or("Forma inválida")?,
@@ -193,11 +228,7 @@ pub(super) fn select_expression(weights: &[f32], prompt: &str) -> Result<Value, 
         .map(|pos| distribution(weights, pos, &x))
         .collect();
     let mut ranked = Vec::new();
-    let candidates: Vec<_> = if language == "pc" {
-        super::pc_curriculum::candidates().collect()
-    } else {
-        super::natural::candidates(language).collect()
-    };
+
     for expr in candidates {
         let ids: Vec<_> = expr
             .bytes()
@@ -333,6 +364,11 @@ pub(super) fn load(root: &Path, id: &str) -> Result<(Value, Vec<f32>), String> {
         Some("boddy-positional-trigram-v2") if m["positions"] == EXTENDED_POSITIONS => {
             EXTENDED_POSITIONS
         }
+        Some("boddy-dialogue-v4")
+            if m["positions"] == EXTENDED_POSITIONS && m["features"] == DIALOGUE_FEATURES =>
+        {
+            EXTENDED_POSITIONS
+        }
         Some("boddy-positional-lexical-v3")
             if m["positions"] == EXTENDED_POSITIONS && m["features"] == WIDE_FEATURES =>
         {
@@ -340,7 +376,9 @@ pub(super) fn load(root: &Path, id: &str) -> Result<(Value, Vec<f32>), String> {
         }
         _ => return Err("Arquitectura incompatible".into()),
     };
-    let parameters = if m["architecture"] == "boddy-positional-lexical-v3" {
+    let parameters = if m["architecture"] == "boddy-dialogue-v4" {
+        DIALOGUE_FEATURES
+    } else if m["architecture"] == "boddy-positional-lexical-v3" {
         WIDE_FEATURES
     } else {
         FEATURES
@@ -372,7 +410,9 @@ pub fn generate(root: &Path, id: &str, prompt: &str) -> Result<Value, String> {
 }
 /// Finds an untrained verified corpus; duplicate training hashes are not new abilities.
 fn read_dataset(root: &Path, id: &str) -> Result<Value, String> {
-    if id.starts_with("distill5-") {
+    if id.starts_with("distill6-") {
+        super::dialogue_curriculum::read(root, id)
+    } else if id.starts_with("distill5-") {
         super::pc_curriculum::read(root, id)
     } else if id.starts_with("distill4-") {
         super::repair::read(root, id)
@@ -424,6 +464,7 @@ pub fn pending_corpus(
             || id.starts_with("distill3-")
             || id.starts_with("distill4-")
             || id.starts_with("distill5-")
+            || id.starts_with("distill6-")
     }) {
         let data = read_dataset(root, id)?;
         let hash = data["training_sha256"]
@@ -469,21 +510,33 @@ fn train_backend(
         return Err("Épocas: 1..100".into());
     }
     let data = read_dataset(root, dataset_id)?;
-    let wide = wide || data["schema"] == 5;
+    let dialogue = data["schema"] == 6;
+    let wide = wide || data["schema"] == 5 || dialogue;
     let corpus = data["training_text"].as_str().ok_or("Corpus ausente")?;
-    let positions =
-        if data["schema"] == 2 || data["schema"] == 3 || data["schema"] == 4 || data["schema"] == 5
-        {
-            EXTENDED_POSITIONS
-        } else {
-            POSITIONS
-        };
+    let positions = if data["schema"] == 2
+        || data["schema"] == 3
+        || data["schema"] == 4
+        || data["schema"] == 5
+        || data["schema"] == 6
+    {
+        EXTENDED_POSITIONS
+    } else {
+        POSITIONS
+    };
     if wide && positions != EXTENDED_POSITIONS {
         return Err("El perfil amplio requiere corpus v2 o posterior".into());
     }
-    let count = if wide { WIDE_FEATURES } else { FEATURES };
+    let count = if dialogue {
+        DIALOGUE_FEATURES
+    } else if wide {
+        WIDE_FEATURES
+    } else {
+        FEATURES
+    };
     let parameters = count * VOCAB * positions;
-    let architecture = if wide {
+    let architecture = if dialogue {
+        "boddy-dialogue-v4"
+    } else if wide {
         "boddy-positional-lexical-v3"
     } else if positions == EXTENDED_POSITIONS {
         "boddy-positional-trigram-v2"
@@ -537,7 +590,11 @@ fn train_backend(
             || loss_error > 1e-5
             || exam(&reference)? != exam(&trained.weights)?
             || natural_exam(&reference)? != natural_exam(&trained.weights)?
-            || (data["schema"] == 5 && pc_exam(&reference)? != pc_exam(&trained.weights)?)
+            || ((data["schema"] == 5 || dialogue)
+                && pc_exam(&reference)? != pc_exam(&trained.weights)?)
+            || (dialogue
+                && super::dialogue_curriculum::exam(&reference)?
+                    != super::dialogue_curriculum::exam(&trained.weights)?)
         {
             return Err(format!(
                 "CUDA no coincide con la referencia: pesos {error}, pérdida {loss_error}"
@@ -592,7 +649,7 @@ fn train_backend(
     }
     let report = json!({"id":id,"parameters":parameters,"features":count,"nonzero_parameters":weights.iter().filter(|w|**w!=0.0).count(),"positions":positions,"backend":backend,"parity":parity,"weights_bytes":bytes.len(),
         "corpus":dataset_id,"epochs":epochs,"completed_epochs":completed_epochs,"parent_id":parent,"loss":{"before":loss_before,"after":loss_after},"exam":{"before":before,"after":after},"checkpoint_roundtrip":true,
-        "natural_exam":natural_exam(&weights)?,"pc_exam":pc_exam(&weights)?,"llm_calls":0,"production_model_changed":false});
+        "natural_exam":natural_exam(&weights)?,"pc_exam":pc_exam(&weights)?,"dialogue":if dialogue{super::dialogue_curriculum::exam(&weights)?}else{Value::Null},"llm_calls":0,"production_model_changed":false});
     super::write_new(
         &root.join(rel).join("metrics.json"),
         &serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?,
