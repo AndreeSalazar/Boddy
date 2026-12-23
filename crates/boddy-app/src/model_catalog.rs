@@ -106,7 +106,7 @@ fn listing(root: &Path) -> Result<Value, String> {
             let rec = reg.get(&name.to_ascii_lowercase());
             match boddy_supergrafo::model_summary(root,&root.join(&rel)){
                 Ok(meta)=>{
-                    let approved=rec.is_some_and(|(_,n)|meta["bytes_archivo"].as_u64()==Some(*n))&&meta["arquitectura"]=="qwen2";
+                    let approved=rec.is_some_and(|(_,n)|meta["bytes_archivo"].as_u64()==Some(*n))&&(meta["arquitectura"]=="qwen2"||(meta["arquitectura"]=="qwen35"&&rec.is_some_and(|(id,_)|id=="qwen3.5-9b")));
                     gguf.push(json!({"archivo":name,"id":rec.map(|(id,_)|id),
                         "backend":if approved{Some("local-llama-cpp")}else{None},
                         "estado":if approved{"arrancable_con_verificacion"}else{"solo_inventario"},

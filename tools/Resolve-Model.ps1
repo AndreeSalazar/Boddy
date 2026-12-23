@@ -26,5 +26,5 @@ if($local){
 $full=Join-Path $h $name
 $item=Get-Item -LiteralPath $full
 if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -ne $bytes){throw 'El GGUF no es el archivo regular con el tamaño registrado.'}
-if($VerificarHuella -and $local -and (Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash -ne $digest){throw 'La huella del GGUF no coincide con el registro.'}
+if($VerificarHuella -and (Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash -ne $digest){throw 'La huella del GGUF no coincide con el registro.'}
 [pscustomobject]@{id=$Modelo;file=$full;bytes=$bytes;alias=$alias;externo=$local}

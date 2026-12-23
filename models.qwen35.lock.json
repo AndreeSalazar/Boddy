@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "qwen3.5-9b",
+  "file": "qwen3.5-9b-q4_k_m.gguf",
+  "repo": "unsloth/Qwen3.5-9B-GGUF",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "revision": "42c29f9ead88634cbc48378a71d1f55f7c76ad70",
+  "filename": "Qwen3.5-9B-Q4_K_M.gguf",
+  "bytes": 5680522400,
+  "sha256": "168350973938a3dad371c8e0822b0d6053908092db6ce2eaafd08b39dab4e50e",
+  "license": "Apache-2.0",
+  "architecture": "qwen35",
+  "scope": "text only; quantization published by Unsloth; no vision projector"
+}
