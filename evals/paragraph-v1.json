@@ -1,0 +1,158 @@
+{
+  "backend": "Rust CPU",
+  "checkpoint_roundtrip": true,
+  "context": 128,
+  "elapsed_ms": 88610,
+  "exam": {
+    "exact": 12,
+    "items": [
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "al amanecer, lía entra en el museo. allí descubre que las sombras muestran recuerdos que lía nunca vivió. en vez de huir, decide seguir la sombra más pequeña para investigar el misterio.",
+        "lang": "es",
+        "novel": true,
+        "question": "escribe un párrafo con museo y sombras",
+        "structural": true,
+        "text": "al amanecer, lía entra en el museo. allí descubre que las sombras muestran recuerdos que lía nunca vivió. en vez de huir, decide seguir la sombra más pequeña para investigar el misterio.",
+        "tokens": 37
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "at dawn, lia enters the museum. there she discovers that the shadows show memories that lia never lived. instead of running away, she decides to follow the smallest shadow to investigate the mystery.",
+        "lang": "en",
+        "novel": true,
+        "question": "write a paragraph with museum and shadows",
+        "structural": true,
+        "text": "at dawn, lia enters the museum. there she discovers that the shadows show memories that lia never lived. instead of running away, she decides to follow the smallest shadow to investigate the mystery.",
+        "tokens": 38
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "al amanecer, lía entra en la estación. allí descubre que una radio anuncia un mensaje del día siguiente. en vez de huir, decide anotar la hora del mensaje para investigar el misterio.",
+        "lang": "es",
+        "novel": true,
+        "question": "escribe un párrafo con estación y radio",
+        "structural": true,
+        "text": "al amanecer, lía entra en la estación. allí descubre que una radio anuncia un mensaje del día siguiente. en vez de huir, decide anotar la hora del mensaje para investigar el misterio.",
+        "tokens": 37
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "at dawn, lia enters the station. there she discovers that a radio broadcasts a message from the next day. instead of running away, she decides to write down the time of the message to investigate the mystery.",
+        "lang": "en",
+        "novel": true,
+        "question": "write a paragraph with station and radio",
+        "structural": true,
+        "text": "at dawn, lia enters the station. there she discovers that a radio broadcasts a message from the next day. instead of running away, she decides to write down the time of the message to investigate the mystery.",
+        "tokens": 42
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "al amanecer, lía entra en la biblioteca. allí descubre que las puertas cambian de destino cada vez que lía respira. en vez de huir, decide marcar la puerta con tiza para investigar el misterio.",
+        "lang": "es",
+        "novel": true,
+        "question": "escribe un párrafo con biblioteca y puertas",
+        "structural": true,
+        "text": "al amanecer, lía entra en la biblioteca. allí descubre que las puertas cambian de destino cada vez que lía respira. en vez de huir, decide marcar la puerta con tiza para investigar el misterio.",
+        "tokens": 39
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "at dawn, lia enters the library. there she discovers that the doors change destinations whenever lia breathes. instead of running away, she decides to mark the door with chalk to investigate the mystery.",
+        "lang": "en",
+        "novel": true,
+        "question": "write a paragraph with library and doors",
+        "structural": true,
+        "text": "at dawn, lia enters the library. there she discovers that the doors change destinations whenever lia breathes. instead of running away, she decides to mark the door with chalk to investigate the mystery.",
+        "tokens": 38
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "al amanecer, lía entra en el jardín. allí descubre que los relojes borran un minuto cada vez que suena una campana. en vez de huir, decide escuchar en silencio la próxima campanada para investigar el misterio.",
+        "lang": "es",
+        "novel": true,
+        "question": "escribe un párrafo con jardín y relojes",
+        "structural": true,
+        "text": "al amanecer, lía entra en el jardín. allí descubre que los relojes borran un minuto cada vez que suena una campana. en vez de huir, decide escuchar en silencio la próxima campanada para investigar el misterio.",
+        "tokens": 41
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "at dawn, lia enters the garden. there she discovers that the clocks erase a minute whenever a bell rings. instead of running away, she decides to listen quietly for the next bell to investigate the mystery.",
+        "lang": "en",
+        "novel": true,
+        "question": "write a paragraph with garden and clocks",
+        "structural": true,
+        "text": "at dawn, lia enters the garden. there she discovers that the clocks erase a minute whenever a bell rings. instead of running away, she decides to listen quietly for the next bell to investigate the mystery.",
+        "tokens": 41
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "al amanecer, lía entra en el faro. allí descubre que los espejos reflejan personas que todavía no llegaron. en vez de huir, decide mirar el reflejo sin tocar el cristal para investigar el misterio.",
+        "lang": "es",
+        "novel": true,
+        "question": "escribe un párrafo con faro y espejos",
+        "structural": true,
+        "text": "al amanecer, lía entra en el faro. allí descubre que los espejos reflejan personas que todavía no llegaron. en vez de huir, decide mirar el reflejo sin tocar el cristal para investigar el misterio.",
+        "tokens": 39
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "at dawn, lia enters the lighthouse. there she discovers that the mirrors reflect people who have not arrived yet. instead of running away, she decides to watch the reflection without touching the glass to investigate the mystery.",
+        "lang": "en",
+        "novel": true,
+        "question": "write a paragraph with lighthouse and mirrors",
+        "structural": true,
+        "text": "at dawn, lia enters the lighthouse. there she discovers that the mirrors reflect people who have not arrived yet. instead of running away, she decides to watch the reflection without touching the glass to investigate the mystery.",
+        "tokens": 42
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "al amanecer, lía entra en el mercado. allí descubre que los mapas trazan caminos hasta lugares desaparecidos. en vez de huir, decide guardar una copia del mapa para investigar el misterio.",
+        "lang": "es",
+        "novel": true,
+        "question": "escribe un párrafo con mercado y mapas",
+        "structural": true,
+        "text": "al amanecer, lía entra en el mercado. allí descubre que los mapas trazan caminos hasta lugares desaparecidos. en vez de huir, decide guardar una copia del mapa para investigar el misterio.",
+        "tokens": 36
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "at dawn, lia enters the market. there she discovers that the maps trace paths to places that have disappeared. instead of running away, she decides to keep a copy of the map to investigate the mystery.",
+        "lang": "en",
+        "novel": true,
+        "question": "write a paragraph with market and maps",
+        "structural": true,
+        "text": "at dawn, lia enters the market. there she discovers that the maps trace paths to places that have disappeared. instead of running away, she decides to keep a copy of the map to investigate the mystery.",
+        "tokens": 41
+      }
+    ],
+    "method": "combinaciones de trama reservadas; exactitud estructural no demuestra creatividad abierta",
+    "structural": 12,
+    "total": 12
+  },
+  "held_loss": {
+    "after": 0.0012961336178705096,
+    "before": 6.184141159057617
+  },
+  "history": 64,
+  "id": "para-1798036048229425400",
+  "llm_calls": 0,
+  "parameters": 325987,
+  "rows": 136,
+  "sampled_rows": 136,
+  "steps": 110000,
+  "vocab": 483
+}

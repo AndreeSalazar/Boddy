@@ -8,10 +8,17 @@ pub const HISTORY: usize = 16;
 pub struct LexConfig {
     pub vocab: usize,
     pub dim: usize,
+    pub context: usize,
+    pub history: usize,
 }
 impl LexConfig {
     pub fn validate(self) -> Result<Self, &'static str> {
-        if (8..=1024).contains(&self.vocab) && (8..=128).contains(&self.dim) {
+        if (8..=4096).contains(&self.vocab)
+            && (8..=128).contains(&self.dim)
+            && (16..=256).contains(&self.context)
+            && self.history >= 4
+            && self.history < self.context
+        {
             Ok(self)
         } else {
             Err("Forma léxica inválida")
@@ -21,7 +28,7 @@ impl LexConfig {
         self.vocab * self.dim
     }
     pub fn parameters(self) -> usize {
-        5 * self.table() + CONTEXT * self.dim + self.vocab
+        5 * self.table() + self.context * self.dim + self.vocab
     }
 }
 // Banks: query, key, value, residual, vocabulary head, position keys, head bias.
@@ -50,9 +57,9 @@ fn check(c: LexConfig, w: &[f32], prompt: &[usize], history: &[usize]) -> Result
     c.validate()?;
     if w.len() != c.parameters()
         || prompt.is_empty()
-        || prompt.len() > CONTEXT - HISTORY
+        || prompt.len() > c.context - c.history
         || history.is_empty()
-        || history.len() > HISTORY
+        || history.len() > c.history
         || prompt.iter().chain(history).any(|&id| id >= c.vocab)
     {
         return Err("Contexto o pesos fuera de contrato");
@@ -125,11 +132,11 @@ fn forward(c: LexConfig, w: &[f32], prompt: &[usize], history: &[usize]) -> Stat
         }
     }
     let pa = attention(c, w, &query, prompt, 0, &mut mix);
-    let ha = attention(c, w, &query, history, CONTEXT - HISTORY, &mut mix);
+    let ha = attention(c, w, &query, history, c.context - c.history, &mut mix);
     let hidden = mix.into_iter().map(libm::tanhf).collect::<Vec<_>>();
     let mut p = vec![0.; c.vocab];
     for (id, v) in p.iter_mut().enumerate() {
-        *v = dot(&hidden, row(w, 4 * t, id, d)) + w[5 * t + CONTEXT * d + id];
+        *v = dot(&hidden, row(w, 4 * t, id, d)) + w[5 * t + c.context * d + id];
     }
     softmax(&mut p);
     State {
@@ -209,7 +216,7 @@ pub fn loss_gradient(
     for (id, &prob) in s.p.iter().enumerate() {
         let delta = prob - f32::from(id == target);
         add_row(g, 4 * t, id, d, &s.hidden, delta);
-        g[5 * t + CONTEXT * d + id] = delta;
+        g[5 * t + c.context * d + id] = delta;
         for (a, b) in dh.iter_mut().zip(row(w, 4 * t, id, d)) {
             *a += delta * b;
         }
@@ -234,7 +241,7 @@ pub fn loss_gradient(
         dq: &mut dq,
     };
     ctx.attention(prompt, &s.pa, 0);
-    ctx.attention(history, &s.ha, CONTEXT - HISTORY);
+    ctx.attention(history, &s.ha, c.context - c.history);
     add_row(g, 0, last, d, &dq, 1.);
     add_row(g, 0, prompt[0], d, &dq, 1.);
     if let Some(p) = prev {
@@ -264,7 +271,12 @@ mod tests {
     use super::*;
     #[test]
     fn gradient_finite_difference_across_all_banks() {
-        let c = LexConfig { vocab: 16, dim: 8 };
+        let c = LexConfig {
+            vocab: 16,
+            dim: 8,
+            context: CONTEXT,
+            history: HISTORY,
+        };
         let mut w = initialize(c, 123).unwrap();
         let prompt = [4, 5, 6];
         let history = [2, 7];
@@ -300,7 +312,12 @@ mod tests {
     }
     #[test]
     fn trains_and_context_changes_distribution() {
-        let c = LexConfig { vocab: 16, dim: 8 };
+        let c = LexConfig {
+            vocab: 16,
+            dim: 8,
+            context: CONTEXT,
+            history: HISTORY,
+        };
         let mut w = initialize(c, 42).unwrap();
         let mut p = vec![0.; w.len()];
         let mut g = p.clone();

@@ -1,3 +1,4 @@
+mod calculator;
 mod chat_library;
 mod dialogue;
 mod knowledge_chat;
@@ -164,6 +165,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 },
                 _=>return Err("Uso: resident --estado|--pausa|--reanudar|--detener|--una-vez|--run SEGUNDOS [--web] [--cuda] [--pc]".into()),
             }
+            Ok(())
+        }
+        [command, id] if command == "parrafo-examen" => {
+            println!("{}", boddy_lab::lexical_chat::paragraph::evaluate_model(root(),id)?);
+            Ok(())
+        }
+        [command, steps] if command == "parrafo-entrenar" => {
+            println!("{}", boddy_lab::lexical_chat::paragraph::train(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
             Ok(())
         }
         [command, steps] if command == "lenguaje-entrenar" => {

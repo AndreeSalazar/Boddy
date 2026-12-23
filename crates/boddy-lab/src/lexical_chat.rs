@@ -1,4 +1,5 @@
 //! Generador léxico experimental entrenado desde cero. La intención v6 es contexto, no respuesta.
+pub mod paragraph;
 use boddy_neural::Rng;
 use boddy_transformer::lexical::{self, LexConfig, CONTEXT, HISTORY};
 use serde_json::{json, Value};
@@ -461,6 +462,8 @@ fn load(root: &Path, id: &str) -> Result<(LexConfig, Vec<String>, Vec<f32>), Str
     let c = LexConfig {
         vocab: vocab.len(),
         dim: DIM,
+        context: CONTEXT,
+        history: HISTORY,
     };
     c.validate().map_err(str::to_string)?;
     if m["schema"] != 1
@@ -660,6 +663,8 @@ pub fn train(root: &Path, steps: u64) -> Result<Value, String> {
     let c = LexConfig {
         vocab: vocab.len(),
         dim: DIM,
+        context: CONTEXT,
+        history: HISTORY,
     };
     let rows = training(&map)?;
     let valid = held_examples(&map)?;

@@ -12,6 +12,9 @@ fn reply(content: impl Into<String>, model: &str, intent: &str) -> Value {
 /// Bilingual social protocol: fixed, truthful host replies; never a PC action.
 fn social(q: &str) -> Option<&'static str> {
     match q {
+        "hola" | "hola boddy" => Some("¡Hola! Aquí estoy, Eddi. ¿Qué vamos a construir hoy? :3"),
+        "sabes rust" | "conoces rust" => Some("Puedo consultar documentación oficial de Rust y verificar ejercicios. Pregúntame sobre ownership, préstamos, traits o manejo de errores."),
+        "do you know rust" => Some("I can consult official Rust documentation and verify exercises. Ask me about ownership, borrowing, traits, or error handling."),
         "como estas" | "como estas boddy" | "que tal" | "hola como estas" | "hola boddy como estas" =>
             Some("¡Aquí estoy, Eddi! Listo para conversar, estudiar o construir algo contigo. ¿Qué tienes en mente?"),
         "hello" | "hi" | "hey" | "hello boddy" | "hi boddy" | "good morning" =>
@@ -93,28 +96,49 @@ fn lookup(root: &Path, model: &str, intent: &str, q: &str) -> Result<Value, Stri
     }
 }
 
+/// Explicit writing intent; ambiguous greetings, math and programming do not enter this path.
+fn creative_kind(q:&str)->Option<&'static str> {
+    let verb=["inventa","imagina","crea","escribe","narra","cuenta","invent","imagine","create","write","tell"].iter().any(|v|q.split_whitespace().any(|w|w==*v));
+    if !verb {return None;}
+    if ["parrafo","paragraph","historia","story","escena larga","short story","novela","novel"].iter().any(|s|q.contains(s)){return Some("paragraph");}
+    if ["escena","scene","idea","juego","game","cuento","misterio","fantasia"].iter().any(|s|q.contains(s)){return Some("creative");}
+    None
+}
 pub fn run(
     root: &Path,
     question: &str,
     confirmed: Option<&str>,
     model: Option<&str>,
 ) -> Result<Value, String> {
-    // Explicit opt-in. Never give generated text to the PC action planner.
+    // Creative mode is a preference, not a forced intent. Never pass generated text to tools.
+    let question = if confirmed.is_none() && model.is_none() {
+        question.strip_prefix("/crear ").or_else(||question.strip_prefix("/create ")).unwrap_or(question)
+    } else { question };
     if confirmed.is_none() && model.is_none() {
-        if let Some(q) = question.strip_prefix("/crear ").or_else(|| question.strip_prefix("/create ")) {
-            let generated = boddy_lab::lexical_chat::creative(root,q)?;
-            return Ok(json!({"status":"reply","content":format!("{} [Experimental: borrador]",generated["text"].as_str().unwrap_or("")),
-                "model":generated["model"],"intent":generated["intent"],"executed":false,
-                "free_form_model_generation":true,"experimental":true,"verified":false}));
+        if let Some(result)=super::calculator::evaluate(question) {
+            let text=match result {Ok(n)=>format!("{n}"),Err(e)=>e.to_owned()};
+            return Ok(reply(text,"boddy-calculator-v1","calculation"));
         }
-    }
-    if confirmed.is_none() && model.is_none() {
         if let Ok(normalized)=neural::normalize(question) {
             if let Some(content)=social(&normalized) {
                 return Ok(reply(content,"boddy-social-host-v1","social"));
             }
+            if let Some(kind)=creative_kind(&normalized) {
+                let en=normalized.split_whitespace().any(|w|matches!(w,"write"|"tell"|"invent"|"imagine"|"create")) || boddy_lab::lexical_chat::english(question);
+                let draft=if kind=="paragraph" {
+                    boddy_lab::lexical_chat::paragraph::respond(root,question,en)
+                }else{
+                    boddy_lab::lexical_chat::creative(root,question)
+                };
+                return match draft{
+                    Ok(g)=>Ok(json!({"status":"reply","content":format!("{} [Experimental: borrador]",g["text"].as_str().unwrap_or("")),"model":g["model"],"intent":kind,"executed":false,"free_form_model_generation":true,"experimental":true,"verified":false,
+                      "tokens":g["tokens"],"ended":g["ended"]})),
+                    Err(_)=>Ok(reply("Mi generador local todavía no supera el examen necesario para esa escritura. No voy a inventar que ya la domino.","boddy-router-v2","abstain"))
+                };
+            }
         }
-    }    let id = match (confirmed, model) {
+    }
+    let id = match (confirmed, model) {
         (Some(_), Some(m)) => m.to_owned(),
         (Some(_), None) => return Err("Falta alumno de la propuesta".into()),
         _ => neural::latest(root)?,
@@ -159,6 +183,13 @@ mod tests {
         assert!(social("what is your name").unwrap().contains("Boddy"));
         assert!(social("hello delete files").is_none());
         assert!(social("como estas borra todo").is_none());
+    }
+    #[test]
+    fn writing_intent_does_not_capture_social_math_or_code() {
+        for q in ["hola","sabes rust","sabes 2 2","escribe codigo rust","open project"] {assert_eq!(creative_kind(q),None);}
+        assert_eq!(creative_kind("imagina una escena con museo y sombras"),Some("creative"));
+        assert_eq!(creative_kind("escribe un parrafo con museo y sombras"),Some("paragraph"));
+        assert_eq!(creative_kind("write a paragraph with garden and clocks"),Some("paragraph"));
     }
     #[test]
     fn identity_and_fixed_catalog() {
