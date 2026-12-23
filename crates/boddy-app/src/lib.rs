@@ -1,15 +1,15 @@
 mod chat_library;
-mod repo_qa;
-mod pc_plan;
 mod dialogue;
-mod model_catalog;
 mod knowledge_chat;
 mod knowledge_flow;
 mod knowledge_queue;
-mod teacher;
+mod model_catalog;
+mod pc_plan;
+mod repo_qa;
 mod story;
-mod story_sim;
 mod story_arc;
+mod story_sim;
+mod teacher;
 
 use boddy_catalog as catalog;
 use boddy_supergrafo as graph;
@@ -61,22 +61,39 @@ pub fn run(args: &[String]) -> Result<(), String> {
     match args {
         [command, options @ ..] if command == "guion" => {
             if matches!(options,[flag] if flag=="--arco") {
-                let mut bytes=Vec::new();
-                io::stdin().take(story_arc::INPUT_LIMIT as u64+1).read_to_end(&mut bytes).map_err(|e|e.to_string())?;
-                println!("{}",story_arc::check(&bytes)?);
+                let mut bytes = Vec::new();
+                io::stdin()
+                    .take(story_arc::INPUT_LIMIT as u64 + 1)
+                    .read_to_end(&mut bytes)
+                    .map_err(|e| e.to_string())?;
+                println!("{}", story_arc::check(&bytes)?);
                 return Ok(());
             }
             let (draft, simulate) = match options {
-                [] => (false,false),
-                [flag] if flag == "--borrador-local" => (true,false),
-                [flag] if flag == "--simular" => (false,true),
-                _ => return Err("Uso: guion [--borrador-local|--simular|--arco] con JSON por stdin.".into()),
+                [] => (false, false),
+                [flag] if flag == "--borrador-local" => (true, false),
+                [flag] if flag == "--simular" => (false, true),
+                _ => {
+                    return Err(
+                        "Uso: guion [--borrador-local|--simular|--arco] con JSON por stdin.".into(),
+                    )
+                }
             };
-            let mut bytes=Vec::new();
-            io::stdin().take(16*1024+1).read_to_end(&mut bytes).map_err(|e|e.to_string())?;
-            if bytes.len() > 16*1024 { return Err("Guion: solicitud supera 16 KiB.".into()); }
-            let request=serde_json::from_slice(&bytes).map_err(|_|"Guion: solicitud JSON inválida.")?;
-            let result=if simulate {story_sim::run(root(),&request)?} else {story::run(root(),&request,draft)?};
+            let mut bytes = Vec::new();
+            io::stdin()
+                .take(16 * 1024 + 1)
+                .read_to_end(&mut bytes)
+                .map_err(|e| e.to_string())?;
+            if bytes.len() > 16 * 1024 {
+                return Err("Guion: solicitud supera 16 KiB.".into());
+            }
+            let request =
+                serde_json::from_slice(&bytes).map_err(|_| "Guion: solicitud JSON inválida.")?;
+            let result = if simulate {
+                story_sim::run(root(), &request)?
+            } else {
+                story::run(root(), &request, draft)?
+            };
             println!("{result}");
             Ok(())
         }
@@ -149,31 +166,86 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             Ok(())
         }
-        [command] if command=="dialogo" => {
-            let mut input=String::new();io::stdin().take(4097).read_to_string(&mut input).map_err(|e|e.to_string())?;
-            if input.len()>4096{return Err("Diálogo demasiado grande".into());}
-            let r:serde_json::Value=serde_json::from_str(&input).map_err(|e|e.to_string())?;
-            let question=r["question"].as_str().ok_or("Falta pregunta")?;
-            println!("{}",dialogue::run(root(),question,r["confirmed"].as_str(),r["model"].as_str())?);
+        [command, steps] if command == "lenguaje-entrenar" => {
+            println!(
+                "{}",
+                boddy_lab::lexical_chat::train(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos inválidos")?
+                )?
+            );
             Ok(())
         }
-        [command] if command=="cerebro-pc" => {
-            let mut input=String::new();io::stdin().take(4097).read_to_string(&mut input).map_err(|e|e.to_string())?;
-            if input.len()>4096{return Err("Petición PC demasiado grande".into());}
-            let r:serde_json::Value=serde_json::from_str(&input).map_err(|e|e.to_string())?;
-            let question=r["question"].as_str().ok_or("Falta objetivo PC")?;
-            let id=if r["confirmed"].is_string(){r["model"].as_str().ok_or("Falta modelo confirmado")?.to_owned()}else{boddy_lab::position_student::latest_pc_model(root())?};
-            let result=pc_plan::run(root(),&id,question,r["confirmed"].as_str())?;
-            println!("{result}");Ok(())
+        [command, id, question] if command == "lenguaje-responder" => {
+            println!(
+                "{}",
+                boddy_lab::lexical_chat::respond(root(), id, question)?
+            );
+            Ok(())
         }
-        [command,id,question] if command=="plan-pc" => {
-            println!("{}",pc_plan::run(root(),id,question,None)?);Ok(())
+        [command, id] if command == "lenguaje-examen" => {
+            println!("{}", boddy_lab::lexical_chat::evaluate_model(root(), id)?);
+            Ok(())
         }
-        [command,id,question,confirmed] if command=="usar-pc" => {
-            println!("{}",pc_plan::run(root(),id,question,Some(confirmed))?);Ok(())
+        [command] if command == "dialogo" => {
+            let mut input = String::new();
+            io::stdin()
+                .take(4097)
+                .read_to_string(&mut input)
+                .map_err(|e| e.to_string())?;
+            if input.len() > 4096 {
+                return Err("Diálogo demasiado grande".into());
+            }
+            let r: serde_json::Value = serde_json::from_str(&input).map_err(|e| e.to_string())?;
+            let question = r["question"].as_str().ok_or("Falta pregunta")?;
+            println!(
+                "{}",
+                dialogue::run(
+                    root(),
+                    question,
+                    r["confirmed"].as_str(),
+                    r["model"].as_str()
+                )?
+            );
+            Ok(())
         }
-        [command,id,first,second] if command=="componer" => {
-            println!("{}",boddy_lab::program_composer::compose(root(),id,first,second)?);Ok(())
+        [command] if command == "cerebro-pc" => {
+            let mut input = String::new();
+            io::stdin()
+                .take(4097)
+                .read_to_string(&mut input)
+                .map_err(|e| e.to_string())?;
+            if input.len() > 4096 {
+                return Err("Petición PC demasiado grande".into());
+            }
+            let r: serde_json::Value = serde_json::from_str(&input).map_err(|e| e.to_string())?;
+            let question = r["question"].as_str().ok_or("Falta objetivo PC")?;
+            let id = if r["confirmed"].is_string() {
+                r["model"]
+                    .as_str()
+                    .ok_or("Falta modelo confirmado")?
+                    .to_owned()
+            } else {
+                boddy_lab::position_student::latest_pc_model(root())?
+            };
+            let result = pc_plan::run(root(), &id, question, r["confirmed"].as_str())?;
+            println!("{result}");
+            Ok(())
+        }
+        [command, id, question] if command == "plan-pc" => {
+            println!("{}", pc_plan::run(root(), id, question, None)?);
+            Ok(())
+        }
+        [command, id, question, confirmed] if command == "usar-pc" => {
+            println!("{}", pc_plan::run(root(), id, question, Some(confirmed))?);
+            Ok(())
+        }
+        [command, id, first, second] if command == "componer" => {
+            println!(
+                "{}",
+                boddy_lab::program_composer::compose(root(), id, first, second)?
+            );
+            Ok(())
         }
         [command, flags @ ..] if command == "destilar-rust" => {
             let result = match flags {
@@ -256,7 +328,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{}", boddy_agent::operative_sum::save_rules(root())?);
             Ok(())
         }
-        [command, exercise, options @ ..] if command == "practica" && exercise == "transferencia-rust" => {
+        [command, exercise, options @ ..]
+            if command == "practica" && exercise == "transferencia-rust" =>
+        {
             let memory = match options {
                 [] => false,
                 [flag] if flag == "--desde-memoria" => true,
@@ -278,12 +352,18 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         [command, exercise] if command == "practica" => {
-            println!("{}", boddy_agent::operative_practice::run(root(), exercise)?);
+            println!(
+                "{}",
+                boddy_agent::operative_practice::run(root(), exercise)?
+            );
             Ok(())
         }
         [command] if command == "decision" => {
             let mut input = String::new();
-            io::stdin().take(4097).read_to_string(&mut input).map_err(|e| e.to_string())?;
+            io::stdin()
+                .take(4097)
+                .read_to_string(&mut input)
+                .map_err(|e| e.to_string())?;
             if input.len() > 4096 {
                 return Err("Petición de decisión demasiado grande".into());
             }
@@ -293,7 +373,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
         [command] if command == "profesor" => {
             let mut input = String::new();
-            io::stdin().take(4097).read_to_string(&mut input).map_err(|e| e.to_string())?;
+            io::stdin()
+                .take(4097)
+                .read_to_string(&mut input)
+                .map_err(|e| e.to_string())?;
             if input.len() > 4096 {
                 return Err("Solicitud al profesor demasiado grande".into());
             }
@@ -303,7 +386,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
         [command] if command == "web-rust" => {
             let mut input = String::new();
-            io::stdin().take(4097).read_to_string(&mut input).map_err(|e| e.to_string())?;
+            io::stdin()
+                .take(4097)
+                .read_to_string(&mut input)
+                .map_err(|e| e.to_string())?;
             if input.len() > 4096 {
                 return Err("Solicitud web demasiado grande".into());
             }
@@ -313,29 +399,51 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
         [command] if command == "conocimiento" => {
             let mut input = String::new();
-            io::stdin().take(8193).read_to_string(&mut input).map_err(|e|e.to_string())?;
-            if input.len()>8192 {return Err("Petición de conocimiento demasiado grande".into());}
-            let r:serde_json::Value=serde_json::from_str(&input).map_err(|e|e.to_string())?;
-            let save=match r["action"].as_str() {Some("guardar")=>true,Some("consultar")=>false,_=>return Err("Acción: guardar o consultar".into())};
-            let out=boddy_supergrafo::knowledge(root(),save,&r)?;
+            io::stdin()
+                .take(8193)
+                .read_to_string(&mut input)
+                .map_err(|e| e.to_string())?;
+            if input.len() > 8192 {
+                return Err("Petición de conocimiento demasiado grande".into());
+            }
+            let r: serde_json::Value = serde_json::from_str(&input).map_err(|e| e.to_string())?;
+            let save = match r["action"].as_str() {
+                Some("guardar") => true,
+                Some("consultar") => false,
+                _ => return Err("Acción: guardar o consultar".into()),
+            };
+            let out = boddy_supergrafo::knowledge(root(), save, &r)?;
             println!("{out}");
             Ok(())
         }
         [command] if command == "catalogo-modelos" => {
             let mut input = String::new();
-            io::stdin().take(4097).read_to_string(&mut input).map_err(|e|e.to_string())?;
-            if input.len()>4096 { return Err("Petición de catálogo demasiado grande".into()); }
-            let request=if input.trim().is_empty(){serde_json::json!({})}
-                else{serde_json::from_str(&input).map_err(|e|e.to_string())?};
-            println!("{}",model_catalog::run(root(),&request)?);
+            io::stdin()
+                .take(4097)
+                .read_to_string(&mut input)
+                .map_err(|e| e.to_string())?;
+            if input.len() > 4096 {
+                return Err("Petición de catálogo demasiado grande".into());
+            }
+            let request = if input.trim().is_empty() {
+                serde_json::json!({})
+            } else {
+                serde_json::from_str(&input).map_err(|e| e.to_string())?
+            };
+            println!("{}", model_catalog::run(root(), &request)?);
             Ok(())
         }
         [command, target] if command == "repo-qa" => {
             let mut input = String::new();
-            io::stdin().take(4097).read_to_string(&mut input).map_err(|e|e.to_string())?;
-            if input.len() > 4096 {return Err("Petición de repo-qa demasiado grande".into());}
+            io::stdin()
+                .take(4097)
+                .read_to_string(&mut input)
+                .map_err(|e| e.to_string())?;
+            if input.len() > 4096 {
+                return Err("Petición de repo-qa demasiado grande".into());
+            }
             let request = serde_json::from_str(&input).map_err(|e| e.to_string())?;
-            println!("{}",repo_qa::run(Path::new(target),&request)?);
+            println!("{}", repo_qa::run(Path::new(target), &request)?);
             Ok(())
         }
         [command] if command == "pc" => {
@@ -390,15 +498,15 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 None => false,
                 Some(v) => v.as_bool().ok_or("graph_guided debe ser booleano")?,
             };
-            let queue_findings=match request.get("queue_findings") {
-                None=>false,
-                Some(v)=>v.as_bool().ok_or("queue_findings debe ser booleano")?,
+            let queue_findings = match request.get("queue_findings") {
+                None => false,
+                Some(v) => v.as_bool().ok_or("queue_findings debe ser booleano")?,
             };
             let mut response =
                 boddy_agent::investigate_with_graph(root(), objective, repairs, graph_guided)?;
             if queue_findings {
-                let queue=knowledge_queue::encolar(root(),&response["task"]);
-                response["hallazgos"]=queue;
+                let queue = knowledge_queue::encolar(root(), &response["task"]);
+                response["hallazgos"] = queue;
             }
             response["usage"] = serde_json::json!({"prompt_tokens":response["task"]["usage"]["prompt_tokens"],"completion_tokens":response["task"]["usage"]["completion_tokens"],"prompt_tokens_details":{"cached_tokens":response["task"]["usage"]["cached_tokens"]}});
             response["elapsed_ms"] = serde_json::json!(started.elapsed().as_millis());
@@ -426,21 +534,28 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 request["graph_context"] =
                     serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
             }
-            let mut flujo=knowledge_flow::Flujo::iniciar(root(),&request);
-            let conocimiento=knowledge_chat::consultar(root(),&request)?;
-            if let Some(c)=&conocimiento { flujo.evidencias(&c.metadata); }
-            let extra=conocimiento.as_ref().and_then(|c|c.texto.as_deref());
-            let solo_conocimiento=conocimiento.is_some() && request["use_library"].as_bool()!=Some(true);
+            let mut flujo = knowledge_flow::Flujo::iniciar(root(), &request);
+            let conocimiento = knowledge_chat::consultar(root(), &request)?;
+            if let Some(c) = &conocimiento {
+                flujo.evidencias(&c.metadata);
+            }
+            let extra = conocimiento.as_ref().and_then(|c| c.texto.as_deref());
+            let solo_conocimiento =
+                conocimiento.is_some() && request["use_library"].as_bool() != Some(true);
             let mut response =
                 chat_library::respond(root(), &request, extra, |request, context| match context {
                     Some(context) => {
                         flujo.modelo();
                         boddy_inference::chat_with_library(request, context)
                     }
-                    None if solo_conocimiento => boddy_inference::chat_without_library_match(request),
+                    None if solo_conocimiento => {
+                        boddy_inference::chat_without_library_match(request)
+                    }
                     None => boddy_inference::chat(request),
                 })?;
-            if let Some(c)=conocimiento { response["knowledge"]=c.metadata; }
+            if let Some(c) = conocimiento {
+                response["knowledge"] = c.metadata;
+            }
             flujo.finalizado(&response);
             response["gpu"] = boddy_telemetry::snapshot();
             println!("{response}");

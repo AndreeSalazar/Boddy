@@ -83,7 +83,15 @@ pub fn run(
     confirmed: Option<&str>,
     model: Option<&str>,
 ) -> Result<Value, String> {
-    let id = match (confirmed, model) {
+    // Explicit opt-in. Never give generated text to the PC action planner.
+    if confirmed.is_none() && model.is_none() {
+        if let Some(q) = question.strip_prefix("/crear ").or_else(|| question.strip_prefix("/create ")) {
+            let generated = boddy_lab::lexical_chat::creative(root,q)?;
+            return Ok(json!({"status":"reply","content":format!("{} [Experimental: borrador]",generated["text"].as_str().unwrap_or("")),
+                "model":generated["model"],"intent":generated["intent"],"executed":false,
+                "free_form_model_generation":true,"experimental":true,"verified":false}));
+        }
+    }    let id = match (confirmed, model) {
         (Some(_), Some(m)) => m.to_owned(),
         (Some(_), None) => return Err("Falta alumno de la propuesta".into()),
         _ => neural::latest(root)?,

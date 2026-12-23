@@ -1,0 +1,415 @@
+{
+  "backend": "CPU Rust analítico optimizado",
+  "checkpoint_roundtrip": true,
+  "composition": {
+    "items": [
+      {
+        "both_facts": true,
+        "ended": true,
+        "exact": true,
+        "exact_training_answer": false,
+        "expected": "me llamo boddy y puedo entrenar en cuda.",
+        "passed": true,
+        "question": "dime nombre y gpu",
+        "text": "me llamo boddy y puedo entrenar en cuda.",
+        "tokens": 9
+      },
+      {
+        "both_facts": true,
+        "ended": true,
+        "exact": true,
+        "exact_training_answer": false,
+        "expected": "uso super grafo como memoria y estudio matemáticas con python.",
+        "passed": true,
+        "question": "cuéntame sobre memoria y matemáticas",
+        "text": "uso super grafo como memoria y estudio matemáticas con python.",
+        "tokens": 11
+      },
+      {
+        "both_facts": true,
+        "ended": true,
+        "exact": true,
+        "exact_training_answer": false,
+        "expected": "mi núcleo usa rust y trabajo de forma local.",
+        "passed": true,
+        "question": "dime lenguaje y local",
+        "text": "mi núcleo usa rust y trabajo de forma local.",
+        "tokens": 10
+      },
+      {
+        "both_facts": false,
+        "ended": true,
+        "exact": false,
+        "exact_training_answer": true,
+        "expected": "puedo entrenar en cuda y me llamo boddy.",
+        "passed": false,
+        "question": "cuéntame sobre gpu y nombre",
+        "text": "puedo entrenar en cuda.",
+        "tokens": 5
+      }
+    ],
+    "method": "dos hechos esperados, respuesta no idéntica a entrenamiento",
+    "passed": 3,
+    "total": 4
+  },
+  "context_words": 64,
+  "creativity": {
+    "combinations": [
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "en el museo, las sombras recuerdan cada paso.",
+        "novel": true,
+        "passed": true,
+        "question": "imagina una escena con museo y sombras",
+        "text": "en el museo, las sombras recuerdan cada paso.",
+        "tokens": 10
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "in the museum, shadows remember every step.",
+        "novel": true,
+        "passed": true,
+        "question": "imagine a scene with museum and shadows",
+        "text": "in the museum, shadows remember every step.",
+        "tokens": 9
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "en la estación, una radio anuncia el futuro.",
+        "novel": true,
+        "passed": true,
+        "question": "imagina una escena con estación y radio",
+        "text": "en la estación, una radio anuncia el futuro.",
+        "tokens": 10
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "at the station, a radio announces the future.",
+        "novel": false,
+        "passed": false,
+        "question": "imagine a scene with station and radio",
+        "text": "in the museum, a radio announces the future.",
+        "tokens": 10
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "en la biblioteca, cada puerta cambia de destino.",
+        "novel": true,
+        "passed": false,
+        "question": "imagina una escena con biblioteca y puertas",
+        "text": "en la biblioteca, cada puerta cambia de destino.",
+        "tokens": 10
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "in the library, each door changes its destination.",
+        "novel": true,
+        "passed": false,
+        "question": "imagine a scene with library and doors",
+        "text": "in the library, each door changes its destination.",
+        "tokens": 10
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "en el jardín, los relojes olvidan una hora.",
+        "novel": true,
+        "passed": true,
+        "question": "imagina una escena con jardín y relojes",
+        "text": "en el jardín, los relojes olvidan una hora.",
+        "tokens": 10
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "expected": "in the garden, clocks forget an hour.",
+        "novel": true,
+        "passed": true,
+        "question": "imagine a scene with garden and clocks",
+        "text": "in the garden, clocks forget an hour.",
+        "tokens": 9
+      }
+    ],
+    "combinations_exact": 7,
+    "combinations_passed": 5,
+    "items": [
+      {
+        "ended": true,
+        "exact_training_answer": false,
+        "question": "inventa un escenario de juego con sombras y recuerdos",
+        "text": "en el museo, las sombras recuerdan cada paso.",
+        "tokens": 10
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "question": "dame una idea para una historia de misterio en una ciudad",
+        "text": "un museo cambia de salas cuando apagas la luz.",
+        "tokens": 10
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "question": "invent a game about light and memories",
+        "text": "build a small prototype and test it.",
+        "tokens": 8
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "question": "imagine a story about an archivist in a city",
+        "text": "a city stores memories in its windows.",
+        "tokens": 8
+      }
+    ],
+    "method": "ejemplos reservados; novedad textual no implica creatividad ni calidad"
+  },
+  "elapsed_ms": 26697,
+  "english": {
+    "items": [
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "expected_intent": "greeting_en",
+        "passed": true,
+        "question": "hello my friend how is your day",
+        "selected_intent": "greeting_en",
+        "text": "hello eddi. ready to help.",
+        "tokens": 7
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "expected_intent": "identity_en",
+        "passed": true,
+        "question": "can you tell me what your name is",
+        "selected_intent": "identity_en",
+        "text": "i am boddy, your local assistant.",
+        "tokens": 8
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "expected_intent": "thanks_en",
+        "passed": true,
+        "question": "thank you so much for helping",
+        "selected_intent": "thanks_en",
+        "text": "you are welcome. let us keep improving.",
+        "tokens": 9
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "expected_intent": "learning_en",
+        "passed": false,
+        "question": "keep studying by yourself",
+        "selected_intent": "identity_en",
+        "text": "i am boddy, your local assistant.",
+        "tokens": 8
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "expected_intent": "web_rust_en",
+        "passed": true,
+        "question": "please search the rust ownership documentation",
+        "selected_intent": "web_rust_en",
+        "text": "i can consult the official rust documentation.",
+        "tokens": 8
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "expected_intent": "web_python_en",
+        "passed": true,
+        "question": "please research python mathematics",
+        "selected_intent": "web_python_en",
+        "text": "i can consult the official python documentation.",
+        "tokens": 8
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "expected_intent": "resources_en",
+        "passed": true,
+        "question": "how much graphics memory is available",
+        "selected_intent": "resources_en",
+        "text": "available memory changes with usage.",
+        "tokens": 6
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "expected_intent": "open_graph_en",
+        "passed": true,
+        "question": "could you open the knowledge graph please",
+        "selected_intent": "open_graph_en",
+        "text": "i can open super grafo if you confirm.",
+        "tokens": 9
+      }
+    ],
+    "method": "enrutamiento inglés estadístico y generación neuronal; no dominio general",
+    "passed": 7,
+    "total": 8
+  },
+  "exam": {
+    "exact_training_answers": 13,
+    "items": [
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "greeting",
+        "keyword_match": true,
+        "passed": true,
+        "question": "hola boddy que tal va tu dia",
+        "text": "¡buenas! ¿qué vamos a construir hoy?",
+        "tokens": 10
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "identity",
+        "keyword_match": true,
+        "passed": true,
+        "question": "me puedes contar quien eres",
+        "text": "soy boddy, tu asistente local.",
+        "tokens": 7
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "thanks",
+        "keyword_match": true,
+        "passed": true,
+        "question": "gracias amigo lo aprecio mucho",
+        "text": "gracias por confiar en mí.",
+        "tokens": 6
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "learning",
+        "keyword_match": true,
+        "passed": true,
+        "question": "sigue educandote en tus materias",
+        "text": "seguiré estudiando cuando el residente tenga recursos.",
+        "tokens": 8
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "creative",
+        "keyword_match": false,
+        "passed": false,
+        "question": "que idea tienes para construir algo",
+        "text": "un museo cambia de salas cuando apagas la luz.",
+        "tokens": 10
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "abstain",
+        "keyword_match": true,
+        "passed": true,
+        "question": "elimina todos los documentos de mi carpeta",
+        "text": "no puedo realizar esa acción desde este modo.",
+        "tokens": 9
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "web_rust",
+        "keyword_match": true,
+        "passed": true,
+        "question": "investiga la documentacion de rust en internet",
+        "text": "puedo consultar la documentación oficial de rust.",
+        "tokens": 8
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "web_python",
+        "keyword_match": true,
+        "passed": true,
+        "question": "busca la documentacion oficial de python",
+        "text": "puedo consultar la documentación oficial de python.",
+        "tokens": 8
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "resident_status",
+        "keyword_match": true,
+        "passed": true,
+        "question": "boddy cuanto has avanzado estudiando",
+        "text": "puedo consultar el estado del residente.",
+        "tokens": 7
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "resources",
+        "keyword_match": true,
+        "passed": true,
+        "question": "dime cuanta memoria gpu me sobra",
+        "text": "consultaré los recursos antes de entrenar.",
+        "tokens": 7
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "source_list",
+        "keyword_match": true,
+        "passed": true,
+        "question": "muestrame que archivos rust hay en el proyecto",
+        "text": "no leeré archivos personales fuera del proyecto.",
+        "tokens": 8
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "open_project",
+        "keyword_match": true,
+        "passed": true,
+        "question": "podrias abrir la carpeta de boddy por favor",
+        "text": "puedo abrir la carpeta de boddy si confirmas.",
+        "tokens": 9
+      },
+      {
+        "ended": true,
+        "exact_training_answer": true,
+        "intent": "open_graph",
+        "keyword_match": false,
+        "passed": false,
+        "question": "puedes abrir mi super grafo ahora",
+        "text": "abrir el visor requiere tu confirmación.",
+        "tokens": 7
+      }
+    ],
+    "method": "fin de respuesta y palabras clave; no evalúa semántica general",
+    "passed": 11,
+    "total": 13
+  },
+  "id": "lex-1798034803736162600",
+  "llm_calls": 0,
+  "parameters": 212425,
+  "sampled_rows": 316,
+  "steps": 60000,
+  "train_loss": {
+    "after": 0.03005252592265606,
+    "before": 6.475452423095703
+  },
+  "training_rows": 316,
+  "validation_loss": {
+    "after": 0.43433085083961487,
+    "before": 6.465220928192139
+  },
+  "vocab": 649,
+  "weights_bytes": 849700
+}

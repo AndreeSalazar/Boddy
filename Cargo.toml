@@ -14,3 +14,7 @@ unsafe_code = "forbid"
 [profile.release]
 lto = "thin"
 strip = true
+
+# Model core is numeric code; optimize its reference even in interactive debug builds.
+[profile.dev.package.boddy-transformer]
+opt-level = 3
