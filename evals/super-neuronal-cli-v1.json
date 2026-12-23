@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "q": "Crear un identificador universal aleatorio",
+      "model": "super-neuronal-e5",
+      "method": "super-neuronal-e5-cosine",
+      "elapsed_ms": 7837,
+      "matches": [
+        {
+          "module": "uuid",
+          "symbol": "uuid4",
+          "similarity": 0.8722129464149475,
+          "line": 714,
+          "source_state": "current"
+        },
+        {
+          "module": "uuid",
+          "symbol": "main",
+          "similarity": 0.8670546412467957,
+          "line": 727,
+          "source_state": "current"
+        },
+        {
+          "module": "uuid",
+          "symbol": "_random_getnode",
+          "similarity": 0.8669930100440979,
+          "line": 596,
+          "source_state": "current"
+        },
+        {
+          "module": "difflib",
+          "symbol": "HtmlDiff._make_prefix",
+          "similarity": 0.8617092370986938,
+          "line": 1882,
+          "source_state": "current"
+        },
+        {
+          "module": "difflib",
+          "symbol": "_format_range_unified",
+          "similarity": 0.8598253726959229,
+          "line": 1084,
+          "source_state": "current"
+        }
+      ],
+      "generation": false,
+      "semantic_verified": false
+    },
+    {
+      "q": "Generar un token aleatorio seguro para usar en una URL",
+      "model": "super-neuronal-e5",
+      "method": "super-neuronal-e5-cosine",
+      "elapsed_ms": 7348,
+      "matches": [
+        {
+          "module": "secrets",
+          "symbol": "token_urlsafe",
+          "similarity": 0.8453732132911682,
+          "line": 60,
+          "source_state": "current"
+        },
+        {
+          "module": "uuid",
+          "symbol": "_random_getnode",
+          "similarity": 0.8347804546356201,
+          "line": 596,
+          "source_state": "current"
+        },
+        {
+          "module": "shlex",
+          "symbol": "shlex.push_token",
+          "similarity": 0.8334052562713623,
+          "line": 72,
+          "source_state": "current"
+        },
+        {
+          "module": "re/__init__",
+          "symbol": "purge",
+          "similarity": 0.8316129446029663,
+          "line": 291,
+          "source_state": "current"
+        },
+        {
+          "module": "functools",
+          "symbol": "_lru_cache_wrapper.cache_info",
+          "similarity": 0.8307602405548096,
+          "line": 649,
+          "source_state": "current"
+        }
+      ],
+      "generation": false,
+      "semantic_verified": false
+    },
+    {
+      "q": "¿Cómo saber si un año tiene 366 días?",
+      "model": "super-neuronal-e5",
+      "method": "super-neuronal-e5-cosine",
+      "elapsed_ms": 7294,
+      "matches": [
+        {
+          "module": "calendar",
+          "symbol": "TextCalendar.pryear",
+          "similarity": 0.820489227771759,
+          "line": 444,
+          "source_state": "current"
+        },
+        {
+          "module": "calendar",
+          "symbol": "leapdays",
+          "similarity": 0.8130154609680176,
+          "line": 148,
+          "source_state": "current"
+        },
+        {
+          "module": "enum",
+          "symbol": "EnumCheck",
+          "similarity": 0.8096083402633667,
+          "line": 1935,
+          "source_state": "current"
+        },
+        {
+          "module": "calendar",
+          "symbol": "isleap",
+          "similarity": 0.809305727481842,
+          "line": 143,
+          "source_state": "current"
+        },
+        {
+          "module": "calendar",
+          "symbol": "TextCalendar.prmonth",
+          "similarity": 0.8067917823791504,
+          "line": 385,
+          "source_state": "current"
+        }
+      ],
+      "generation": false,
+      "semantic_verified": false
+    }
+  ]
+}

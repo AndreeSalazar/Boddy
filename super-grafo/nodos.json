@@ -333,6 +333,14 @@
       "layer": 1
     },
     {
+      "id": "super-neuronal-bridge",
+      "path": "crates/boddy-supergrafo/src/lib.rs",
+      "purpose": "Consulta semantica externa local de SUPER GRAFO, E5 y ranking Rust; citas vigentes, candidatos no verificados semanticamente",
+      "status": "implemented",
+      "dependencies": [],
+      "layer": 1
+    },
+    {
       "id": "python-library-bridge",
       "path": "crates/boddy-supergrafo/src/lib.rs",
       "purpose": "Consulta de biblioteca CPython local de SUPER GRAFO: citas vigentes y FTS5, no generacion",

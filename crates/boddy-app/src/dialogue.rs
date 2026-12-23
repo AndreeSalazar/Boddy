@@ -193,6 +193,19 @@ pub fn run(
             return super::own_reader::memory(root,q);
         }
     }
+    if confirmed.is_none() && model.is_none() {
+        if let Some(q)=question.strip_prefix("/super-neuronal ").or_else(||question.strip_prefix("/semantic-python ")) {
+            let pack=boddy_supergrafo::python_semantic(root,q)?;
+            let rows=pack["matches"].as_array().ok_or("Indice semantico invalido")?;
+            let mut text=String::from("SUPER NEURONAL: candidatos semánticos de Python. No son respuestas verificadas.");
+            for row in rows.iter().take(5) {
+                if let (Some(module),Some(symbol),Some(line),Some(doc))=(row["module"].as_str(),row["symbol"].as_str(),row["line"].as_u64(),row["doc_excerpt"].as_str()){
+                    text.push_str(&format!("\n\n{module}.py:{line} · {symbol} (similitud {:.3})\n{doc}",row["similarity"].as_f64().unwrap_or(0.0)));
+                }
+            }
+            return Ok(json!({"status":"reply","content":text,"intent":"semantic_python","model":"super-neuronal-e5","free_form_model_generation":false,"executed":false,"source_catalog":pack,"semantic_verified":false}));
+        }
+    }
     const HOST_INTENT: &str = "boddy-host-intent-v1";
     if let (Some(action),Some(HOST_INTENT))=(confirmed,model){
         let q=neural::normalize(question)?;

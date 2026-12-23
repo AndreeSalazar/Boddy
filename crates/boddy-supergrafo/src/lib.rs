@@ -154,6 +154,14 @@ pub fn python_library(root: &Path, query: &str) -> Result<serde_json::Value, Str
     command.arg("--python-biblioteca").arg(query);
     serde_json::from_slice(&read_command(command, root)?).map_err(|e| e.to_string())
 }
+pub fn python_semantic(root: &Path, query: &str) -> Result<serde_json::Value, String> {
+    if query.trim().is_empty() || query.len() > 180 || query.chars().any(char::is_control) {
+        return Err("Consulta Python fuera del presupuesto".into());
+    }
+    let mut command = Command::new(binary()?);
+    command.arg("--python-semantica").arg(query);
+    serde_json::from_slice(&read_command(command, root)?).map_err(|e| e.to_string())
+}
 pub fn knowledge(
     root: &Path,
     save: bool,
