@@ -1,0 +1,288 @@
+{
+  "data/lab/transfer-school-v1/held.json": [
+    {
+      "group": "challenge-python-0",
+      "expected": "4 [4, 9]",
+      "trace": {
+        "status": "verified_subset",
+        "output": "4 [4, 9]",
+        "steps": 23
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-1",
+      "expected": "9 1",
+      "trace": {
+        "status": "verified_subset",
+        "output": "9 1",
+        "steps": 24
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-2",
+      "expected": "30",
+      "trace": {
+        "status": "verified_subset",
+        "output": "30",
+        "steps": 42
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-3",
+      "expected": "[40, 20]",
+      "trace": {
+        "status": "verified_subset",
+        "output": "[40, 20]",
+        "steps": 15
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-4",
+      "expected": "53",
+      "trace": {
+        "status": "verified_subset",
+        "output": "53",
+        "steps": 30
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-5",
+      "expected": "b",
+      "trace": {
+        "status": "verified_subset",
+        "output": "b",
+        "steps": 20
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-6",
+      "expected": "[1, 9]",
+      "trace": {
+        "status": "verified_subset",
+        "output": "[1, 9]",
+        "steps": 16
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-7",
+      "expected": "4 5",
+      "trace": {
+        "status": "verified_subset",
+        "output": "4 5",
+        "steps": 10
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-8",
+      "expected": "3 2",
+      "trace": {
+        "status": "verified_subset",
+        "output": "3 2",
+        "steps": 19
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-9",
+      "expected": "ERROR",
+      "trace": {
+        "status": "verified_subset",
+        "output": "ERROR",
+        "steps": 5
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-10",
+      "expected": "[4, 7]",
+      "trace": {
+        "status": "verified_subset",
+        "output": "[4, 7]",
+        "steps": 50
+      },
+      "correct": true
+    },
+    {
+      "group": "challenge-python-11",
+      "expected": "14",
+      "trace": {
+        "status": "verified_subset",
+        "output": "14",
+        "steps": 12
+      },
+      "correct": true
+    }
+  ],
+  "data/lab/preference-school-v1/fresh.json": [
+    {
+      "group": "fresh-python-8",
+      "expected": "5 20",
+      "trace": {
+        "status": "verified_subset",
+        "output": "5 20",
+        "steps": 18
+      },
+      "correct": true
+    },
+    {
+      "group": "fresh-python-9",
+      "expected": "7 1",
+      "trace": {
+        "status": "verified_subset",
+        "output": "7 1",
+        "steps": 18
+      },
+      "correct": true
+    },
+    {
+      "group": "fresh-python-10",
+      "expected": "[9, 5, 1]",
+      "trace": {
+        "status": "verified_subset",
+        "output": "[9, 5, 1]",
+        "steps": 13
+      },
+      "correct": true
+    },
+    {
+      "group": "fresh-python-11",
+      "expected": "32",
+      "trace": {
+        "status": "verified_subset",
+        "output": "32",
+        "steps": 27
+      },
+      "correct": true
+    },
+    {
+      "group": "fresh-python-12",
+      "expected": "[2, 4] [2, 4, 6]",
+      "trace": {
+        "status": "verified_subset",
+        "output": "[2, 4] [2, 4, 6]",
+        "steps": 15
+      },
+      "correct": true
+    },
+    {
+      "group": "fresh-python-13",
+      "expected": "7 5",
+      "trace": {
+        "status": "verified_subset",
+        "output": "7 5",
+        "steps": 8
+      },
+      "correct": true
+    },
+    {
+      "group": "fresh-python-14",
+      "expected": "180",
+      "trace": {
+        "status": "verified_subset",
+        "output": "180",
+        "steps": 27
+      },
+      "correct": true
+    },
+    {
+      "group": "fresh-python-15",
+      "expected": "ERROR",
+      "trace": {
+        "status": "verified_subset",
+        "output": "ERROR",
+        "steps": 6
+      },
+      "correct": true
+    }
+  ],
+  "data/lab/preference-strong-v1-challenge.json": [
+    {
+      "group": "strong-python-0",
+      "expected": "[4, 8]",
+      "trace": {
+        "status": "verified_subset",
+        "output": "[4, 8]",
+        "steps": 14
+      },
+      "correct": true
+    },
+    {
+      "group": "strong-python-1",
+      "expected": "[9, 5] [9, 5]",
+      "trace": {
+        "status": "verified_subset",
+        "output": "[9, 5] [9, 5]",
+        "steps": 17
+      },
+      "correct": true
+    },
+    {
+      "group": "strong-python-2",
+      "expected": "12 1",
+      "trace": {
+        "status": "verified_subset",
+        "output": "12 1",
+        "steps": 18
+      },
+      "correct": true
+    },
+    {
+      "group": "strong-python-3",
+      "expected": "18",
+      "trace": {
+        "status": "verified_subset",
+        "output": "18",
+        "steps": 35
+      },
+      "correct": true
+    },
+    {
+      "group": "strong-python-4",
+      "expected": "51",
+      "trace": {
+        "status": "verified_subset",
+        "output": "51",
+        "steps": 30
+      },
+      "correct": true
+    },
+    {
+      "group": "strong-python-5",
+      "expected": "3 7",
+      "trace": {
+        "status": "verified_subset",
+        "output": "3 7",
+        "steps": 10
+      },
+      "correct": true
+    },
+    {
+      "group": "strong-python-6",
+      "expected": "[2, 6, 8]",
+      "trace": {
+        "status": "verified_subset",
+        "output": "[2, 6, 8]",
+        "steps": 19
+      },
+      "correct": true
+    },
+    {
+      "group": "strong-python-7",
+      "expected": "ERROR",
+      "trace": {
+        "status": "verified_subset",
+        "output": "ERROR",
+        "steps": 7
+      },
+      "correct": true
+    }
+  ]
+}

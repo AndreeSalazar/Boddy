@@ -285,6 +285,14 @@
       "layer": 0
     },
     {
+      "id": "python-restricted-trace",
+      "path": "python/boddy_lab/verification/python_trace.py",
+      "purpose": "Interprete acotado de AST Python con resultados verificables sin ejecutar codigo nativo",
+      "status": "implemented",
+      "dependencies": [],
+      "layer": 1
+    },
+    {
       "id": "preference-school-v1",
       "path": "python/boddy_lab/evaluation/preference_school.py",
       "purpose": "Doce trabajadores verifican programas propios y preparan preferencias; CUDA ajusta adaptador experimental",

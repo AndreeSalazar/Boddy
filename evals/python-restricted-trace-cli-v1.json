@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "question": "/rastrea-python a=[1,4,9]; b=a; b.append(16); c=a[1:]; c.pop(); print(len(a),c)",
+      "response": {
+        "content": "Resultado comprobado con el int├®rprete restringido:\n4 [4, 9]",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "python_trace",
+        "local_usage": {
+          "completion_tokens": 0,
+          "prompt_tokens": 0
+        },
+        "model": "boddy-python-trace-host-v1",
+        "native_python_code_execution": false,
+        "status": "reply",
+        "trace": {
+          "output": "4 [4, 9]",
+          "status": "verified_subset",
+          "steps": 23
+        },
+        "verified_subset": true
+      }
+    },
+    {
+      "question": "/rastrea-python print(3//0)",
+      "response": {
+        "content": "Resultado comprobado con el int├®rprete restringido:\nERROR",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "python_trace",
+        "local_usage": {
+          "completion_tokens": 0,
+          "prompt_tokens": 0
+        },
+        "model": "boddy-python-trace-host-v1",
+        "native_python_code_execution": false,
+        "status": "reply",
+        "trace": {
+          "output": "ERROR",
+          "status": "verified_subset",
+          "steps": 5
+        },
+        "verified_subset": true
+      }
+    },
+    {
+      "question": "/rastrea-python import os",
+      "response": {
+        "content": "Este fragmento usa una construcci├│n fuera de mi subconjunto verificado (Import). No lo ejecutar├® ni inventar├® el resultado.",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "python_trace",
+        "local_usage": {
+          "completion_tokens": 0,
+          "prompt_tokens": 0
+        },
+        "model": "boddy-python-trace-host-v1",
+        "native_python_code_execution": false,
+        "status": "reply",
+        "trace": {
+          "reason": "Import",
+          "status": "unsupported",
+          "steps": 1
+        },
+        "verified_subset": false
+      }
+    }
+  ]
+}

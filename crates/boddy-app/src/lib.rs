@@ -7,6 +7,7 @@ mod knowledge_flow;
 mod knowledge_queue;
 mod model_catalog;
 mod pc_plan;
+mod python_trace;
 mod repo_qa;
 mod reason;
 mod story;

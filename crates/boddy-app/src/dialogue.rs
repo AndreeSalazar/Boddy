@@ -138,6 +138,11 @@ pub fn run(
     confirmed: Option<&str>,
     model: Option<&str>,
 ) -> Result<Value, String> {
+    if confirmed.is_none() && model.is_none() {
+        if let Some(code)=question.strip_prefix("/rastrea-python ").or_else(||question.strip_prefix("/trace-python ")){
+            return super::python_trace::run(root,code);
+        }
+    }
     const HOST_INTENT: &str = "boddy-host-intent-v1";
     if let (Some(action),Some(HOST_INTENT))=(confirmed,model){
         let q=neural::normalize(question)?;
