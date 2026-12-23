@@ -2,7 +2,8 @@ param(
     [ValidateRange(1,1000)][int]$Pasos=1000,
     [ValidateRange(1,4)][int]$Ciclos=1,
     [ValidateRange(1,100)][int]$EpocasPosicional=50,
-    [switch]$CompararAtencion
+    [switch]$CompararAtencion,
+    [switch]$Cuda
 )
 $ErrorActionPreference='Stop'
 $OutputEncoding=[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
@@ -24,7 +25,12 @@ try {
 } finally {
     if($owned -is [System.Diagnostics.Process] -and !$owned.HasExited){$owned.Kill();$owned.WaitForExit()}
 }
-$pos=& $cli destilar-rust --posicional $data.id $EpocasPosicional | ConvertFrom-Json
+if($Cuda){
+    Assert-GpuLibre
+    $pos=& $cli destilar-rust --posicional-cuda $data.id $EpocasPosicional | ConvertFrom-Json
+}else{
+    $pos=& $cli destilar-rust --posicional $data.id $EpocasPosicional | ConvertFrom-Json
+}
 if($LASTEXITCODE -ne 0 -or !$pos.checkpoint_roundtrip -or $pos.corpus -ne $data.id){throw 'Entrenamiento posicional incompleto.'}
 $models=@()
 $parent=$null

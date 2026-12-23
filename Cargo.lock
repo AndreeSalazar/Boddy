@@ -123,6 +123,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "boddy-cuda"
+version = "0.1.0"
+
+[[package]]
 name = "boddy-desktop"
 version = "0.1.0"
 dependencies = [
@@ -141,6 +145,7 @@ dependencies = [
 name = "boddy-lab"
 version = "0.1.0"
 dependencies = [
+ "boddy-cuda",
  "boddy-neural",
  "boddy-reader",
  "boddy-rust-tasks",

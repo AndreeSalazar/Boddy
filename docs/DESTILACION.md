@@ -59,5 +59,4 @@ logró 12/12 con 50 épocas en reformulaciones de las seis operaciones conocidas
 y conservó los pesos al recargar; dos consultas adicionales generaron código
 correcto sin el profesor. No demuestra habilidades completamente nuevas ni
 programación general. La comparación motivó conservar el prompt completo. La fase siguiente consiste en aumentar datos variados,
-contexto/capacidad, y realizar evaluaciones verdaderamente inéditas. CUDA no
-se incorporó todavía: el backend comprobado de entrenamiento es WGPU/Vulkan.
+contexto/capacidad, y realizar evaluaciones verdaderamente inéditas. El backend [CUDA posicional](CUDA.md) es optativo y verificado; Attention conserva WGPU/Vulkan.

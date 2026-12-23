@@ -142,6 +142,7 @@
       "status": "implemented",
       "no_std": false,
       "dependencies": [
+        "boddy-cuda",
         "boddy-neural",
         "boddy-reader",
         "boddy-rust-tasks",
@@ -149,6 +150,15 @@
         "boddy-wgpu"
       ],
       "layer": 2
+    },
+    {
+      "id": "boddy-cuda",
+      "path": "gpu/cuda",
+      "purpose": "Backend CUDA posicional: protocolo binario, kernels SGD y pesos verificados por el host Rust",
+      "status": "implemented",
+      "no_std": false,
+      "dependencies": [],
+      "layer": 0
     },
     {
       "id": "boddy-neural",

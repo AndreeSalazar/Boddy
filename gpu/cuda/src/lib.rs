@@ -1,0 +1,229 @@
+//! Host seguro Rust para un proceso de entrenamiento CUDA con protocolo binario cerrado.
+//! El proceso nativo no recibe texto, rutas de datos ni comandos del modelo.
+use std::{
+    io::{Read, Write},
+    path::Path,
+    process::{Command, Stdio},
+    time::Instant,
+};
+
+pub const FEATURES: usize = 256;
+pub const VOCAB: usize = 96;
+pub const POSITIONS: usize = 12;
+pub const PARAMETERS: usize = FEATURES * VOCAB * POSITIONS;
+const MAGIC: u32 = 0x42444331;
+const VERSION: u32 = 1;
+const OUTPUT: usize = 6 * 4 + PARAMETERS * 4;
+
+pub struct Example<'a> {
+    pub features: &'a [usize],
+    pub targets: &'a [usize],
+}
+pub struct Trained {
+    pub weights: Vec<f32>,
+    pub sm: (u32, u32),
+    pub vram_mib: u32,
+    pub gpu_kernel_ms: f32,
+    pub elapsed_ms: u128,
+}
+
+fn encode(initial: &[f32], rows: &[Example<'_>], epochs: u64) -> Result<Vec<u8>, String> {
+    if initial.len() != PARAMETERS
+        || initial.iter().any(|v| !v.is_finite())
+        || !(1..=128).contains(&rows.len())
+        || !(1..=100).contains(&epochs)
+    {
+        return Err("Contrato CUDA fuera de límites.".into());
+    }
+    let mut bytes = Vec::with_capacity(PARAMETERS * 4 + rows.len() * 1080);
+    let mut put = |v: u32| bytes.extend_from_slice(&v.to_le_bytes());
+    for value in [
+        MAGIC,
+        VERSION,
+        FEATURES as u32,
+        VOCAB as u32,
+        POSITIONS as u32,
+        epochs as u32,
+        rows.len() as u32,
+    ] {
+        put(value);
+    }
+    for row in rows {
+        if row.features.is_empty()
+            || row.features.len() > FEATURES
+            || row.targets.is_empty()
+            || row.targets.len() > POSITIONS
+            || row.features.iter().any(|f| *f >= FEATURES)
+            || row.features.windows(2).any(|p| p[0] >= p[1])
+            || row.targets.iter().any(|t| *t >= VOCAB)
+        {
+            return Err("Ejemplo CUDA incompatible o índices duplicados.".into());
+        }
+        put(row.features.len() as u32);
+        put(row.targets.len() as u32);
+        for &f in row.features {
+            put(f as u32);
+        }
+        for &t in row.targets {
+            put(t as u32);
+        }
+    }
+    for &w in initial {
+        put(w.to_bits());
+    }
+    Ok(bytes)
+}
+fn decode(bytes: &[u8], elapsed_ms: u128) -> Result<Trained, String> {
+    if bytes.len() != OUTPUT {
+        return Err("Tamaño de respuesta CUDA incorrecto.".into());
+    }
+    let words = bytes
+        .chunks_exact(4)
+        .map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+        .collect::<Vec<_>>();
+    let gpu_kernel_ms = f32::from_bits(words[5]);
+    if words[0] != MAGIC
+        || words[1] != VERSION
+        || words[2] < 5
+        || words[3] > 9
+        || words[4] == 0
+        || !gpu_kernel_ms.is_finite()
+        || gpu_kernel_ms < 0.0
+    {
+        return Err("Cabecera CUDA incompatible.".into());
+    }
+    let weights = words[6..]
+        .iter()
+        .map(|v| f32::from_bits(*v))
+        .collect::<Vec<_>>();
+    if weights.iter().any(|v| !v.is_finite()) {
+        return Err("CUDA devolvió pesos no finitos.".into());
+    }
+    Ok(Trained {
+        weights,
+        sm: (words[2], words[3]),
+        vram_mib: words[4],
+        gpu_kernel_ms,
+        elapsed_ms,
+    })
+}
+pub fn train(
+    root: &Path,
+    initial: &[f32],
+    rows: &[Example<'_>],
+    epochs: u64,
+) -> Result<Trained, String> {
+    let input = encode(initial, rows, epochs)?;
+    if !cfg!(windows) {
+        return Err("El puente CUDA de esta entrega requiere Windows.".into());
+    }
+    let binary = root.join("target/cuda/boddy-cuda-trainer.exe");
+    if !binary.is_file() {
+        return Err("Compila primero tools/Build-Cuda.ps1".into());
+    }
+    let started = Instant::now();
+    let mut child = Command::new(&binary)
+        .current_dir(root)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::inherit())
+        .spawn()
+        .map_err(|e| e.to_string())?;
+    let outcome = (|| -> Result<Vec<u8>, String> {
+        let mut stdin = child.stdin.take().ok_or("Entrada CUDA ausente")?;
+        stdin.write_all(&input).map_err(|e| e.to_string())?;
+        drop(stdin);
+        let mut bytes = Vec::with_capacity(OUTPUT);
+        child
+            .stdout
+            .take()
+            .ok_or("Salida CUDA ausente")?
+            .take((OUTPUT + 1) as u64)
+            .read_to_end(&mut bytes)
+            .map_err(|e| e.to_string())?;
+        if bytes.len() != OUTPUT {
+            return Err("Salida CUDA fuera del tamaño esperado.".into());
+        }
+        Ok(bytes)
+    })();
+    if outcome.is_err() {
+        let _ = child.kill();
+    }
+    let status = child.wait().map_err(|e| e.to_string())?;
+    let bytes = outcome?;
+    if !status.success() {
+        return Err(format!("Entrenador CUDA terminó: {status}"));
+    }
+    decode(&bytes, started.elapsed().as_millis())
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn rejects_invalid_contract() {
+        let w = vec![0.0; PARAMETERS];
+        assert!(encode(
+            &w,
+            &[Example {
+                features: &[1, 1],
+                targets: &[2]
+            }],
+            1
+        )
+        .is_err());
+        assert!(encode(
+            &w,
+            &[Example {
+                features: &[FEATURES],
+                targets: &[2]
+            }],
+            1
+        )
+        .is_err());
+        assert!(encode(
+            &w,
+            &[Example {
+                features: &[1],
+                targets: &[VOCAB]
+            }],
+            1
+        )
+        .is_err());
+        assert!(encode(
+            &w,
+            &[Example {
+                features: &[1],
+                targets: &[2]
+            }],
+            101
+        )
+        .is_err());
+        assert!(encode(&[], &[], 1).is_err());
+        let data = encode(
+            &w,
+            &[Example {
+                features: &[0, 3],
+                targets: &[2, 0],
+            }],
+            5,
+        )
+        .unwrap();
+        assert_eq!(&data[..4], &MAGIC.to_le_bytes());
+        assert_eq!(data.len(), (7 + 2 + 2 + 2 + PARAMETERS) * 4);
+    }
+    #[test]
+    fn rejects_incorrect_response() {
+        assert!(decode(&[], 0).is_err());
+        let mut bytes = vec![0u8; OUTPUT];
+        assert!(decode(&bytes, 0).is_err());
+        for (i, v) in [MAGIC, VERSION, 8, 6, 12288, 1.0f32.to_bits()]
+            .iter()
+            .enumerate()
+        {
+            bytes[i * 4..i * 4 + 4].copy_from_slice(&v.to_le_bytes());
+        }
+        assert_eq!(decode(&bytes, 3).unwrap().weights.len(), PARAMETERS);
+        bytes[24..28].copy_from_slice(&f32::NAN.to_bits().to_le_bytes());
+        assert!(decode(&bytes, 3).is_err());
+    }
+}

@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/*", "window", "gpu/wgpu"]
+members = ["crates/*", "window", "gpu/wgpu", "gpu/cuda"]
 resolver = "2"
 
 [workspace.package]

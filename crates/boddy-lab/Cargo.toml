@@ -13,6 +13,7 @@ boddy-rust-tasks = { path = "../boddy-rust-tasks" }
 boddy-transformer = { path = "../boddy-transformer" }
 boddy-neural = { path = "../boddy-neural" }
 boddy-wgpu = { path = "../../gpu/wgpu" }
+boddy-cuda = { path = "../../gpu/cuda" }
 boddy-reader = { path = "../boddy-reader" }
 serde_json = "1"
 sha2 = "0.10"

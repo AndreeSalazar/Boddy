@@ -5,8 +5,9 @@
   controladores, disco, red, intérpretes ni dependencias del host.
 - `window` contiene la interfaz Windows; consume comandos de aplicación, nunca
   duplica reglas de tareas o implementa inferencia.
-- WGPU pertenece exclusivamente a `gpu/wgpu`. Los demás módulos consumen contratos;
-  no importar tipos de WGPU en el núcleo ni presentar GPU como sandbox.
+- WGPU pertenece exclusivamente a `gpu/wgpu` y CUDA a `gpu/cuda`.
+  Los demás módulos consumen contratos; no importar tipos de GPU en el núcleo ni
+  presentar GPU como sandbox. CUDA es optativo y se contrasta con la CPU.
 - Cada componente debe figurar en `super-grafo/nodos.json`, con propósito,
   dependencias y estado real. Actualizar mapa y notas al cambiar fronteras.
 - Componentes futuros se documentan como pendientes; no declarar capacidades sin

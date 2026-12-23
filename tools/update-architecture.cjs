@@ -10,9 +10,9 @@ const descriptions = {
  'boddy-catalog':'Catalogo documental local',
  'boddy-library':'Biblioteca local: registro, recuperacion lexica por presupuesto, recuerdos y exportacion con procedencia',
  'boddy-supergrafo':'Consultas externas acotadas',
- 'boddy-app':'Casos de uso de la aplicacion',
+ 'boddy-app':'Casos de uso de la aplicacion y contexto optativo de Biblioteca para el chat',
  'boddy-cli':'Entrada de terminal',
- 'boddy-inference':'Chat con motor local por loopback, sin herramientas',
+ 'boddy-inference':'Chat por loopback con contexto opcional del host, sin herramientas',
  'boddy-window':'Lanzador grafico Windows sin consola',
  'boddy-telemetry':'Muestra de VRAM y uso de GPU, independiente del modelo',
  'boddy-reader':'Lectura de fuentes acotada y evidencia con SHA256',
@@ -22,6 +22,7 @@ const descriptions = {
  'boddy-transformer':'Decoder no_std con embeddings, atencion causal, RMSNorm y autodiferenciacion de referencia',
  'boddy-rust-tasks':'Curriculo Rust y ejercicios tipados no_std con verificador finito de expresiones cerradas',
  'boddy-wgpu':'Entrenamiento MLP y cinta Transformer con shaders propios y tipos WGPU privados',
+ 'boddy-cuda':'Backend CUDA posicional: protocolo binario, kernels SGD y pesos verificados por el host Rust',
  'boddy-lab':'Experimentos Tiny y Attention: destilacion verificada, corpus, entrenamiento, evaluacion y checkpoints propios'
 };
 const result = cp.spawnSync('cargo', ['metadata','--offline','--no-deps','--format-version','1'], {cwd:root,encoding:'utf8'});

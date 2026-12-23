@@ -16,7 +16,7 @@ Razon, objetivo y aceptacion. Estado: implemented. Dependencias: boddy-contracts
 Capacidades explicitas. Estado: implemented. Dependencias: ninguna.
 
 ## crates/boddy-inference
-Chat con motor local por loopback, sin herramientas. Estado: implemented. Dependencias: ninguna.
+Chat por loopback con contexto opcional del host, sin herramientas. Estado: implemented. Dependencias: ninguna.
 
 ## crates/boddy-reader
 Lectura de fuentes acotada y evidencia con SHA256. Estado: implemented. Dependencias: ninguna.
@@ -28,7 +28,7 @@ Curriculo Rust y ejercicios tipados no_std con verificador finito de expresiones
 Consultas externas acotadas. Estado: implemented. Dependencias: ninguna.
 
 ## crates/boddy-app
-Casos de uso de la aplicacion. Estado: implemented. Dependencias: boddy-agent, boddy-catalog, boddy-core, boddy-desktop, boddy-inference, boddy-lab, boddy-library, boddy-reader, boddy-supergrafo, boddy-telemetry.
+Casos de uso de la aplicacion y contexto optativo de Biblioteca para el chat. Estado: implemented. Dependencias: boddy-agent, boddy-catalog, boddy-core, boddy-desktop, boddy-inference, boddy-lab, boddy-library, boddy-reader, boddy-supergrafo, boddy-telemetry.
 
 ## crates/boddy-catalog
 Catalogo documental local. Estado: implemented. Dependencias: ninguna.
@@ -37,7 +37,10 @@ Catalogo documental local. Estado: implemented. Dependencias: ninguna.
 Acciones manuales de escritorio registradas y auditadas. Estado: implemented. Dependencias: boddy-reader.
 
 ## crates/boddy-lab
-Experimentos Tiny y Attention: destilacion verificada, corpus, entrenamiento, evaluacion y checkpoints propios. Estado: implemented. Dependencias: boddy-neural, boddy-reader, boddy-rust-tasks, boddy-transformer, boddy-wgpu.
+Experimentos Tiny y Attention: destilacion verificada, corpus, entrenamiento, evaluacion y checkpoints propios. Estado: implemented. Dependencias: boddy-cuda, boddy-neural, boddy-reader, boddy-rust-tasks, boddy-transformer, boddy-wgpu.
+
+## gpu/cuda
+Backend CUDA posicional: protocolo binario, kernels SGD y pesos verificados por el host Rust. Estado: implemented. Dependencias: ninguna.
 
 ## crates/boddy-neural
 MLP no_std de siguiente caracter y gradientes CPU de referencia. Estado: implemented. Dependencias: ninguna.

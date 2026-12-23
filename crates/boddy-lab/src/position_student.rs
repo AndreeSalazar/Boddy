@@ -9,10 +9,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-const FEATURES: usize = 256;
-const VOCAB: usize = 96;
-const POSITIONS: usize = 12;
-const PARAMETERS: usize = FEATURES * VOCAB * POSITIONS;
+use boddy_cuda::{FEATURES, PARAMETERS, POSITIONS, VOCAB};
 const SCOPE: &str = "data/distillation";
 
 fn symbol(b: u8) -> Option<usize> {
@@ -203,16 +200,96 @@ pub fn generate(root: &Path, id: &str, prompt: &str) -> Result<Value, String> {
     )
 }
 pub fn train(root: &Path, dataset_id: &str, epochs: u64) -> Result<Value, String> {
+    train_backend(root, dataset_id, epochs, false, None)
+}
+
+pub fn train_cuda(root: &Path, dataset_id: &str, epochs: u64) -> Result<Value, String> {
+    train_backend(root, dataset_id, epochs, true, None)
+}
+
+pub fn continue_training(
+    root: &Path,
+    dataset_id: &str,
+    epochs: u64,
+    parent: &str,
+    cuda: bool,
+) -> Result<Value, String> {
+    train_backend(root, dataset_id, epochs, cuda, Some(parent))
+}
+
+fn train_backend(
+    root: &Path,
+    dataset_id: &str,
+    epochs: u64,
+    cuda: bool,
+    parent: Option<&str>,
+) -> Result<Value, String> {
     if !(1..=100).contains(&epochs) {
         return Err("Épocas: 1..100".into());
     }
     let data = super::distillation::read(root, dataset_id)?;
     let corpus = data["training_text"].as_str().ok_or("Corpus ausente")?;
     let rows = rows(corpus)?;
-    let mut weights = vec![0.0; PARAMETERS];
+    let (mut weights, prior_epochs) = if let Some(parent) = parent {
+        let (manifest, weights) = load(root, parent)?;
+        if manifest["dataset"] != dataset_id
+            || manifest["training_sha256"] != data["training_sha256"]
+            || manifest["teacher_model"] != data["teacher_model"]
+        {
+            return Err("El padre no corresponde al corpus verificado.".into());
+        }
+        let prior = manifest["completed_epochs"]
+            .as_u64()
+            .or_else(|| manifest["epochs"].as_u64())
+            .filter(|n| *n > 0)
+            .ok_or("Épocas del padre inválidas")?;
+        (weights, prior)
+    } else {
+        (vec![0.0; PARAMETERS], 0)
+    };
+    let completed_epochs = prior_epochs
+        .checked_add(epochs)
+        .ok_or("Épocas acumuladas fuera de límite")?;
     let before = exam(&weights)?;
     let loss_before = loss(&weights, &rows);
-    fit(&mut weights, &rows, epochs);
+    let (backend, parity) = if cuda {
+        let instances = rows
+            .iter()
+            .map(|r| boddy_cuda::Example {
+                features: &r.features,
+                targets: &r.targets,
+            })
+            .collect::<Vec<_>>();
+        let trained = boddy_cuda::train(root, &weights, &instances, epochs)?;
+        let mut reference = weights.clone();
+        let cpu_start = std::time::Instant::now();
+        fit(&mut reference, &rows, epochs);
+        let cpu_ms = cpu_start.elapsed().as_secs_f64() * 1000.0;
+        let error = reference
+            .iter()
+            .zip(&trained.weights)
+            .map(|(a, b)| (a - b).abs())
+            .fold(0.0, f32::max);
+        let loss_error = (loss(&reference, &rows) - loss(&trained.weights, &rows)).abs();
+        if error > 1e-4 || loss_error > 1e-5 || exam(&reference)? != exam(&trained.weights)? {
+            return Err(format!(
+                "CUDA no coincide con la referencia: pesos {error}, pérdida {loss_error}"
+            ));
+        }
+        weights = trained.weights;
+        (
+            "CUDA positional SGD",
+            json!({"weight_max_abs":error,"loss_abs":loss_error,"exam_identical":true,
+            "cpu_fit_ms":cpu_ms,"gpu_kernel_ms":trained.gpu_kernel_ms,"cuda_process_ms":trained.elapsed_ms,
+            "compute_capability":format!("{}.{}",trained.sm.0,trained.sm.1),"vram_mib":trained.vram_mib}),
+        )
+    } else {
+        fit(&mut weights, &rows, epochs);
+        (
+            "CPU sparse features + learned positional decoder",
+            Value::Null,
+        )
+    };
     let after = exam(&weights)?;
     let loss_after = loss(&weights, &rows);
     let id = format!(
@@ -231,7 +308,7 @@ pub fn train(root: &Path, dataset_id: &str, epochs: u64) -> Result<Value, String
         .collect::<Vec<_>>();
     let manifest = json!({"schema":1,"architecture":"boddy-positional-trigram-v1","id":id,"parameters":PARAMETERS,
         "weights_sha256":hash(&bytes),"dataset":dataset_id,"training_sha256":data["training_sha256"],"teacher_model":data["teacher_model"],
-        "epochs":epochs,"pretrained_weights":null});
+        "epochs":epochs,"completed_epochs":completed_epochs,"parent_id":parent,"pretrained_weights":null,"training_backend":backend});
     super::write_new(&root.join(&rel).join("weights.f32le"), &bytes)?;
     super::write_new(
         &root.join(&rel).join("checkpoint.json"),
@@ -246,8 +323,8 @@ pub fn train(root: &Path, dataset_id: &str, epochs: u64) -> Result<Value, String
     {
         return Err("Recuperación posicional no exacta".into());
     }
-    let report = json!({"id":id,"parameters":PARAMETERS,"backend":"CPU sparse features + learned positional decoder","weights_bytes":bytes.len(),
-        "corpus":dataset_id,"epochs":epochs,"loss":{"before":loss_before,"after":loss_after},"exam":{"before":before,"after":after},"checkpoint_roundtrip":true,
+    let report = json!({"id":id,"parameters":PARAMETERS,"backend":backend,"parity":parity,"weights_bytes":bytes.len(),
+        "corpus":dataset_id,"epochs":epochs,"completed_epochs":completed_epochs,"parent_id":parent,"loss":{"before":loss_before,"after":loss_after},"exam":{"before":before,"after":after},"checkpoint_roundtrip":true,
         "llm_calls":0,"production_model_changed":false});
     super::write_new(
         &root.join(rel).join("metrics.json"),

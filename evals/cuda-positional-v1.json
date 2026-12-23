@@ -1,0 +1,27 @@
+{
+  "state": "passed",
+  "dataset": "distill-1798028672598175200",
+  "first": "pos-1798030013830961500",
+  "continued": "pos-1798030014281486900",
+  "direct": "pos-1798030014822336600",
+  "parent_unchanged": true,
+  "weights_identical": true,
+  "exam": 12,
+  "parity": {
+    "compute_capability": "8.6",
+    "cpu_fit_ms": 292.45500000000004,
+    "cuda_process_ms": 118,
+    "exam_identical": true,
+    "gpu_kernel_ms": 14.410752296447754,
+    "loss_abs": 4.656612873077393E-10,
+    "vram_mib": 12287,
+    "weight_max_abs": 2.3245811462402344E-06
+  },
+  "loss": {
+    "after": 0.005109109450131655,
+    "before": 4.564345836639404
+  },
+  "generated": "a * b",
+  "training_sha256": "8610bfd6399b5eb2eabb5d4271d5a15f073b73ffccb494c9b283e28537002546",
+  "scope": "Six verified operations; 24 teacher rows; 12 held-out prompt forms, not general programming"
+}
