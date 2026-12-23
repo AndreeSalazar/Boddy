@@ -114,6 +114,74 @@ fn guarded(question: &str, action: &str) -> bool {
         _ => false,
     }
 }
+/// Actions are proposed only if an independently checked host contract matches.
+/// An uncertain or conflicting match belongs to conversation, never to a tool.
+fn explicit_request(q: &str, action: &str) -> bool {
+    let q = q.trim();
+    if q.starts_with("pc ") {
+        return true;
+    }
+    let starts = |prefixes: &[&str]| prefixes.iter().any(|p| q.starts_with(p));
+    match action {
+        "open_project" | "open_graph" => starts(&[
+            "abre ",
+            "abrir ",
+            "abreme ",
+            "muestra ",
+            "muestrame ",
+            "quiero ver ",
+            "lleva ",
+        ]),
+        "source_list" => starts(&[
+            "lista ",
+            "enumera ",
+            "muestra ",
+            "muestrame ",
+            "que archivos ",
+        ]),
+        "resources" => {
+            starts(&[
+                "consulta ",
+                "muestra ",
+                "cuanta vram",
+                "cuanto uso",
+                "cuantos recursos",
+                "cuanta memoria",
+                "cuanto consume",
+            ]) && (q.contains("mi ")
+                || q.contains("tengo")
+                || q.contains("queda")
+                || q.contains("libre")
+                || q.starts_with("cuanta vram"))
+        }
+        "resident_status" => starts(&[
+            "consulta ",
+            "muestra ",
+            "estado ",
+            "sigue ",
+            "esta boddy",
+            "como va ",
+        ]),
+        _ => false,
+    }
+}
+pub fn explicit_intent(question: &str) -> Option<&'static str> {
+    let mut found = [
+        "resident_status",
+        "resources",
+        "source_list",
+        "open_project",
+        "open_graph",
+    ]
+    .into_iter()
+    .filter(|action| guarded(question, action) && explicit_request(question, action));
+    let first = found.next()?;
+    if found.next().is_some() {
+        None
+    } else {
+        Some(first)
+    }
+}
 pub fn run(
     root: &Path,
     id: &str,
@@ -171,6 +239,23 @@ pub fn route(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn open_questions_do_not_become_actions() {
+        for q in [
+            "que entiendes de comics",
+            "cuantos tokens estas consumiendo",
+            "que sabes del uso de gpu en videojuegos",
+            "como se abre una carpeta en rust",
+            "no abras la carpeta boddy",
+        ] {
+            assert_eq!(explicit_intent(q), None);
+        }
+        assert_eq!(explicit_intent("abre carpeta boddy"), Some("open_project"));
+        assert_eq!(
+            explicit_intent("pc cuantos recursos graficos tengo libres"),
+            Some("resources")
+        );
+    }
     #[test]
     fn guard_refuses_misclassified_destructive_or_ambiguous_intents() {
         assert!(!guarded(

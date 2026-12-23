@@ -1,0 +1,255 @@
+{
+  "scope": "real local CLI; natural questions, measured token usage, strict evidence preserved",
+  "cases": [
+    {
+      "response": {
+        "calls": 2,
+        "content": "Los c├│mics son una forma de arte secuencial que combina im├ígenes y texto para narrar historias. Abarcan una amplia variedad de g├®neros, desde superh├®roes y ciencia ficci├│n hasta ficci├│n hist├│rica y humor, y se encuentran disponibles tanto en formato impreso como digital.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "estado": "not_requested",
+          "used_in_reasoning": false
+        },
+        "local_usage": {
+          "attempted_calls": 2,
+          "complete": true,
+          "completion_tokens": 160,
+          "measured_calls": 2,
+          "prompt_tokens": 587
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [],
+        "model_id": "qwen3.5-9b",
+        "moe_review": {
+          "advisory_only": true,
+          "deep": null,
+          "domain": 7,
+          "host_action": 3,
+          "input": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "normal": {
+            "action": 3,
+            "active_params": 8430607,
+            "advisory": true,
+            "backend": "rust-cpu-ssd",
+            "bytes_read": 33722428,
+            "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+            "confidence": 0.9999845027923584,
+            "experts": [
+              7,
+              0
+            ]
+          },
+          "status": "ok",
+          "supervised_action": 3,
+          "tool_authorized": false
+        },
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      },
+      "question": "¿Que entiendes de comics?"
+    },
+    {
+      "response": {
+        "content": "Esta respuesta no genera tokens. Mi ├║ltima deliberaci├│n local registr├│ 587 tokens de entrada y 160 de salida en 2/2 llamadas medidas. No es el total de la sesi├│n ni implica un cobro.",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "token_usage",
+        "model": "boddy-host-usage-v1",
+        "previous_usage": {
+          "attempted_calls": 2,
+          "complete": true,
+          "completion_tokens": 160,
+          "measured_calls": 2,
+          "prompt_tokens": 587
+        },
+        "status": "reply"
+      },
+      "question": "¿cuantos tokens estas consumiendo?"
+    },
+    {
+      "response": {
+        "content": "Prepar├® un borrador, pero no pude completar una revisi├│n v├ílida. Prefiero no presentarlo como respuesta comprobada.",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "reasoning",
+        "knowledge": {
+          "estado": "not_requested",
+          "used_in_reasoning": false
+        },
+        "local_usage": {
+          "attempted_calls": 2,
+          "complete": true,
+          "completion_tokens": 209,
+          "measured_calls": 2,
+          "prompt_tokens": 621
+        },
+        "model": "boddy-reason-host-v1",
+        "moe_review": {
+          "advisory_only": true,
+          "deep": null,
+          "domain": 7,
+          "host_action": 3,
+          "input": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "normal": {
+            "action": 3,
+            "active_params": 8430607,
+            "advisory": true,
+            "backend": "rust-cpu-ssd",
+            "bytes_read": 33722428,
+            "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+            "confidence": 0.9999991655349731,
+            "experts": [
+              7,
+              0
+            ]
+          },
+          "status": "ok",
+          "supervised_action": 3,
+          "tool_authorized": false
+        },
+        "review": "unavailable",
+        "status": "reply"
+      },
+      "question": "¿Que sabes de Marvel y DC?"
+    },
+    {
+      "response": {
+        "calls": 2,
+        "content": "La historia de los videojuegos comienza en la d├®cada de 1950 con experimentos como el 'Cathode Ray Tube Amusement Device'. Durante los a├▒os 70 surgieron los primeros arcade y consolas dom├®sticas. La d├®cada de 1980 marc├│ una era dorada con consolas como la NES y la Sega Master System. En los a├▒os 90, la llegada de la PlayStation y el Nintendo 64 impuls├│ la revoluci├│n de los gr├íficos 3D. Hoy en d├¡a, la industria se caracteriza por gr├íficos de alta definici├│n, juegos en l├¡nea multijugador y una diversidad enorme de plataformas y g├®neros.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "estado": "not_requested",
+          "used_in_reasoning": false
+        },
+        "local_usage": {
+          "attempted_calls": 2,
+          "complete": true,
+          "completion_tokens": 277,
+          "measured_calls": 2,
+          "prompt_tokens": 636
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [],
+        "model_id": "qwen3.5-9b",
+        "moe_review": {
+          "advisory_only": true,
+          "deep": null,
+          "domain": 7,
+          "host_action": 3,
+          "input": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "normal": {
+            "action": 3,
+            "active_params": 8430607,
+            "advisory": true,
+            "backend": "rust-cpu-ssd",
+            "bytes_read": 33722428,
+            "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+            "confidence": 0.9999845027923584,
+            "experts": [
+              7,
+              0
+            ]
+          },
+          "status": "ok",
+          "supervised_action": 3,
+          "tool_authorized": false
+        },
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      },
+      "question": "¿Qué sabes de la historia de videojuegos?"
+    },
+    {
+      "response": {
+        "calls": 0,
+        "content": "No encontr├® evidencia vigente pertinente en SUPER GRAFO. Prefiero investigar antes de afirmar algo sobre tu proyecto.",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 0,
+          "estado": "sin_evidencia",
+          "fuentes": [],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada",
+          "used_in_reasoning": false
+        },
+        "local_usage": {
+          "attempted_calls": 0,
+          "complete": true,
+          "completion_tokens": 0,
+          "measured_calls": 0,
+          "prompt_tokens": 0
+        },
+        "model": "boddy-reason-host-v1",
+        "moe_review": {
+          "advisory_only": true,
+          "deep": null,
+          "domain": 7,
+          "host_action": 3,
+          "input": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "normal": {
+            "action": 3,
+            "active_params": 8430607,
+            "advisory": true,
+            "backend": "rust-cpu-ssd",
+            "bytes_read": 33722428,
+            "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+            "confidence": 0.9999845027923584,
+            "experts": [
+              7,
+              0
+            ]
+          },
+          "status": "ok",
+          "supervised_action": 3,
+          "tool_authorized": false
+        },
+        "review": "no_usable_evidence",
+        "status": "reply"
+      },
+      "question": "/razona-memoria Que demuestra el modulo ficticio zafiro ultravioleta?"
+    }
+  ]
+}

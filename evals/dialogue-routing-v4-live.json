@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "question": "/razona",
+      "response": {
+        "content": "Claro. ┬┐Sobre qu├® tema quieres que razonemos?",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "clarify",
+        "model": "boddy-host-intent-v1",
+        "personality": "boddy-local-v1",
+        "status": "reply"
+      }
+    },
+    {
+      "question": "¿Que entiendes de comics?",
+      "response": {
+        "calls": 2,
+        "content": "Los c├│mics son una forma de arte secuencial que combina im├ígenes y texto para narrar historias. Abarcan una amplia variedad de g├®neros, desde superh├®roes y ciencia ficci├│n hasta ficci├│n hist├│rica y humor, y se encuentran disponibles tanto en formato impreso como digital.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "estado": "not_requested",
+          "used_in_reasoning": false
+        },
+        "local_usage": {
+          "attempted_calls": 2,
+          "complete": true,
+          "completion_tokens": 160,
+          "measured_calls": 2,
+          "prompt_tokens": 587
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [],
+        "model_id": "qwen3.5-9b",
+        "moe_review": {
+          "advisory_only": true,
+          "deep": null,
+          "domain": 7,
+          "host_action": 3,
+          "input": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "normal": {
+            "action": 3,
+            "active_params": 8430607,
+            "advisory": true,
+            "backend": "rust-cpu-ssd",
+            "bytes_read": 33722428,
+            "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+            "confidence": 0.9999845027923584,
+            "experts": [
+              7,
+              0
+            ]
+          },
+          "status": "ok",
+          "supervised_action": 3,
+          "tool_authorized": false
+        },
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      }
+    },
+    {
+      "question": "¿cuantos tokens estas consumiendo?",
+      "response": {
+        "content": "Esta respuesta no genera tokens. Mi ├║ltima deliberaci├│n local registr├│ 587 tokens de entrada y 160 de salida en 2/2 llamadas medidas. No es el total de la sesi├│n ni implica un cobro.",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "token_usage",
+        "model": "boddy-host-usage-v1",
+        "previous_usage": {
+          "attempted_calls": 2,
+          "complete": true,
+          "completion_tokens": 160,
+          "measured_calls": 2,
+          "prompt_tokens": 587
+        },
+        "status": "reply"
+      }
+    },
+    {
+      "question": "¿Que sabes de Marvel y DC?",
+      "response": {
+        "calls": 2,
+        "content": "Marvel y DC son dos de las editoriales m├ís importantes de c├│mics en el mundo. Marvel, fundada en 1939, es conocida por personajes como Spider-Man, Iron Man y los Vengadores. DC Comics, tambi├®n con ra├¡ces en la d├®cada de 1930, es famosa por Superman, Batman y los Justice League. Ambas han influido enormemente en la cultura pop y el cine.",
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "estado": "not_requested",
+          "used_in_reasoning": false
+        },
+        "local_usage": {
+          "attempted_calls": 2,
+          "complete": true,
+          "completion_tokens": 209,
+          "measured_calls": 2,
+          "prompt_tokens": 621
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [],
+        "model_id": "qwen3.5-9b",
+        "moe_review": {
+          "advisory_only": true,
+          "deep": null,
+          "domain": 7,
+          "host_action": 3,
+          "input": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "normal": {
+            "action": 3,
+            "active_params": 8430607,
+            "advisory": true,
+            "backend": "rust-cpu-ssd",
+            "bytes_read": 33722428,
+            "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+            "confidence": 0.9999845027923584,
+            "experts": [
+              7,
+              0
+            ]
+          },
+          "status": "ok",
+          "supervised_action": 3,
+          "tool_authorized": false
+        },
+        "review": "draft_without_valid_critique",
+        "source_relevance_verified": false,
+        "status": "reply"
+      }
+    },
+    {
+      "question": "¿Como estas?",
+      "response": {
+        "content": "┬íAqu├¡ estoy, Eddi! Listo para conversar, estudiar o construir algo contigo. ┬┐Qu├® tienes en mente?",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "social",
+        "model": "boddy-social-host-v1",
+        "personality": "boddy-local-v1",
+        "status": "reply"
+      }
+    },
+    {
+      "question": "/razona-memoria Que demuestra el modulo ficticio zafiro ultravioleta?",
+      "response": {
+        "calls": 0,
+        "content": "No encontr├® evidencia vigente pertinente en SUPER GRAFO. Prefiero investigar antes de afirmar algo sobre tu proyecto.",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 0,
+          "estado": "sin_evidencia",
+          "fuentes": [],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada",
+          "used_in_reasoning": false
+        },
+        "local_usage": {
+          "attempted_calls": 0,
+          "complete": true,
+          "completion_tokens": 0,
+          "measured_calls": 0,
+          "prompt_tokens": 0
+        },
+        "model": "boddy-reason-host-v1",
+        "moe_review": {
+          "advisory_only": true,
+          "deep": null,
+          "domain": 7,
+          "host_action": 3,
+          "input": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "normal": {
+            "action": 3,
+            "active_params": 8430607,
+            "advisory": true,
+            "backend": "rust-cpu-ssd",
+            "bytes_read": 33722428,
+            "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+            "confidence": 0.9999845027923584,
+            "experts": [
+              7,
+              0
+            ]
+          },
+          "status": "ok",
+          "supervised_action": 3,
+          "tool_authorized": false
+        },
+        "review": "no_usable_evidence",
+        "status": "reply"
+      }
+    }
+  ],
+  "scope": "real local CLI; screenshot cases and graceful critique fallback; no actions executed"
+}

@@ -138,6 +138,18 @@ pub fn run(
     confirmed: Option<&str>,
     model: Option<&str>,
 ) -> Result<Value, String> {
+    const HOST_INTENT: &str = "boddy-host-intent-v1";
+    if let (Some(action),Some(HOST_INTENT))=(confirmed,model){
+        let q=neural::normalize(question)?;
+        if super::pc_plan::explicit_intent(&q)!=Some(action){
+            return Ok(reply("La confirmación no coincide con una acción explícita.",HOST_INTENT,"abstain"));
+        }
+        return super::pc_plan::route(root,HOST_INTENT,&q,action,confirmed);
+    }
+    let creative_mode=question.starts_with("/crear ")||question.starts_with("/create ");
+    if confirmed.is_none() && model.is_none() && matches!(question.trim(),"/razona" | "/reason" | "/razona-memoria" | "/reason-memory"){
+        return Ok(reply("Claro. ¿Sobre qué tema quieres que razonemos?",HOST_INTENT,"clarify"));
+    }
     if confirmed.is_none() && model.is_none() {
         if let Some(q)=question.strip_prefix("/razona-memoria ").or_else(||question.strip_prefix("/reason-memory ")) {
             return super::reason::respond_grounded(root,q);
@@ -179,7 +191,7 @@ pub fn run(
             if let Some(content) = social(&normalized) {
                 return Ok(reply(content, "boddy-social-host-v1", "social"));
             }
-            if let Some(kind) = creative_kind(&normalized) {
+            if let Some(kind) = creative_mode.then(||creative_kind(&normalized)).flatten() {
                 let en = normalized
                     .split_whitespace()
                     .any(|w| matches!(w, "write" | "tell" | "invent" | "imagine" | "create"))
@@ -196,6 +208,26 @@ pub fn run(
                 };
             }
         }
+    }
+    // Learned intent is not authority to preempt an open natural question.
+    // Normal chat uses explicit host actions only; the LLM is the fallback.
+    if confirmed.is_none() && model.is_none() {
+        let q=neural::normalize(question).unwrap_or_default();
+        if let Some(tokens)=super::reason::token_answer(root,&q){
+            return Ok(tokens);
+        }
+        if let Some(action)=super::pc_plan::explicit_intent(&q){
+            return super::pc_plan::route(root,HOST_INTENT,&q,action,None);
+        }
+        if matches!(q.as_str(),"como va tu estudio"|"como va tu escuela"|"como va tu aprendizaje"|"estado de tu escuela"){
+            let state=boddy_resident::status(root)?;
+            return Ok(reply(format!("Mi escuela tiene este estado registrado: {}.",state["last_event"]["state"].as_str().unwrap_or("sin verificar")),HOST_INTENT,"learning"));
+        }
+        if let Some(topic)=TOPICS.iter().find(|t|t.alias.iter().any(|a|q.split_whitespace().any(|w|w==*a)) &&
+            (q.contains("rust")&&!t.source.starts_with("python")||q.contains("python")&&t.source.starts_with("python"))){
+            return lookup(root,HOST_INTENT,if topic.source.starts_with("python"){"web_python"}else{"web_rust"},&q);
+        }
+        return super::reason::respond(root,question,false);
     }
     let id = match (confirmed, model) {
         (Some(_), Some(m)) => m.to_owned(),
