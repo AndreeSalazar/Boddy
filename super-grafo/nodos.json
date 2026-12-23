@@ -285,6 +285,14 @@
       "layer": 0
     },
     {
+      "id": "heavy-student-lab-v1",
+      "path": "python/boddy_lab/evaluation/heavy_student.py",
+      "purpose": "Adaptador LoRA 18,46M sobre Qwen 1,5B, laboratorio CUDA y examen reservado",
+      "status": "partial",
+      "dependencies": ["pretrained-student-lab-v2"],
+      "layer": 2
+    },
+    {
       "id": "pretrained-student-lab-v2",
       "path": "python/boddy_lab/evaluation/pretrained_student.py",
       "purpose": "Adaptador LoRA experimental de Qwen 0.5B con curriculum local y examen reservado; no activo en chat",

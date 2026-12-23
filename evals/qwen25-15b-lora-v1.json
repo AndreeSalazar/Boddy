@@ -1,0 +1,263 @@
+{
+  "scope": "experimental LoRA, Qwen external base; no activation, no generated code execution",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "license": "Apache-2.0",
+  "base_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "train_sha256": "a93e8e08000a2a8b7a28c1fbbb96e6524e5e7fc259abf7f5616a96e1929e470f",
+  "held_sha256": "bcf1a2ef2ed9485412cee135e3018d6c4f4e0256e1338b8c2f273e7e6eafd4b5",
+  "base_parameters": 1543714304,
+  "adapter_parameters": 18464768,
+  "rank": 16,
+  "steps": 800,
+  "training_examples_used": 800,
+  "eligible_train_rows": 1748,
+  "held_exam_rows": 48,
+  "target_tokens": 35440,
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "training_seconds": 208.65728110000055,
+  "peak_allocated_mib": 4461.64,
+  "losses": [
+    {
+      "step": 20,
+      "loss": 0.7027402520179749
+    },
+    {
+      "step": 40,
+      "loss": 0.030640773475170135
+    },
+    {
+      "step": 60,
+      "loss": 2.1588730812072754
+    },
+    {
+      "step": 80,
+      "loss": 2.1416707038879395
+    },
+    {
+      "step": 100,
+      "loss": 0.0006742805708199739
+    },
+    {
+      "step": 120,
+      "loss": 0.0005230293027125299
+    },
+    {
+      "step": 140,
+      "loss": 0.004893951583653688
+    },
+    {
+      "step": 160,
+      "loss": 0.24594752490520477
+    },
+    {
+      "step": 180,
+      "loss": 0.24976006150245667
+    },
+    {
+      "step": 200,
+      "loss": 0.0008357223705388606
+    },
+    {
+      "step": 220,
+      "loss": 0.0005209402879700065
+    },
+    {
+      "step": 240,
+      "loss": 3.845971878035925E-05
+    },
+    {
+      "step": 260,
+      "loss": 6.718382064718753E-05
+    },
+    {
+      "step": 280,
+      "loss": 3.664530595415272E-05
+    },
+    {
+      "step": 300,
+      "loss": 0.0007897411123849452
+    },
+    {
+      "step": 320,
+      "loss": 0.0002917272213380784
+    },
+    {
+      "step": 340,
+      "loss": 0.00017051666509360075
+    },
+    {
+      "step": 360,
+      "loss": 0.00015557763981632888
+    },
+    {
+      "step": 380,
+      "loss": 3.235053736716509E-05
+    },
+    {
+      "step": 400,
+      "loss": 7.695485692238435E-05
+    },
+    {
+      "step": 420,
+      "loss": 0.0002887471055146307
+    },
+    {
+      "step": 440,
+      "loss": 0.004360867198556662
+    },
+    {
+      "step": 460,
+      "loss": 0.00014296124572865665
+    },
+    {
+      "step": 480,
+      "loss": 2.1763289623777382E-05
+    },
+    {
+      "step": 500,
+      "loss": 4.65887897007633E-05
+    },
+    {
+      "step": 520,
+      "loss": 0.0013024897780269384
+    },
+    {
+      "step": 540,
+      "loss": 0.0001237424585269764
+    },
+    {
+      "step": 560,
+      "loss": 0.00012992513075005263
+    },
+    {
+      "step": 580,
+      "loss": 5.927858728682622E-05
+    },
+    {
+      "step": 600,
+      "loss": 3.3072072255890816E-05
+    },
+    {
+      "step": 620,
+      "loss": 2.333038537472021E-05
+    },
+    {
+      "step": 640,
+      "loss": 3.348714380990714E-05
+    },
+    {
+      "step": 660,
+      "loss": 2.827615571732167E-05
+    },
+    {
+      "step": 680,
+      "loss": 3.979029497713782E-05
+    },
+    {
+      "step": 700,
+      "loss": 0.0001309122599195689
+    },
+    {
+      "step": 720,
+      "loss": 2.5459688913542777E-05
+    },
+    {
+      "step": 740,
+      "loss": 0.003756503341719508
+    },
+    {
+      "step": 760,
+      "loss": 0.001725640962831676
+    },
+    {
+      "step": 780,
+      "loss": 2.05663909582654E-05
+    },
+    {
+      "step": 800,
+      "loss": 1.5766327123856172E-05
+    }
+  ],
+  "base": {
+    "code_python": {
+      "total": 8,
+      "exact": 0,
+      "numbers_preserved": 8,
+      "python_parseable": 2
+    },
+    "code_rust": {
+      "total": 8,
+      "exact": 0,
+      "numbers_preserved": 8,
+      "python_parseable": 0
+    },
+    "learning": {
+      "total": 8,
+      "exact": 0,
+      "numbers_preserved": 8,
+      "python_parseable": 0
+    },
+    "learning_en": {
+      "total": 8,
+      "exact": 0,
+      "numbers_preserved": 8,
+      "python_parseable": 0
+    },
+    "paragraph_en": {
+      "total": 8,
+      "exact": 0,
+      "numbers_preserved": 4,
+      "python_parseable": 0
+    },
+    "paragraph_es": {
+      "total": 8,
+      "exact": 0,
+      "numbers_preserved": 5,
+      "python_parseable": 0
+    }
+  },
+  "adapted": {
+    "code_python": {
+      "total": 8,
+      "exact": 8,
+      "numbers_preserved": 7,
+      "python_parseable": 8
+    },
+    "code_rust": {
+      "total": 8,
+      "exact": 8,
+      "numbers_preserved": 7,
+      "python_parseable": 0
+    },
+    "learning": {
+      "total": 8,
+      "exact": 0,
+      "numbers_preserved": 8,
+      "python_parseable": 0
+    },
+    "learning_en": {
+      "total": 8,
+      "exact": 0,
+      "numbers_preserved": 8,
+      "python_parseable": 0
+    },
+    "paragraph_en": {
+      "total": 8,
+      "exact": 8,
+      "numbers_preserved": 8,
+      "python_parseable": 0
+    },
+    "paragraph_es": {
+      "total": 8,
+      "exact": 6,
+      "numbers_preserved": 8,
+      "python_parseable": 0
+    }
+  },
+  "base_exact": 0,
+  "adapted_exact": 30,
+  "base_file_unchanged": true,
+  "adapter_sha256": "8e1503a8c1bc444be26c4d695edaf3f02a8fdb1b29959d9aba1b68ed0c26c931",
+  "adapter_reload_exact_one_held_case": true
+}
