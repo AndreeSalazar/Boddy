@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "dataset": {
+    "id": "distill2-1798031068440301700",
+    "new_expressions": 12,
+    "previous_expressions": 6,
+    "proof": "data/distillation/curriculum-run-1798031068440301700",
+    "python_cases": 24,
+    "rust_cases": 24,
+    "teacher": "qwen2.5-coder-7b",
+    "training_rows": 72,
+    "training_sha256": "b29b053d7efe08edd342c07834deedd872999251d7d2a1a640975449566639ab",
+    "weights_updated": false
+  },
+  "model": "pos-1798031086741483300",
+  "parameters": 786432,
+  "positions": 32,
+  "resident_auto_trained": true,
+  "epochs": 50,
+  "checked_formatted": 36,
+  "total_formatted": 36,
+  "parity": {
+    "compute_capability": "8.6",
+    "cpu_fit_ms": 1037.3879,
+    "cuda_process_ms": 302,
+    "exam_identical": true,
+    "gpu_kernel_ms": 33.389408111572266,
+    "loss_abs": 1.862645149230957E-09,
+    "vram_mib": 12287,
+    "weight_max_abs": 2.1457672119140625E-06
+  },
+  "natural": {
+    "passed": 3,
+    "total": 5,
+    "items": [
+      {
+        "prompt": "rust divide a entre b sin desbordamiento",
+        "expected": "a.checked_div(b)",
+        "actual": "a.m(e(ked_div(b)",
+        "passed": false
+      },
+      {
+        "prompt": "python calcula el maximo divisor comun",
+        "expected": "gcd(a, b)",
+        "actual": "gcd(a, b)",
+        "passed": true
+      },
+      {
+        "prompt": "python raiz cuadrada entera de a",
+        "expected": "isqrt(a)",
+        "actual": "i * t",
+        "passed": false
+      },
+      {
+        "prompt": "rust resta segura con Option",
+        "expected": "a.checked_sub(b)",
+        "actual": "a.checked_sub(b)",
+        "passed": true
+      },
+      {
+        "prompt": "python eleva a a la potencia b",
+        "expected": "pow(a, b)",
+        "actual": "pow(a, b)",
+        "passed": true
+      }
+    ]
+  },
+  "v1_regression": 12,
+  "tests": 97.0
+}

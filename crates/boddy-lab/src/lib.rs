@@ -18,6 +18,7 @@ const CONFIG: Config = Config {
 const BATCH: usize = 32;
 pub mod attention;
 pub mod distillation;
+pub mod curriculum;
 pub mod position_student;
 pub mod checkpoints;
 const CONTROL: &str = include_str!("../../../training/evals/tiny-language-v1.txt");

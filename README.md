@@ -115,6 +115,11 @@ La capacidad real del motor se consulta antes de preparar el chat; si
 pides 8K con el perfil de 4K, Boddy aplica el presupuesto menor.
 El lanzador no reinicia una instancia que ya esté atendiendo.
 
+## Currículo Rust/Python
+
+[Escuela v2](docs/CURRICULO.md): 18 operaciones, código Rust seguro y
+matemática Python verificados mediante compilación y ejecución.
+
 ## Boddy Resident
 
 [Aprendizaje en segundo plano](docs/RESIDENT.md): supervisor de recursos,

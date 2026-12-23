@@ -19,7 +19,7 @@ entrenamiento con `tools/Distill-Rust.ps1 -Cuda`. El profesor se conserva
 en el backend Vulkan ya verificado; en CUDA se entrenan **los pesos propios**.
 Sin nueva destilación, usa el corpus que ya está en disco y Qwen apagado.
 
-Contrato: 256 características, 96 símbolos, 12 posiciones (294.912 pesos),
+Contrato: 256 características, 96 símbolos, 12 o 32 posiciones (294.912 o 786.432 pesos),
 máximo 128 filas y 100 épocas por llamada, entradas finitas e índices únicos.
 Cada posición tiene su bloque CUDA y cada símbolo su hilo, preservando
 el orden SGD de las filas por posición. Una época por lanzamiento, control

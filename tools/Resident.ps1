@@ -34,7 +34,7 @@ switch($Accion){
         if($Cuda){$args2+='--cuda'}
         $logDir=Join-Path $root 'runtime/resident'
         [IO.Directory]::CreateDirectory($logDir)|Out-Null
-        $p=Start-Process -FilePath $cli -ArgumentList $args2 -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardError (Join-Path $logDir 'stderr.log') -PassThru
+        $p=Start-Process -FilePath $cli -ArgumentList $args2 -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardError (Join-Path $logDir 'stderr.log') -RedirectStandardOutput (Join-Path $logDir 'stdout.log') -PassThru
         for($i=0;$i -lt 40;$i++){
             Start-Sleep -Milliseconds 250
             if($p.HasExited){throw "Resident terminó con código $($p.ExitCode). Revisa runtime/resident/stderr.log."}

@@ -9,9 +9,9 @@
 #include <io.h>
 #include <vector>
 
-constexpr int F=256,V=96,P=12,W=F*V*P;
+constexpr int F=256,V=96,MAX_P=32;
 constexpr uint32_t MAGIC=0x42444331, VERSION=1;
-struct Example{uint32_t nf,nt;uint32_t f[F],t[P];float scale;};
+struct Example{uint32_t nf,nt;uint32_t f[F],t[MAX_P];float scale;};
 [[noreturn]] static void fail(const char* message){std::fprintf(stderr,"%s\n",message);std::exit(2);}
 static void check(cudaError_t result,const char* stage){
     if(result!=cudaSuccess){std::fprintf(stderr,"%s: %s\n",stage,cudaGetErrorString(result));std::exit(3);}
@@ -54,19 +54,21 @@ __global__ void train_kernel(float* weights,const Example* rows,uint32_t count,u
 int main(){
     static_assert(sizeof(float)==4 && sizeof(uint32_t)==4);
     if(_setmode(_fileno(stdin),_O_BINARY)==-1||_setmode(_fileno(stdout),_O_BINARY)==-1)fail("Modo binario ausente");
-    if(read_word()!=MAGIC||read_word()!=VERSION||read_word()!=F||read_word()!=V||read_word()!=P)fail("Contrato incompatible");
+    if(read_word()!=MAGIC||read_word()!=VERSION||read_word()!=F||read_word()!=V)fail("Contrato incompatible");
+    uint32_t positions=read_word();if(positions!=12&&positions!=MAX_P)fail("Forma incompatible");
+    size_t weights_count=F*V*positions;
     uint32_t epochs=read_word(),count=read_word();
     if(!epochs||epochs>100||!count||count>128)fail("Límites excedidos");
     std::vector<Example> rows(count);
     for(auto& row:rows){
         row.nf=read_word();row.nt=read_word();
-        if(!row.nf||row.nf>F||!row.nt||row.nt>P)fail("Fila inválida");
+        if(!row.nf||row.nf>F||!row.nt||row.nt>positions)fail("Fila inválida");
         for(uint32_t i=0;i<row.nf;i++){row.f[i]=read_word();if(row.f[i]>=F||(i&&row.f[i]<=row.f[i-1]))fail("Índice inválido");}
         for(uint32_t i=0;i<row.nt;i++){row.t[i]=read_word();if(row.t[i]>=V)fail("Objetivo inválido");}
         row.scale=1.0f/std::sqrt(float(row.nf));
     }
-    std::vector<float> weights(W);
-    if(std::fread(weights.data(),4,W,stdin)!=W||std::fgetc(stdin)!=EOF)fail("Tamaño de pesos inválido");
+    std::vector<float> weights(weights_count);
+    if(std::fread(weights.data(),4,weights_count,stdin)!=weights_count||std::fgetc(stdin)!=EOF)fail("Tamaño de pesos inválido");
     for(float value:weights)if(!std::isfinite(value))fail("Pesos no finitos");
     cudaDeviceProp device{};
     check(cudaGetDeviceProperties(&device,0),"device");
@@ -83,7 +85,7 @@ int main(){
     // Una época por lanzamiento mantiene acotada la duración de un kernel WDDM.
     check(cudaEventRecord(start),"record start");
     for(uint32_t e=0;e<epochs;e++){
-        train_kernel<<<P,V>>>(gpu_weights,gpu_rows,count,1);
+        train_kernel<<<positions,V>>>(gpu_weights,gpu_rows,count,1);
         check(cudaGetLastError(),"launch");
     }
     check(cudaEventRecord(stop),"record stop");check(cudaEventSynchronize(stop),"sync");
@@ -94,5 +96,5 @@ int main(){
     for(float value:weights)if(!std::isfinite(value))fail("Resultado no finito");
     uint32_t header[5]={MAGIC,VERSION,uint32_t(device.major),uint32_t(device.minor),uint32_t(device.totalGlobalMem/(1024*1024))};
     if(std::fwrite(header,4,5,stdout)!=5||std::fwrite(&ms,4,1,stdout)!=1||
-        std::fwrite(weights.data(),4,W,stdout)!=W||std::fflush(stdout)!=0)fail("Error de salida");
+        std::fwrite(weights.data(),4,weights_count,stdout)!=weights_count||std::fflush(stdout)!=0)fail("Error de salida");
 }

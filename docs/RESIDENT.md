@@ -35,7 +35,7 @@ no garantiza que otra aplicación no pueda iniciarse durante una acción.
    aprobado con la misma huella, entrena 50 épocas (CPU de referencia).
    Exige GPU libre, no llama al maestro, no activa un nuevo modelo de producción.
    Los intentos fallidos quedan registrados; no repite el mismo corpus.
-3. Si se habilita Web, actualiza una fuente oficial faltante por ciclo;
+3. La escuela v2 Rust/Python deja datasets nuevos de 32 posiciones en la misma cola CUDA; el profesor no se inicia solo. Si se habilita Web, actualiza una fuente oficial faltante por ciclo;
    cuando están las tres, rota una comprobación semanal y retrocede seis
    horas ante un fallo de red. Solo envía identificadores fijos, sin archivos
    privados ni enlaces seguidos de las páginas.

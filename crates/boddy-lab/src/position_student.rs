@@ -9,7 +9,9 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-use boddy_cuda::{FEATURES, PARAMETERS, POSITIONS, VOCAB};
+#[cfg(test)]
+use boddy_cuda::PARAMETERS;
+use boddy_cuda::{positions_for_weights, EXTENDED_POSITIONS, FEATURES, POSITIONS, VOCAB};
 const SCOPE: &str = "data/distillation";
 
 fn symbol(b: u8) -> Option<usize> {
@@ -63,7 +65,8 @@ fn distribution(weights: &[f32], position: usize, x: &[usize]) -> [f32; VOCAB] {
 fn predict(weights: &[f32], prompt: &str) -> Result<(String, bool), String> {
     let x = features(prompt)?;
     let mut out = String::new();
-    for pos in 0..POSITIONS {
+    let positions = positions_for_weights(weights.len()).ok_or("Forma de alumno inválida")?;
+    for pos in 0..positions {
         let p = distribution(weights, pos, &x);
         let token = p
             .iter()
@@ -82,7 +85,7 @@ struct Row {
     features: Vec<usize>,
     targets: Vec<usize>,
 }
-fn rows(text: &str) -> Result<Vec<Row>, String> {
+fn rows(text: &str, positions: usize) -> Result<Vec<Row>, String> {
     let mut rows = Vec::new();
     for line in text.lines() {
         let (prefix, answer) = line.split_once(": ").ok_or("Fila no válida")?;
@@ -91,7 +94,7 @@ fn rows(text: &str) -> Result<Vec<Row>, String> {
             .chain(std::iter::once(b'\n'))
             .map(|b| symbol(b).ok_or("Símbolo fuera de vocabulario"))
             .collect::<Result<Vec<_>, _>>()?;
-        if targets.len() > POSITIONS {
+        if targets.len() > positions {
             return Err("Respuesta demasiado larga.".into());
         }
         rows.push(Row {
@@ -135,8 +138,15 @@ fn fit(weights: &mut [f32], rows: &[Row], epochs: u64) {
 }
 fn exam(weights: &[f32]) -> Result<Value, String> {
     let mut items = Vec::new();
-    for (prompt, expected) in super::distillation::HELD {
-        let (text, end) = predict(weights, prompt)?;
+    let mut held = super::distillation::HELD
+        .iter()
+        .map(|(prompt, expected)| (prompt.to_string(), *expected))
+        .collect::<Vec<_>>();
+    if positions_for_weights(weights.len()) == Some(EXTENDED_POSITIONS) {
+        held.extend(super::curriculum::held());
+    }
+    for (prompt, expected) in held {
+        let (text, end) = predict(weights, &prompt)?;
         items.push(json!({"prompt":prompt,"expected":expected,"generated":text,"passed":end&&text==expected}));
         let second = prompt.replace("prueba ", "necesito ");
         let (text, end) = predict(weights, &second)?;
@@ -174,12 +184,19 @@ fn load(root: &Path, id: &str) -> Result<(Value, Vec<f32>), String> {
     };
     let m: Value =
         serde_json::from_slice(&read("checkpoint.json", 4096)?).map_err(|e| e.to_string())?;
-    let bytes = read("weights.f32le", (PARAMETERS * 4) as u64)?;
+    let positions = match m["architecture"].as_str() {
+        Some("boddy-positional-trigram-v1") => POSITIONS,
+        Some("boddy-positional-trigram-v2") if m["positions"] == EXTENDED_POSITIONS => {
+            EXTENDED_POSITIONS
+        }
+        _ => return Err("Arquitectura incompatible".into()),
+    };
+    let parameters = FEATURES * VOCAB * positions;
+    let bytes = read("weights.f32le", (parameters * 4) as u64)?;
     if m["schema"] != 1
-        || m["architecture"] != "boddy-positional-trigram-v1"
-        || m["parameters"] != PARAMETERS
+        || m["parameters"] != parameters
         || m["weights_sha256"] != hash(&bytes)
-        || bytes.len() != PARAMETERS * 4
+        || bytes.len() != parameters * 4
     {
         return Err("Checkpoint incompatible o corrupto".into());
     }
@@ -200,6 +217,13 @@ pub fn generate(root: &Path, id: &str, prompt: &str) -> Result<Value, String> {
     )
 }
 /// Finds an untrained verified corpus; duplicate training hashes are not new abilities.
+fn read_dataset(root: &Path, id: &str) -> Result<Value, String> {
+    if id.starts_with("distill2-") {
+        super::curriculum::read(root, id)
+    } else {
+        super::distillation::read(root, id)
+    }
+}
 pub fn pending_corpus(
     root: &Path,
     attempted: &[String],
@@ -234,8 +258,11 @@ pub fn pending_corpus(
             }
         }
     }
-    for id in ids.iter().filter(|id| id.starts_with("distill-")) {
-        let data = super::distillation::read(root, id)?;
+    for id in ids
+        .iter()
+        .filter(|id| id.starts_with("distill-") || id.starts_with("distill2-"))
+    {
+        let data = read_dataset(root, id)?;
         let hash = data["training_sha256"]
             .as_str()
             .ok_or("Huella de corpus ausente")?;
@@ -274,14 +301,26 @@ fn train_backend(
     if !(1..=100).contains(&epochs) {
         return Err("Épocas: 1..100".into());
     }
-    let data = super::distillation::read(root, dataset_id)?;
+    let data = read_dataset(root, dataset_id)?;
     let corpus = data["training_text"].as_str().ok_or("Corpus ausente")?;
-    let rows = rows(corpus)?;
+    let positions = if data["schema"] == 2 {
+        EXTENDED_POSITIONS
+    } else {
+        POSITIONS
+    };
+    let parameters = FEATURES * VOCAB * positions;
+    let architecture = if positions == EXTENDED_POSITIONS {
+        "boddy-positional-trigram-v2"
+    } else {
+        "boddy-positional-trigram-v1"
+    };
+    let rows = rows(corpus, positions)?;
     let (mut weights, prior_epochs) = if let Some(parent) = parent {
         let (manifest, weights) = load(root, parent)?;
         if manifest["dataset"] != dataset_id
             || manifest["training_sha256"] != data["training_sha256"]
             || manifest["teacher_model"] != data["teacher_model"]
+            || weights.len() != parameters
         {
             return Err("El padre no corresponde al corpus verificado.".into());
         }
@@ -292,7 +331,7 @@ fn train_backend(
             .ok_or("Épocas del padre inválidas")?;
         (weights, prior)
     } else {
-        (vec![0.0; PARAMETERS], 0)
+        (vec![0.0; parameters], 0)
     };
     let completed_epochs = prior_epochs
         .checked_add(epochs)
@@ -353,7 +392,7 @@ fn train_backend(
         .iter()
         .flat_map(|x| x.to_le_bytes())
         .collect::<Vec<_>>();
-    let manifest = json!({"schema":1,"architecture":"boddy-positional-trigram-v1","id":id,"parameters":PARAMETERS,
+    let manifest = json!({"schema":1,"architecture":architecture,"positions":positions,"id":id,"parameters":parameters,
         "weights_sha256":hash(&bytes),"dataset":dataset_id,"training_sha256":data["training_sha256"],"teacher_model":data["teacher_model"],
         "epochs":epochs,"completed_epochs":completed_epochs,"parent_id":parent,"pretrained_weights":null,"training_backend":backend});
     super::write_new(&root.join(&rel).join("weights.f32le"), &bytes)?;
@@ -370,7 +409,7 @@ fn train_backend(
     {
         return Err("Recuperación posicional no exacta".into());
     }
-    let report = json!({"id":id,"parameters":PARAMETERS,"backend":backend,"parity":parity,"weights_bytes":bytes.len(),
+    let report = json!({"id":id,"parameters":parameters,"positions":positions,"backend":backend,"parity":parity,"weights_bytes":bytes.len(),
         "corpus":dataset_id,"epochs":epochs,"completed_epochs":completed_epochs,"parent_id":parent,"loss":{"before":loss_before,"after":loss_after},"exam":{"before":before,"after":after},"checkpoint_roundtrip":true,
         "llm_calls":0,"production_model_changed":false});
     super::write_new(
@@ -422,9 +461,11 @@ mod tests {
     }
     #[test]
     fn decoder_learns_bytes_instead_of_replaying_answer() {
-        let rows =
-            rows("objetivo suma: a+b\nrust suma: a+b\nobjetivo resta: a-b\nrust resta: a-b\n")
-                .unwrap();
+        let rows = rows(
+            "objetivo suma: a+b\nrust suma: a+b\nobjetivo resta: a-b\nrust resta: a-b\n",
+            POSITIONS,
+        )
+        .unwrap();
         let mut w = vec![0.0; PARAMETERS];
         let before = loss(&w, &rows);
         fit(&mut w, &rows, 30);
