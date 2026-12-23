@@ -1,4 +1,5 @@
 //! BPE experiment: lossless byte/subword encoding for mixed bilingual prose and code.
+pub mod multilayer;
 use super::{code_school, write_new};
 use boddy_neural::Rng;
 use boddy_transformer::{

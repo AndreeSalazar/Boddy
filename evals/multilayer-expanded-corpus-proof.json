@@ -1,0 +1,9 @@
+{
+  "rust_unique": 112,
+  "python_unique": 112,
+  "rust_pass": true,
+  "python_pass": true,
+  "train_sha256": "51a32ce0470f6fa911b4595e554b86be1140f75c2e1ab1c97f36654d1a199e83",
+  "held_sha256": "0041f75028f3822bb3115292eb7b7aa8d2477d0c2208a5534c0a33fed6a0e1d3",
+  "method": "programas originales cerrados, compilación Rust conjunta y ejecución Python aislada, comparación completa de salidas"
+}

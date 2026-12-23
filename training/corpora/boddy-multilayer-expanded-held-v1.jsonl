@@ -1,0 +1,76 @@
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Cora","a":"fn main() {\n    println!(\"Hola Cora\");\n}\n","stdout":"Hola Cora\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Cora","a":"fn main() {\n    println!(\"Hola Cora\");\n}\n","stdout":"Hola Cora\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Cora","a":"print(\"Hola Cora\")\n","stdout":"Hola Cora\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Cora","a":"print(\"Hola Cora\")\n","stdout":"Hola Cora\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Dante","a":"fn main() {\n    println!(\"Hola Dante\");\n}\n","stdout":"Hola Dante\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Dante","a":"fn main() {\n    println!(\"Hola Dante\");\n}\n","stdout":"Hola Dante\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Dante","a":"print(\"Hola Dante\")\n","stdout":"Hola Dante\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Dante","a":"print(\"Hola Dante\")\n","stdout":"Hola Dante\n","group":"hello"}
+{"kind":"code_rust","q":"programa en rust la suma de 41 y 5","a":"fn main() {\n    let resultado = 41 + 5;\n    println!(\"{resultado}\");\n}\n","stdout":"46\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 41 and 5","a":"fn main() {\n    let resultado = 41 + 5;\n    println!(\"{resultado}\");\n}\n","stdout":"46\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 41 y 5","a":"resultado = 41 + 5\nprint(resultado)\n","stdout":"46\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 41 and 5","a":"resultado = 41 + 5\nprint(resultado)\n","stdout":"46\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 43 y 7","a":"fn main() {\n    let resultado = 43 + 7;\n    println!(\"{resultado}\");\n}\n","stdout":"50\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 43 and 7","a":"fn main() {\n    let resultado = 43 + 7;\n    println!(\"{resultado}\");\n}\n","stdout":"50\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 43 y 7","a":"resultado = 43 + 7\nprint(resultado)\n","stdout":"50\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 43 and 7","a":"resultado = 43 + 7\nprint(resultado)\n","stdout":"50\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust el producto de 41 y 5","a":"fn main() {\n    let resultado = 41 * 5;\n    println!(\"{resultado}\");\n}\n","stdout":"205\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 41 and 5","a":"fn main() {\n    let resultado = 41 * 5;\n    println!(\"{resultado}\");\n}\n","stdout":"205\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 41 y 5","a":"resultado = 41 * 5\nprint(resultado)\n","stdout":"205\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 41 and 5","a":"resultado = 41 * 5\nprint(resultado)\n","stdout":"205\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 43 y 7","a":"fn main() {\n    let resultado = 43 * 7;\n    println!(\"{resultado}\");\n}\n","stdout":"301\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 43 and 7","a":"fn main() {\n    let resultado = 43 * 7;\n    println!(\"{resultado}\");\n}\n","stdout":"301\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 43 y 7","a":"resultado = 43 * 7\nprint(resultado)\n","stdout":"301\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 43 and 7","a":"resultado = 43 * 7\nprint(resultado)\n","stdout":"301\n","group":"mul"}
+{"kind":"code_rust","q":"imprime del 41 al 44 usando un bucle en rust","a":"fn main() {\n    for i in 41..=44 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"41\n42\n43\n44\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 41 through 44 using a loop in rust","a":"fn main() {\n    for i in 41..=44 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"41\n42\n43\n44\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 41 al 44 usando un bucle en python","a":"for i in range(41, 45):\n    print(i)\n","stdout":"41\n42\n43\n44\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 41 through 44 using a loop in python","a":"for i in range(41, 45):\n    print(i)\n","stdout":"41\n42\n43\n44\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 43 al 48 usando un bucle en rust","a":"fn main() {\n    for i in 43..=48 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"43\n44\n45\n46\n47\n48\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 43 through 48 using a loop in rust","a":"fn main() {\n    for i in 43..=48 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"43\n44\n45\n46\n47\n48\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 43 al 48 usando un bucle en python","a":"for i in range(43, 49):\n    print(i)\n","stdout":"43\n44\n45\n46\n47\n48\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 43 through 48 using a loop in python","a":"for i in range(43, 49):\n    print(i)\n","stdout":"43\n44\n45\n46\n47\n48\n","group":"loop"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 41","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(41));\n}\n","stdout":"82\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 41","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(41));\n}\n","stdout":"82\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 41","a":"def doble(n):\n    return n * 2\n\nprint(doble(41))\n","stdout":"82\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 41","a":"def doble(n):\n    return n * 2\n\nprint(doble(41))\n","stdout":"82\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 43","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(43));\n}\n","stdout":"86\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 43","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(43));\n}\n","stdout":"86\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 43","a":"def doble(n):\n    return n * 2\n\nprint(doble(43))\n","stdout":"86\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 43","a":"def doble(n):\n    return n * 2\n\nprint(doble(43))\n","stdout":"86\n","group":"double"}
+{"kind":"code_rust","q":"suma los elementos 41, 5 y 3 de una lista en rust","a":"fn main() {\n    let datos = vec![41, 5, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"49\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 41, 5, 3 in rust","a":"fn main() {\n    let datos = vec![41, 5, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"49\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 41, 5 y 3 de una lista en python","a":"datos = [41, 5, 3]\nprint(sum(datos))\n","stdout":"49\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 41, 5, 3 in python","a":"datos = [41, 5, 3]\nprint(sum(datos))\n","stdout":"49\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 43, 7 y 5 de una lista en rust","a":"fn main() {\n    let datos = vec![43, 7, 5];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"55\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 43, 7, 5 in rust","a":"fn main() {\n    let datos = vec![43, 7, 5];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"55\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 43, 7 y 5 de una lista en python","a":"datos = [43, 7, 5]\nprint(sum(datos))\n","stdout":"55\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 43, 7, 5 in python","a":"datos = [43, 7, 5]\nprint(sum(datos))\n","stdout":"55\n","group":"vector"}
+{"kind":"code_rust","q":"comprueba si 41 es par en rust","a":"fn main() {\n    if 41 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 41 is even in rust","a":"fn main() {\n    if 41 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 41 es par en python","a":"if 41 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 41 is even in python","a":"if 41 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 43 es par en rust","a":"fn main() {\n    if 43 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 43 is even in rust","a":"fn main() {\n    if 43 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 43 es par en python","a":"if 43 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 43 is even in python","a":"if 43 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"resta 5 de 41 con un programa rust","a":"fn main() {\n    let resultado = 41 - 5;\n    println!(\"{resultado}\");\n}\n","stdout":"36\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 5 from 41 using rust","a":"fn main() {\n    let resultado = 41 - 5;\n    println!(\"{resultado}\");\n}\n","stdout":"36\n","group":"subtract"}
+{"kind":"code_python","q":"resta 5 de 41 con un programa python","a":"resultado = 41 - 5\nprint(resultado)\n","stdout":"36\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 5 from 41 using python","a":"resultado = 41 - 5\nprint(resultado)\n","stdout":"36\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 7 de 43 con un programa rust","a":"fn main() {\n    let resultado = 43 - 7;\n    println!(\"{resultado}\");\n}\n","stdout":"36\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 7 from 43 using rust","a":"fn main() {\n    let resultado = 43 - 7;\n    println!(\"{resultado}\");\n}\n","stdout":"36\n","group":"subtract"}
+{"kind":"code_python","q":"resta 7 de 43 con un programa python","a":"resultado = 43 - 7\nprint(resultado)\n","stdout":"36\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 7 from 43 using python","a":"resultado = 43 - 7\nprint(resultado)\n","stdout":"36\n","group":"subtract"}
+{"kind":"paragraph_es","q":"narra un misterio en observatorio con brújula","a":"Cuando anochece, Nora llega a el observatorio. Descubre que una brújula apunta hacia un recuerdo; por eso la guarda para comparar recuerdos. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the observatory with a compass","a":"At dusk, Nora arrives at the observatory. She discovers that a compass points toward a memory, so she keeps it to compare memories. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en bosque con campana","a":"Cuando anochece, Nora llega a el bosque. Descubre que una campana suena antes de que llegue el peligro; por eso avisa a los demás y busca la causa. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the forest with a bell","a":"At dusk, Nora arrives at the forest. She discovers that a bell rings before danger arrives, so she warns the others and looks for the cause. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en puerto con carta","a":"Cuando anochece, Nora llega a el puerto. Descubre que una carta describe algo que todavía no ha sucedido; por eso anota la fecha para comprobarla. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the port with a letter","a":"At dusk, Nora arrives at the port. She discovers that a letter describes something that has not happened yet, so she notes the date to check it. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en torre con llave","a":"Cuando anochece, Nora llega a la torre. Descubre que una llave abre dos caminos distintos; por eso marca ambos caminos antes de avanzar. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tower with a key","a":"At dusk, Nora arrives at the tower. She discovers that a key opens two different paths, so she marks both paths before going farther. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en refugio con lámpara","a":"Cuando anochece, Nora llega a el refugio. Descubre que una lámpara muestra huellas invisibles; por eso sigue las huellas con cuidado. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the shelter with a lamp","a":"At dusk, Nora arrives at the shelter. She discovers that a lamp reveals invisible tracks, so she follows the tracks carefully. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en túnel con retrato","a":"Cuando anochece, Nora llega a el túnel. Descubre que un retrato cambia cuando nadie lo observa; por eso dibuja el rostro antes de mirar de nuevo. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tunnel with a portrait","a":"At dusk, Nora arrives at the tunnel. She discovers that a portrait changes when no one looks, so she sketches the face before looking again. In the end, she leaves a note so another person can investigate."}

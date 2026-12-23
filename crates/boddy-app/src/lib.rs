@@ -183,6 +183,34 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{}",boddy_lab::bpe_school::evaluate_model(root(),id)?);
             Ok(())
         }
+        [command] if command == "transformer-paridad" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::parity(root())?);
+            Ok(())
+        }
+        [command, steps] if command == "transformer-curriculo" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::train_expanded(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            Ok(())
+        }
+        [command, steps] if command == "transformer-xl" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::train_xl(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            Ok(())
+        }
+        [command, steps] if command == "transformer-amplio" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::train_wide(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            Ok(())
+        }
+        [command, id] if command == "transformer-generar-final" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::generate_final(root(),id)?);
+            Ok(())
+        }
+        [command, id] if command == "transformer-generar" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::generate_exam(root(),id)?);
+            Ok(())
+        }
+        [command, steps] if command == "transformer-entrenar" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::train(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            Ok(())
+        }
         [command] if command == "cuda-lenguaje-paridad" => {
             println!("{}",boddy_lab::bpe_school::cuda_parity(root())?);
             Ok(())

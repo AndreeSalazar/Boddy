@@ -1,0 +1,29 @@
+{
+  "elapsed_ms": 30803,
+  "id": "multi-1798038192688362500",
+  "items": [
+    {
+      "ended": true,
+      "question": "¿cómo codifico un hola en rust?",
+      "text": "i read usando paso paso.",
+      "tokens": 10,
+      "unexpected_special": false
+    },
+    {
+      "ended": true,
+      "question": "escribe un párrafo con museo y sombras",
+      "text": "Al amanecer, Lía Lía en en mercado. Allí descubre descubre que muestran en en descubre muestran muestran que sombras que que que que que que que que muestran en en en el en el mercado.",
+      "tokens": 72,
+      "unexpected_special": false
+    },
+    {
+      "ended": true,
+      "question": "write a paragraph with garden and clocks",
+      "text": "At dawn, enters enters There market.",
+      "tokens": 13,
+      "unexpected_special": false
+    }
+  ],
+  "method": "greedy autorregresivo CUDA; sin respuesta esperada en el prompt, sin ejecución de código",
+  "parameters": 2090688
+}

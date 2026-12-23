@@ -1,0 +1,1032 @@
+{
+  "expanded": {
+    "cuda_kernel_ms": 10313.6728515625,
+    "elapsed_ms": 19431,
+    "exact": 0,
+    "items": [
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    println!(\"Hola Cora\");\n}\n",
+        "kind": "code_rust",
+        "question": "escribe un programa en rust que salude a Cora",
+        "text": "fn main() {\n    println!(\"{resultado}\");\n",
+        "tokens": 12,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    println!(\"Hola Cora\");\n}\n",
+        "kind": "code_rust",
+        "question": "write rust code that prints Hola Cora",
+        "text": "fn {\n    println!(\"Hola Rei\");\n}\n",
+        "tokens": 13,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "print(\"Hola Cora\")\n",
+        "kind": "code_python",
+        "question": "escribe un programa en python que salude a Cora",
+        "text": "print(resultado)\n",
+        "tokens": 5,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "print(\"Hola Cora\")\n",
+        "kind": "code_python",
+        "question": "write python code that prints Hola Cora",
+        "text": "print(resultado)\n",
+        "tokens": 5,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    println!(\"Hola Dante\");\n}\n",
+        "kind": "code_rust",
+        "question": "escribe un programa en rust que salude a Dante",
+        "text": "fn main() {\n    println!(\"Hola {\n    }\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    println!(\"Hola Dante\");\n}\n",
+        "kind": "code_rust",
+        "question": "write rust code that prints Hola Dante",
+        "text": "fn {\n    println!(\"Hola Rei\");\n}\n",
+        "tokens": 13,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "print(\"Hola Dante\")\n",
+        "kind": "code_python",
+        "question": "escribe un programa en python que salude a Dante",
+        "text": "print(resultado)\n",
+        "tokens": 5,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "print(\"Hola Dante\")\n",
+        "kind": "code_python",
+        "question": "write python code that prints Hola Dante",
+        "text": "print(resultado)\n",
+        "tokens": 5,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 41 + 5;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "programa en rust la suma de 41 y 5",
+        "text": "fn main() {\n    let resultado = 37 + 17;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 41 + 5;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "write a rust program that adds 41 and 5",
+        "text": "fn main() {\n    let resultado = 37 + 43;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 41 + 5\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "programa en python la suma de 41 y 5",
+        "text": "resultado = 13 + 23\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 41 + 5\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "write a python program that adds 41 and 5",
+        "text": "resultado = 13 + 17\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 43 + 7;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "programa en rust la suma de 43 y 7",
+        "text": "fn main() {\n    let resultado = 5 + 17;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 43 + 7;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "write a rust program that adds 43 and 7",
+        "text": "fn main() {\n    let resultado = 37 + 17;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 43 + 7\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "programa en python la suma de 43 y 7",
+        "text": "resultado = 13 + 17\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 43 + 7\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "write a python program that adds 43 and 7",
+        "text": "resultado = 13 + 17\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 41 * 5;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "programa en rust el producto de 41 y 5",
+        "text": "fn main() {\n    let resultado = 3 + 23;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 41 * 5;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "write a rust program multiplying 41 and 5",
+        "text": "fn main() {\n    let resultado = 37 * 3;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 41 * 5\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "programa en python el producto de 41 y 5",
+        "text": "resultado = 11 * 23\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 41 * 5\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "write a python program multiplying 41 and 5",
+        "text": "resultado = 5 * 17\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 43 * 7;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "programa en rust el producto de 43 y 7",
+        "text": "fn main() {\n    let resultado = 5 + 17;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 43 * 7;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "write a rust program multiplying 43 and 7",
+        "text": "fn main() {\n    let resultado = 37 * 3;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 43 * 7\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "programa en python el producto de 43 y 7",
+        "text": "resultado = 11 * 23\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 43 * 7\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "write a python program multiplying 43 and 7",
+        "text": "resultado = 5 * 17\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    for i in 41..=44 {\n        println!(\"{i}\");\n    }\n}\n",
+        "kind": "code_rust",
+        "question": "imprime del 41 al 44 usando un bucle en rust",
+        "text": "fn main() {\n    let = i32 * 2, 2 2\n}\nfn main() {\n    println!(\"{}\", 2\n",
+        "tokens": 37,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    for i in 41..=44 {\n        println!(\"{i}\");\n    }\n}\n",
+        "kind": "code_rust",
+        "question": "print integers from 41 through 44 using a loop in rust",
+        "text": "fn main() {\n    println!(\"{i}\");\n    }\n",
+        "tokens": 14,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "for i in range(41, 45):\n    print(i)\n",
+        "kind": "code_python",
+        "question": "imprime del 41 al 44 usando un bucle en python",
+        "text": "for i in = [13, 29, 5]\nprint(sum(datos))\n",
+        "tokens": 25,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "for i in range(41, 45):\n    print(i)\n",
+        "kind": "code_python",
+        "question": "print integers from 41 through 44 using a loop in python",
+        "text": "resultado = = [13, 23, 2]\nprint(sum(datos))\n",
+        "tokens": 23,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    for i in 43..=48 {\n        println!(\"{i}\");\n    }\n}\n",
+        "kind": "code_rust",
+        "question": "imprime del 43 al 48 usando un bucle en rust",
+        "text": "fn main() {\n    let = i32 * 2, 2 2\n}\nfn main() {\n    println!(\"{}\", 2\n",
+        "tokens": 37,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    for i in 43..=48 {\n        println!(\"{i}\");\n    }\n}\n",
+        "kind": "code_rust",
+        "question": "print integers from 43 through 48 using a loop in rust",
+        "text": "fn main() {\n    println!(\"{i}\");\n    }\n",
+        "tokens": 14,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "for i in range(43, 49):\n    print(i)\n",
+        "kind": "code_python",
+        "question": "imprime del 43 al 48 usando un bucle en python",
+        "text": "for i: range(5, 8):\n    print(i)\n",
+        "tokens": 18,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "for i in range(43, 49):\n    print(i)\n",
+        "kind": "code_python",
+        "question": "print integers from 43 through 48 using a loop in python",
+        "text": "resultado = = [13, 11, 2, 5]\n",
+        "tokens": 19,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(41));\n}\n",
+        "kind": "code_rust",
+        "question": "crea una función doble en rust y prueba con 41",
+        "text": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(29));\n}\n",
+        "tokens": 43,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(41));\n}\n",
+        "kind": "code_rust",
+        "question": "define a double function in rust and call it with 41",
+        "text": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(2));\n}\n",
+        "tokens": 43,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "def doble(n):\n    return n * 2\n\nprint(doble(41))\n",
+        "kind": "code_python",
+        "question": "crea una función doble en python y prueba con 41",
+        "text": "def doble(n):\n    return n * 2\n\nprint(doble(17))\n",
+        "tokens": 22,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "def doble(n):\n    return n * 2\n\nprint(doble(41))\n",
+        "kind": "code_python",
+        "question": "define a double function in python and call it with 41",
+        "text": "def doble(n):\n    return n * 2\n\nprint(doble(17))\n",
+        "tokens": 22,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(43));\n}\n",
+        "kind": "code_rust",
+        "question": "crea una función doble en rust y prueba con 43",
+        "text": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(29));\n}\n",
+        "tokens": 43,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(43));\n}\n",
+        "kind": "code_rust",
+        "question": "define a double function in rust and call it with 43",
+        "text": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(2));\n}\n",
+        "tokens": 43,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "def doble(n):\n    return n * 2\n\nprint(doble(43))\n",
+        "kind": "code_python",
+        "question": "crea una función doble en python y prueba con 43",
+        "text": "def doble(n):\n    return n * 2\n\nprint(doble(17))\n",
+        "tokens": 22,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "def doble(n):\n    return n * 2\n\nprint(doble(43))\n",
+        "kind": "code_python",
+        "question": "define a double function in python and call it with 43",
+        "text": "def doble(n):\n    return n * 2\n\nprint(doble(17))\n",
+        "tokens": 22,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let datos = vec![41, 5, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "kind": "code_rust",
+        "question": "suma los elementos 41, 5 y 3 de una lista en rust",
+        "text": "fn main() {\n    let datos = vec![29, 3, vec![2, total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "tokens": 48,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let datos = vec![41, 5, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "kind": "code_rust",
+        "question": "sum the list 41, 5, 3 in rust",
+        "text": "fn main() {\n    let datos = vec![29, 3, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "tokens": 48,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "datos = [41, 5, 3]\nprint(sum(datos))\n",
+        "kind": "code_python",
+        "question": "suma los elementos 41, 5 y 3 de una lista en python",
+        "text": "datos = [17, 29, 4]\nprint(sum(datos))\n",
+        "tokens": 21,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "datos = [41, 5, 3]\nprint(sum(datos))\n",
+        "kind": "code_python",
+        "question": "sum the list 41, 5, 3 in python",
+        "text": "datos = [17, 23, 4]\nprint(sum(datos))\n",
+        "tokens": 21,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let datos = vec![43, 7, 5];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "kind": "code_rust",
+        "question": "suma los elementos 43, 7 y 5 de una lista en rust",
+        "text": "fn main() {\n    let datos = vec![29, 3, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "tokens": 48,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let datos = vec![43, 7, 5];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "kind": "code_rust",
+        "question": "sum the list 43, 7, 5 in rust",
+        "text": "fn main() {\n    let datos = vec![29, 3, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "tokens": 48,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "datos = [43, 7, 5]\nprint(sum(datos))\n",
+        "kind": "code_python",
+        "question": "suma los elementos 43, 7 y 5 de una lista en python",
+        "text": "datos = [17, 17, 4]\nprint(sum(datos))\n",
+        "tokens": 21,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "datos = [43, 7, 5]\nprint(sum(datos))\n",
+        "kind": "code_python",
+        "question": "sum the list 43, 7, 5 in python",
+        "text": "datos = [17, 17, 4]\nprint(sum(datos))\n",
+        "tokens": 21,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    if 41 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n",
+        "kind": "code_rust",
+        "question": "comprueba si 41 es par en rust",
+        "text": "fn main() {\n    if 3 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n",
+        "tokens": 41,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    if 41 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n",
+        "kind": "code_rust",
+        "question": "check whether 41 is even in rust",
+        "text": "fn main() {\n    if 13 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n",
+        "tokens": 41,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "if 41 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n",
+        "kind": "code_python",
+        "question": "comprueba si 41 es par en python",
+        "text": "if 13 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n",
+        "tokens": 26,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "if 41 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n",
+        "kind": "code_python",
+        "question": "check whether 41 is even in python",
+        "text": "if 11 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n",
+        "tokens": 26,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    if 43 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n",
+        "kind": "code_rust",
+        "question": "comprueba si 43 es par en rust",
+        "text": "fn main() {\n    if 3 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n",
+        "tokens": 41,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    if 43 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n",
+        "kind": "code_rust",
+        "question": "check whether 43 is even in rust",
+        "text": "fn main() {\n    if 3 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n",
+        "tokens": 41,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "if 43 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n",
+        "kind": "code_python",
+        "question": "comprueba si 43 es par en python",
+        "text": "if 13 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n",
+        "tokens": 26,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "if 43 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n",
+        "kind": "code_python",
+        "question": "check whether 43 is even in python",
+        "text": "if 13 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n",
+        "tokens": 26,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 41 - 5;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "resta 5 de 41 con un programa rust",
+        "text": "fn main() {\n    let resultado = 37 - 37;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 41 - 5;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "subtract 5 from 41 using rust",
+        "text": "fn main() {\n    let resultado = 37 - 23;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 41 - 5\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "resta 5 de 41 con un programa python",
+        "text": "resultado = 5 - 17\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 41 - 5\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "subtract 5 from 41 using python",
+        "text": "resultado = 23 - 23\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 43 - 7;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "resta 7 de 43 con un programa rust",
+        "text": "fn main() {\n    let resultado = 37 - 17;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let resultado = 43 - 7;\n    println!(\"{resultado}\");\n}\n",
+        "kind": "code_rust",
+        "question": "subtract 7 from 43 using rust",
+        "text": "fn main() {\n    let resultado = 37 - 17;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 43 - 7\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "resta 7 de 43 con un programa python",
+        "text": "resultado = 5 - 17\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "resultado = 43 - 7\nprint(resultado)\n",
+        "kind": "code_python",
+        "question": "subtract 7 from 43 using python",
+        "text": "resultado = 17 - 17\nprint(resultado)\n",
+        "tokens": 15,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Cuando anochece, Nora llega a el observatorio. Descubre que una brújula apunta hacia un recuerdo; por eso la guarda para comparar recuerdos. Al terminar, deja una nota para que otra persona pueda investigar.",
+        "kind": "paragraph_es",
+        "question": "narra un misterio en observatorio con brújula",
+        "text": "Cuando anochece, Nora llega a el observatorio. Descubre que una llave Lía el caminos distintos; por eso una eso antes antes de huir, terminar, deja nota una para que que otra persona pueda investigar.",
+        "tokens": 73,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dusk, Nora arrives at the observatory. She discovers that a compass points toward a memory, so she keeps it to compare memories. In the end, she leaves a note so another person can investigate.",
+        "kind": "paragraph_en",
+        "question": "tell a mystery in the observatory with a compass",
+        "text": "At dusk, Nora arrives at the forest. She discovers that a portrait changes when no one so no yet, so she face before looking In again. In end, she a a note so another person can investigate.",
+        "tokens": 79,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Cuando anochece, Nora llega a el bosque. Descubre que una campana suena antes de que llegue el peligro; por eso avisa a los demás y busca la causa. Al terminar, deja una nota para que otra persona pueda investigar.",
+        "kind": "paragraph_es",
+        "question": "narra un misterio en bosque con campana",
+        "text": "Cuando anochece, Nora llega a el faro. Descubre que una llave Lía el caminos que distintos; por eso eso el antes de huir, terminar, una deja una nota nota nota para que que persona pueda investigar.",
+        "tokens": 77,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dusk, Nora arrives at the forest. She discovers that a bell rings before danger arrives, so she warns the others and looks for the cause. In the end, she leaves a note so another person can investigate.",
+        "kind": "paragraph_en",
+        "question": "tell a mystery in the forest with a bell",
+        "text": "At dusk, Nora arrives at the observatory. She discovers that a portrait changes when no one looks, so she sketches the face before looking In again. the end, she a a note so another person can investigate.",
+        "tokens": 79,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Cuando anochece, Nora llega a el puerto. Descubre que una carta describe algo que todavía no ha sucedido; por eso anota la fecha para comprobarla. Al terminar, deja una nota para que otra persona pueda investigar.",
+        "kind": "paragraph_es",
+        "question": "narra un misterio en puerto con carta",
+        "text": "Cuando anochece, Nora llega a el observatorio. Descubre que una llave Lía el que distintos; por eso el eso antes antes de de deja de de deja deja para que que otra persona pueda investigar.",
+        "tokens": 73,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dusk, Nora arrives at the port. She discovers that a letter describes something that has not happened yet, so she notes the date to check it. In the end, she leaves a note so another person can investigate.",
+        "kind": "paragraph_en",
+        "question": "tell a mystery in the port with a letter",
+        "text": "At dusk, Nora arrives at the forest. She discovers that a portrait changes when no one looks, so she sketches the face before looking In again. the end, she a a note so another person can investigate.",
+        "tokens": 79,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Cuando anochece, Nora llega a la torre. Descubre que una llave abre dos caminos distintos; por eso marca ambos caminos antes de avanzar. Al terminar, deja una nota para que otra persona pueda investigar.",
+        "kind": "paragraph_es",
+        "question": "narra un misterio en torre con llave",
+        "text": "Cuando anochece, Nora llega a el observatorio. Descubre que una llave Lía el caminos distintos; por eso una eso antes antes de huir, terminar, deja nota una nota para que persona persona pueda investigar.",
+        "tokens": 73,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dusk, Nora arrives at the tower. She discovers that a key opens two different paths, so she marks both paths before going farther. In the end, she leaves a note so another person can investigate.",
+        "kind": "paragraph_en",
+        "question": "tell a mystery in the tower with a key",
+        "text": "At dusk, Nora arrives at the forest. She discovers that a portrait changes when no one so no yet, so she face before looking In again. In end, she a a note so another person can investigate.",
+        "tokens": 79,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Cuando anochece, Nora llega a el refugio. Descubre que una lámpara muestra huellas invisibles; por eso sigue las huellas con cuidado. Al terminar, deja una nota para que otra persona pueda investigar.",
+        "kind": "paragraph_es",
+        "question": "narra un misterio en refugio con lámpara",
+        "text": "Cuando anochece, Nora llega a el observatorio. Descubre que una llave Lía el que distintos; por eso una eso el antes de huir, terminar, deja nota una nota para que persona persona pueda investigar.",
+        "tokens": 73,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dusk, Nora arrives at the shelter. She discovers that a lamp reveals invisible tracks, so she follows the tracks carefully. In the end, she leaves a note so another person can investigate.",
+        "kind": "paragraph_en",
+        "question": "tell a mystery in the shelter with a lamp",
+        "text": "At dusk, Nora arrives at the forest. She discovers that a portrait changes when no one so no yet, so she face before looking In again. In end, she a a note so person can investigate.",
+        "tokens": 77,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Cuando anochece, Nora llega a el túnel. Descubre que un retrato cambia cuando nadie lo observa; por eso dibuja el rostro antes de mirar de nuevo. Al terminar, deja una nota para que otra persona pueda investigar.",
+        "kind": "paragraph_es",
+        "question": "narra un misterio en túnel con retrato",
+        "text": "Cuando anochece, Nora llega a el observatorio. Descubre que una llave eso el caminos distintos; por eso una eso antes antes de huir, terminar, deja nota una para que que otra persona pueda investigar.",
+        "tokens": 73,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dusk, Nora arrives at the tunnel. She discovers that a portrait changes when no one looks, so she sketches the face before looking again. In the end, she leaves a note so another person can investigate.",
+        "kind": "paragraph_en",
+        "question": "tell a mystery in the tunnel with a portrait",
+        "text": "At dusk, Nora arrives at the forest. She discovers that a portrait changes when no one so no yet, so she face before looking In again. In end, she a a note so another person can investigate.",
+        "tokens": 79,
+        "unexpected_special": false
+      }
+    ],
+    "method": "autoregresivo CUDA con pesos residentes, sin respuestas objetivo en el prompt",
+    "total": 76
+  },
+  "final": {
+    "cuda_kernel_ms": 4708.6767578125,
+    "elapsed_ms": 8344,
+    "exact": 0,
+    "items": [
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Al amanecer, Lía entra en el museo. Allí descubre que las sombras muestran recuerdos que Lía nunca vivió. En vez de huir, decide seguir la sombra más pequeña para investigar el misterio.",
+        "kind": "paragraph_es",
+        "question": "narra una escena larga de museo con sombras",
+        "text": "Al amanecer, Lía entra en el faro. Allí descubre que los espejos reflejan personas que cada no llegaron. En vez de huir, decide mirar el del mapa para investigar el misterio.",
+        "tokens": 66,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dawn, Lia enters the museum. There she discovers that the shadows show memories that Lia never lived. Instead of running away, she decides to follow the smallest shadow to investigate the mystery.",
+        "kind": "paragraph_en",
+        "question": "tell a short story in a museum with shadows",
+        "text": "At dawn, Lia enters the museum. There she discovers that the shadows reflect people who Lia not arrived yet. Instead of running away, she decides to watch the reflection without touching the glass to investigate the mystery.",
+        "tokens": 78,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Al amanecer, Lía entra en la estación. Allí descubre que una radio anuncia un mensaje del día siguiente. En vez de huir, decide anotar la hora del mensaje para investigar el misterio.",
+        "kind": "paragraph_es",
+        "question": "narra una escena larga de estación con radio",
+        "text": "Al amanecer, Lía entra en el faro. Allí descubre que los relojes relojes un Lía cada vez que suena una campana. En vez de huir, decide vez en para investigar el misterio.",
+        "tokens": 68,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dawn, Lia enters the station. There she discovers that a radio broadcasts a message from the next day. Instead of running away, she decides to write down the time of the message to investigate the mystery.",
+        "kind": "paragraph_en",
+        "question": "tell a short story in a station with radio",
+        "text": "At dawn, Lia enters the museum. There she discovers that the shadows broadcasts a a Lia the next day. Instead of running away, she decides to watch the reflection of touching the to investigate investigate the mystery.",
+        "tokens": 78,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Al amanecer, Lía entra en la biblioteca. Allí descubre que las puertas cambian de destino cada vez que Lía respira. En vez de huir, decide marcar la puerta con tiza para investigar el misterio.",
+        "kind": "paragraph_es",
+        "question": "narra una escena larga de biblioteca con puertas",
+        "text": "Al amanecer, Lía entra en el museo. Allí descubre que los relojes relojes un que cada vez que Lía cada En decide decide vez una reflejo sin tocar el para investigar el misterio.",
+        "tokens": 68,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dawn, Lia enters the library. There she discovers that the doors change destinations whenever Lia breathes. Instead of running away, she decides to mark the door with chalk to investigate the mystery.",
+        "kind": "paragraph_en",
+        "question": "tell a short story in a library with doors",
+        "text": "At dawn, Lia enters the museum. There she discovers that the shadows whenever a whenever Lia the next yet. Instead of running away, she decides to watch the reflection without touching the glass to investigate the mystery.",
+        "tokens": 78,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Al amanecer, Lía entra en el jardín. Allí descubre que los relojes borran un minuto cada vez que suena una campana. En vez de huir, decide escuchar en silencio la próxima campanada para investigar el misterio.",
+        "kind": "paragraph_es",
+        "question": "narra una escena larga de jardín con relojes",
+        "text": "Al amanecer, Lía entra en el museo. Allí descubre que los relojes relojes un Lía cada vez que Lía una puerta descubre decide vez una del del mensaje para investigar el misterio.",
+        "tokens": 66,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dawn, Lia enters the garden. There she discovers that the clocks erase a minute whenever a bell rings. Instead of running away, she decides to listen quietly for the next bell to investigate the mystery.",
+        "kind": "paragraph_en",
+        "question": "tell a short story in a garden with clocks",
+        "text": "At dawn, Lia enters the library. There she discovers that the shadows reflect people who Lia not arrived yet. Instead of running away, she decides to watch the reflection without touching the glass to investigate the mystery.",
+        "tokens": 78,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Al amanecer, Lía entra en el faro. Allí descubre que los espejos reflejan personas que todavía no llegaron. En vez de huir, decide mirar el reflejo sin tocar el cristal para investigar el misterio.",
+        "kind": "paragraph_es",
+        "question": "narra una escena larga de faro con espejos",
+        "text": "Al amanecer, Lía entra en el faro. Allí descubre que los espejos reflejan que que todavía no llegaron. En vez de huir, decide mirar el del mapa para investigar el misterio.",
+        "tokens": 66,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dawn, Lia enters the lighthouse. There she discovers that the mirrors reflect people who have not arrived yet. Instead of running away, she decides to watch the reflection without touching the glass to investigate the mystery.",
+        "kind": "paragraph_en",
+        "question": "tell a short story in a lighthouse with mirrors",
+        "text": "At dawn, Lia enters the museum. There she discovers that the shadows reflect people who Lia not arrived yet. Instead of running away, she decides to watch the reflection without touching the glass to investigate the mystery.",
+        "tokens": 78,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "Al amanecer, Lía entra en el mercado. Allí descubre que los mapas trazan caminos hasta lugares desaparecidos. En vez de huir, decide guardar una copia del mapa para investigar el misterio.",
+        "kind": "paragraph_es",
+        "question": "narra una escena larga de mercado con mapas",
+        "text": "Al amanecer, Lía entra en el faro. Allí descubre que los espejos reflejan caminos que lugares no llegaron. En vez de huir, decide mirar el del mapa para investigar el misterio.",
+        "tokens": 66,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "At dawn, Lia enters the market. There she discovers that the maps trace paths to places that have disappeared. Instead of running away, she decides to keep a copy of the map to investigate the mystery.",
+        "kind": "paragraph_en",
+        "question": "tell a short story in a market with maps",
+        "text": "At dawn, Lia enters the museum. There she discovers that the shadows trace paths to Lia that have disappeared. Instead of running away, she decides to keep the of of the the to investigate mystery.",
+        "tokens": 74,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    println!(\"Hola mundo\");\n}\n",
+        "kind": "code_rust",
+        "question": "rust: show me a hello world program",
+        "text": "fn main() {\n    let resultado = 29 + 43;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "print('Hola mundo')\n",
+        "kind": "code_python",
+        "question": "programa un saludo en python",
+        "text": "let = [13 - 17\nprint(resultado)\n",
+        "tokens": 16,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(21));\n}\n",
+        "kind": "code_rust",
+        "question": "dame una función que duplique un entero en rust",
+        "text": "fn main() {\n    for i in 17..=8 {\n        println!(\"{i}\");\n    }\n}\n",
+        "tokens": 28,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    for i in 1..=3 {\n        println!(\"{i}\");\n    }\n}\n",
+        "kind": "code_rust",
+        "question": "ejemplo for de uno a tres con rust",
+        "text": "fn main() {\n    let resultado = 5 + 17;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn suma(a: i32, b: i32) -> Option<i32> {\n    a.checked_add(b)\n}\nfn main() {\n    println!(\"{:?}\", suma(20, 22));\n    println!(\"{:?}\", suma(i32::MAX, 1));\n}\n",
+        "kind": "code_rust",
+        "question": "how can I check integer addition overflow in rust",
+        "text": "fn main() {\n    for {\n        println!(\"par\");\n    }\n}\n}\n}\n",
+        "tokens": 24,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn main() {\n    let datos = vec![1, 2, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "kind": "code_rust",
+        "question": "rust example summing a vector",
+        "text": "fn main() {\n    let resultado = 37 - 17;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn longitud(s: &str) -> usize {\n    s.len()\n}\nfn main() {\n    let texto = String::from(\"Rust\");\n    println!(\"{}\", longitud(&texto));\n    println!(\"{texto}\");\n}\n",
+        "kind": "code_rust",
+        "question": "write a rust example borrowing a string",
+        "text": "fn main() {\n    let resultado = 5 - 17;\n    println!(\"{resultado}\");\n}\n",
+        "tokens": 27,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "fn numero(s: &str) -> Result<i32, std::num::ParseIntError> {\n    s.parse()\n}\nfn main() {\n    match numero(\"42\") {\n        Ok(n) => println!(\"{n}\"),\n        Err(_) => println!(\"Error\"),\n    }\n    println!(\"{}\", numero(\"abc\").is_err());\n}\n",
+        "kind": "code_rust",
+        "question": "cómo manejo un error de parseo en rust",
+        "text": "fn main() {\n    println!(\"{i}\");\n",
+        "tokens": 12,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "def doble(n):\n    return n * 2\n\nprint(doble(21))\n",
+        "kind": "code_python",
+        "question": "python: define and call a function that doubles a number",
+        "text": "def doble(n):\n    return n doble(doble(17))\n",
+        "tokens": 18,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "for i in range(1, 4):\n    print(i)\n",
+        "kind": "code_python",
+        "question": "escribe un for del uno al tres en python",
+        "text": "for i in range(17, 8):\n    print(i)\n",
+        "tokens": 19,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "from statistics import mean\n\ndatos = [10, 20, 30]\nprint(mean(datos))\n",
+        "kind": "code_python",
+        "question": "python calcula la media aritmética de una lista",
+        "text": "def doble(n n):\n    print(();\n    print(* ))\n",
+        "tokens": 19,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "from math import gcd\n\nprint(gcd(18, 12))\n",
+        "kind": "code_python",
+        "question": "calculate greatest common divisor in python",
+        "text": "for i in range(29))\n",
+        "tokens": 11,
+        "unexpected_special": false
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "expected": "datos = [1, 2, 3]\nprint(sum(datos))\n",
+        "kind": "code_python",
+        "question": "muéstrame cómo sumar una lista en python",
+        "text": "def doble(n):\n    return doble(n):\n    return * return 2))\n",
+        "tokens": 23,
+        "unexpected_special": false
+      }
+    ],
+    "method": "autoregresivo CUDA con pesos residentes, sin respuestas objetivo en el prompt",
+    "total": 25
+  },
+  "id": "multi-1798039008614590000",
+  "parameters": 38901760
+}

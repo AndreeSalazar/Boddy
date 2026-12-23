@@ -1,0 +1,468 @@
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Lia","a":"fn main() {\n    println!(\"Hola Lia\");\n}\n","stdout":"Hola Lia\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Lia","a":"fn main() {\n    println!(\"Hola Lia\");\n}\n","stdout":"Hola Lia\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Lia","a":"print(\"Hola Lia\")\n","stdout":"Hola Lia\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Lia","a":"print(\"Hola Lia\")\n","stdout":"Hola Lia\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Eddi","a":"fn main() {\n    println!(\"Hola Eddi\");\n}\n","stdout":"Hola Eddi\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Eddi","a":"fn main() {\n    println!(\"Hola Eddi\");\n}\n","stdout":"Hola Eddi\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Eddi","a":"print(\"Hola Eddi\")\n","stdout":"Hola Eddi\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Eddi","a":"print(\"Hola Eddi\")\n","stdout":"Hola Eddi\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Amos","a":"fn main() {\n    println!(\"Hola Amos\");\n}\n","stdout":"Hola Amos\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Amos","a":"fn main() {\n    println!(\"Hola Amos\");\n}\n","stdout":"Hola Amos\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Amos","a":"print(\"Hola Amos\")\n","stdout":"Hola Amos\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Amos","a":"print(\"Hola Amos\")\n","stdout":"Hola Amos\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Emma","a":"fn main() {\n    println!(\"Hola Emma\");\n}\n","stdout":"Hola Emma\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Emma","a":"fn main() {\n    println!(\"Hola Emma\");\n}\n","stdout":"Hola Emma\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Emma","a":"print(\"Hola Emma\")\n","stdout":"Hola Emma\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Emma","a":"print(\"Hola Emma\")\n","stdout":"Hola Emma\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Ana","a":"fn main() {\n    println!(\"Hola Ana\");\n}\n","stdout":"Hola Ana\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Ana","a":"fn main() {\n    println!(\"Hola Ana\");\n}\n","stdout":"Hola Ana\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Ana","a":"print(\"Hola Ana\")\n","stdout":"Hola Ana\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Ana","a":"print(\"Hola Ana\")\n","stdout":"Hola Ana\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Rosa","a":"fn main() {\n    println!(\"Hola Rosa\");\n}\n","stdout":"Hola Rosa\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Rosa","a":"fn main() {\n    println!(\"Hola Rosa\");\n}\n","stdout":"Hola Rosa\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Rosa","a":"print(\"Hola Rosa\")\n","stdout":"Hola Rosa\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Rosa","a":"print(\"Hola Rosa\")\n","stdout":"Hola Rosa\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Nora","a":"fn main() {\n    println!(\"Hola Nora\");\n}\n","stdout":"Hola Nora\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Nora","a":"fn main() {\n    println!(\"Hola Nora\");\n}\n","stdout":"Hola Nora\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Nora","a":"print(\"Hola Nora\")\n","stdout":"Hola Nora\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Nora","a":"print(\"Hola Nora\")\n","stdout":"Hola Nora\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Luz","a":"fn main() {\n    println!(\"Hola Luz\");\n}\n","stdout":"Hola Luz\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Luz","a":"fn main() {\n    println!(\"Hola Luz\");\n}\n","stdout":"Hola Luz\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Luz","a":"print(\"Hola Luz\")\n","stdout":"Hola Luz\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Luz","a":"print(\"Hola Luz\")\n","stdout":"Hola Luz\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Rei","a":"fn main() {\n    println!(\"Hola Rei\");\n}\n","stdout":"Hola Rei\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Rei","a":"fn main() {\n    println!(\"Hola Rei\");\n}\n","stdout":"Hola Rei\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Rei","a":"print(\"Hola Rei\")\n","stdout":"Hola Rei\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Rei","a":"print(\"Hola Rei\")\n","stdout":"Hola Rei\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Alex","a":"fn main() {\n    println!(\"Hola Alex\");\n}\n","stdout":"Hola Alex\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Alex","a":"fn main() {\n    println!(\"Hola Alex\");\n}\n","stdout":"Hola Alex\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Alex","a":"print(\"Hola Alex\")\n","stdout":"Hola Alex\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Alex","a":"print(\"Hola Alex\")\n","stdout":"Hola Alex\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Mario","a":"fn main() {\n    println!(\"Hola Mario\");\n}\n","stdout":"Hola Mario\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Mario","a":"fn main() {\n    println!(\"Hola Mario\");\n}\n","stdout":"Hola Mario\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Mario","a":"print(\"Hola Mario\")\n","stdout":"Hola Mario\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Mario","a":"print(\"Hola Mario\")\n","stdout":"Hola Mario\n","group":"hello"}
+{"kind":"code_rust","q":"escribe un programa en rust que salude a Sasha","a":"fn main() {\n    println!(\"Hola Sasha\");\n}\n","stdout":"Hola Sasha\n","group":"hello"}
+{"kind":"code_rust","q":"write rust code that prints Hola Sasha","a":"fn main() {\n    println!(\"Hola Sasha\");\n}\n","stdout":"Hola Sasha\n","group":"hello"}
+{"kind":"code_python","q":"escribe un programa en python que salude a Sasha","a":"print(\"Hola Sasha\")\n","stdout":"Hola Sasha\n","group":"hello"}
+{"kind":"code_python","q":"write python code that prints Hola Sasha","a":"print(\"Hola Sasha\")\n","stdout":"Hola Sasha\n","group":"hello"}
+{"kind":"code_rust","q":"programa en rust la suma de 2 y 11","a":"fn main() {\n    let resultado = 2 + 11;\n    println!(\"{resultado}\");\n}\n","stdout":"13\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 2 and 11","a":"fn main() {\n    let resultado = 2 + 11;\n    println!(\"{resultado}\");\n}\n","stdout":"13\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 2 y 11","a":"resultado = 2 + 11\nprint(resultado)\n","stdout":"13\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 2 and 11","a":"resultado = 2 + 11\nprint(resultado)\n","stdout":"13\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 3 y 13","a":"fn main() {\n    let resultado = 3 + 13;\n    println!(\"{resultado}\");\n}\n","stdout":"16\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 3 and 13","a":"fn main() {\n    let resultado = 3 + 13;\n    println!(\"{resultado}\");\n}\n","stdout":"16\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 3 y 13","a":"resultado = 3 + 13\nprint(resultado)\n","stdout":"16\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 3 and 13","a":"resultado = 3 + 13\nprint(resultado)\n","stdout":"16\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 5 y 17","a":"fn main() {\n    let resultado = 5 + 17;\n    println!(\"{resultado}\");\n}\n","stdout":"22\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 5 and 17","a":"fn main() {\n    let resultado = 5 + 17;\n    println!(\"{resultado}\");\n}\n","stdout":"22\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 5 y 17","a":"resultado = 5 + 17\nprint(resultado)\n","stdout":"22\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 5 and 17","a":"resultado = 5 + 17\nprint(resultado)\n","stdout":"22\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 7 y 19","a":"fn main() {\n    let resultado = 7 + 19;\n    println!(\"{resultado}\");\n}\n","stdout":"26\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 7 and 19","a":"fn main() {\n    let resultado = 7 + 19;\n    println!(\"{resultado}\");\n}\n","stdout":"26\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 7 y 19","a":"resultado = 7 + 19\nprint(resultado)\n","stdout":"26\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 7 and 19","a":"resultado = 7 + 19\nprint(resultado)\n","stdout":"26\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 11 y 23","a":"fn main() {\n    let resultado = 11 + 23;\n    println!(\"{resultado}\");\n}\n","stdout":"34\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 11 and 23","a":"fn main() {\n    let resultado = 11 + 23;\n    println!(\"{resultado}\");\n}\n","stdout":"34\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 11 y 23","a":"resultado = 11 + 23\nprint(resultado)\n","stdout":"34\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 11 and 23","a":"resultado = 11 + 23\nprint(resultado)\n","stdout":"34\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 13 y 29","a":"fn main() {\n    let resultado = 13 + 29;\n    println!(\"{resultado}\");\n}\n","stdout":"42\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 13 and 29","a":"fn main() {\n    let resultado = 13 + 29;\n    println!(\"{resultado}\");\n}\n","stdout":"42\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 13 y 29","a":"resultado = 13 + 29\nprint(resultado)\n","stdout":"42\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 13 and 29","a":"resultado = 13 + 29\nprint(resultado)\n","stdout":"42\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 17 y 31","a":"fn main() {\n    let resultado = 17 + 31;\n    println!(\"{resultado}\");\n}\n","stdout":"48\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 17 and 31","a":"fn main() {\n    let resultado = 17 + 31;\n    println!(\"{resultado}\");\n}\n","stdout":"48\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 17 y 31","a":"resultado = 17 + 31\nprint(resultado)\n","stdout":"48\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 17 and 31","a":"resultado = 17 + 31\nprint(resultado)\n","stdout":"48\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 19 y 37","a":"fn main() {\n    let resultado = 19 + 37;\n    println!(\"{resultado}\");\n}\n","stdout":"56\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 19 and 37","a":"fn main() {\n    let resultado = 19 + 37;\n    println!(\"{resultado}\");\n}\n","stdout":"56\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 19 y 37","a":"resultado = 19 + 37\nprint(resultado)\n","stdout":"56\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 19 and 37","a":"resultado = 19 + 37\nprint(resultado)\n","stdout":"56\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 23 y 41","a":"fn main() {\n    let resultado = 23 + 41;\n    println!(\"{resultado}\");\n}\n","stdout":"64\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 23 and 41","a":"fn main() {\n    let resultado = 23 + 41;\n    println!(\"{resultado}\");\n}\n","stdout":"64\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 23 y 41","a":"resultado = 23 + 41\nprint(resultado)\n","stdout":"64\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 23 and 41","a":"resultado = 23 + 41\nprint(resultado)\n","stdout":"64\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 29 y 43","a":"fn main() {\n    let resultado = 29 + 43;\n    println!(\"{resultado}\");\n}\n","stdout":"72\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 29 and 43","a":"fn main() {\n    let resultado = 29 + 43;\n    println!(\"{resultado}\");\n}\n","stdout":"72\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 29 y 43","a":"resultado = 29 + 43\nprint(resultado)\n","stdout":"72\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 29 and 43","a":"resultado = 29 + 43\nprint(resultado)\n","stdout":"72\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 31 y 2","a":"fn main() {\n    let resultado = 31 + 2;\n    println!(\"{resultado}\");\n}\n","stdout":"33\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 31 and 2","a":"fn main() {\n    let resultado = 31 + 2;\n    println!(\"{resultado}\");\n}\n","stdout":"33\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 31 y 2","a":"resultado = 31 + 2\nprint(resultado)\n","stdout":"33\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 31 and 2","a":"resultado = 31 + 2\nprint(resultado)\n","stdout":"33\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust la suma de 37 y 3","a":"fn main() {\n    let resultado = 37 + 3;\n    println!(\"{resultado}\");\n}\n","stdout":"40\n","group":"add"}
+{"kind":"code_rust","q":"write a rust program that adds 37 and 3","a":"fn main() {\n    let resultado = 37 + 3;\n    println!(\"{resultado}\");\n}\n","stdout":"40\n","group":"add"}
+{"kind":"code_python","q":"programa en python la suma de 37 y 3","a":"resultado = 37 + 3\nprint(resultado)\n","stdout":"40\n","group":"add"}
+{"kind":"code_python","q":"write a python program that adds 37 and 3","a":"resultado = 37 + 3\nprint(resultado)\n","stdout":"40\n","group":"add"}
+{"kind":"code_rust","q":"programa en rust el producto de 2 y 11","a":"fn main() {\n    let resultado = 2 * 11;\n    println!(\"{resultado}\");\n}\n","stdout":"22\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 2 and 11","a":"fn main() {\n    let resultado = 2 * 11;\n    println!(\"{resultado}\");\n}\n","stdout":"22\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 2 y 11","a":"resultado = 2 * 11\nprint(resultado)\n","stdout":"22\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 2 and 11","a":"resultado = 2 * 11\nprint(resultado)\n","stdout":"22\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 3 y 13","a":"fn main() {\n    let resultado = 3 * 13;\n    println!(\"{resultado}\");\n}\n","stdout":"39\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 3 and 13","a":"fn main() {\n    let resultado = 3 * 13;\n    println!(\"{resultado}\");\n}\n","stdout":"39\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 3 y 13","a":"resultado = 3 * 13\nprint(resultado)\n","stdout":"39\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 3 and 13","a":"resultado = 3 * 13\nprint(resultado)\n","stdout":"39\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 5 y 17","a":"fn main() {\n    let resultado = 5 * 17;\n    println!(\"{resultado}\");\n}\n","stdout":"85\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 5 and 17","a":"fn main() {\n    let resultado = 5 * 17;\n    println!(\"{resultado}\");\n}\n","stdout":"85\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 5 y 17","a":"resultado = 5 * 17\nprint(resultado)\n","stdout":"85\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 5 and 17","a":"resultado = 5 * 17\nprint(resultado)\n","stdout":"85\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 7 y 19","a":"fn main() {\n    let resultado = 7 * 19;\n    println!(\"{resultado}\");\n}\n","stdout":"133\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 7 and 19","a":"fn main() {\n    let resultado = 7 * 19;\n    println!(\"{resultado}\");\n}\n","stdout":"133\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 7 y 19","a":"resultado = 7 * 19\nprint(resultado)\n","stdout":"133\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 7 and 19","a":"resultado = 7 * 19\nprint(resultado)\n","stdout":"133\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 11 y 23","a":"fn main() {\n    let resultado = 11 * 23;\n    println!(\"{resultado}\");\n}\n","stdout":"253\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 11 and 23","a":"fn main() {\n    let resultado = 11 * 23;\n    println!(\"{resultado}\");\n}\n","stdout":"253\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 11 y 23","a":"resultado = 11 * 23\nprint(resultado)\n","stdout":"253\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 11 and 23","a":"resultado = 11 * 23\nprint(resultado)\n","stdout":"253\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 13 y 29","a":"fn main() {\n    let resultado = 13 * 29;\n    println!(\"{resultado}\");\n}\n","stdout":"377\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 13 and 29","a":"fn main() {\n    let resultado = 13 * 29;\n    println!(\"{resultado}\");\n}\n","stdout":"377\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 13 y 29","a":"resultado = 13 * 29\nprint(resultado)\n","stdout":"377\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 13 and 29","a":"resultado = 13 * 29\nprint(resultado)\n","stdout":"377\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 17 y 31","a":"fn main() {\n    let resultado = 17 * 31;\n    println!(\"{resultado}\");\n}\n","stdout":"527\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 17 and 31","a":"fn main() {\n    let resultado = 17 * 31;\n    println!(\"{resultado}\");\n}\n","stdout":"527\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 17 y 31","a":"resultado = 17 * 31\nprint(resultado)\n","stdout":"527\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 17 and 31","a":"resultado = 17 * 31\nprint(resultado)\n","stdout":"527\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 19 y 37","a":"fn main() {\n    let resultado = 19 * 37;\n    println!(\"{resultado}\");\n}\n","stdout":"703\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 19 and 37","a":"fn main() {\n    let resultado = 19 * 37;\n    println!(\"{resultado}\");\n}\n","stdout":"703\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 19 y 37","a":"resultado = 19 * 37\nprint(resultado)\n","stdout":"703\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 19 and 37","a":"resultado = 19 * 37\nprint(resultado)\n","stdout":"703\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 23 y 41","a":"fn main() {\n    let resultado = 23 * 41;\n    println!(\"{resultado}\");\n}\n","stdout":"943\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 23 and 41","a":"fn main() {\n    let resultado = 23 * 41;\n    println!(\"{resultado}\");\n}\n","stdout":"943\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 23 y 41","a":"resultado = 23 * 41\nprint(resultado)\n","stdout":"943\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 23 and 41","a":"resultado = 23 * 41\nprint(resultado)\n","stdout":"943\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 29 y 43","a":"fn main() {\n    let resultado = 29 * 43;\n    println!(\"{resultado}\");\n}\n","stdout":"1247\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 29 and 43","a":"fn main() {\n    let resultado = 29 * 43;\n    println!(\"{resultado}\");\n}\n","stdout":"1247\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 29 y 43","a":"resultado = 29 * 43\nprint(resultado)\n","stdout":"1247\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 29 and 43","a":"resultado = 29 * 43\nprint(resultado)\n","stdout":"1247\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 31 y 2","a":"fn main() {\n    let resultado = 31 * 2;\n    println!(\"{resultado}\");\n}\n","stdout":"62\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 31 and 2","a":"fn main() {\n    let resultado = 31 * 2;\n    println!(\"{resultado}\");\n}\n","stdout":"62\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 31 y 2","a":"resultado = 31 * 2\nprint(resultado)\n","stdout":"62\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 31 and 2","a":"resultado = 31 * 2\nprint(resultado)\n","stdout":"62\n","group":"mul"}
+{"kind":"code_rust","q":"programa en rust el producto de 37 y 3","a":"fn main() {\n    let resultado = 37 * 3;\n    println!(\"{resultado}\");\n}\n","stdout":"111\n","group":"mul"}
+{"kind":"code_rust","q":"write a rust program multiplying 37 and 3","a":"fn main() {\n    let resultado = 37 * 3;\n    println!(\"{resultado}\");\n}\n","stdout":"111\n","group":"mul"}
+{"kind":"code_python","q":"programa en python el producto de 37 y 3","a":"resultado = 37 * 3\nprint(resultado)\n","stdout":"111\n","group":"mul"}
+{"kind":"code_python","q":"write a python program multiplying 37 and 3","a":"resultado = 37 * 3\nprint(resultado)\n","stdout":"111\n","group":"mul"}
+{"kind":"code_rust","q":"imprime del 2 al 6 usando un bucle en rust","a":"fn main() {\n    for i in 2..=6 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"2\n3\n4\n5\n6\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 2 through 6 using a loop in rust","a":"fn main() {\n    for i in 2..=6 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"2\n3\n4\n5\n6\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 2 al 6 usando un bucle en python","a":"for i in range(2, 7):\n    print(i)\n","stdout":"2\n3\n4\n5\n6\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 2 through 6 using a loop in python","a":"for i in range(2, 7):\n    print(i)\n","stdout":"2\n3\n4\n5\n6\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 3 al 8 usando un bucle en rust","a":"fn main() {\n    for i in 3..=8 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"3\n4\n5\n6\n7\n8\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 3 through 8 using a loop in rust","a":"fn main() {\n    for i in 3..=8 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"3\n4\n5\n6\n7\n8\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 3 al 8 usando un bucle en python","a":"for i in range(3, 9):\n    print(i)\n","stdout":"3\n4\n5\n6\n7\n8\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 3 through 8 using a loop in python","a":"for i in range(3, 9):\n    print(i)\n","stdout":"3\n4\n5\n6\n7\n8\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 5 al 7 usando un bucle en rust","a":"fn main() {\n    for i in 5..=7 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"5\n6\n7\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 5 through 7 using a loop in rust","a":"fn main() {\n    for i in 5..=7 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"5\n6\n7\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 5 al 7 usando un bucle en python","a":"for i in range(5, 8):\n    print(i)\n","stdout":"5\n6\n7\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 5 through 7 using a loop in python","a":"for i in range(5, 8):\n    print(i)\n","stdout":"5\n6\n7\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 7 al 11 usando un bucle en rust","a":"fn main() {\n    for i in 7..=11 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"7\n8\n9\n10\n11\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 7 through 11 using a loop in rust","a":"fn main() {\n    for i in 7..=11 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"7\n8\n9\n10\n11\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 7 al 11 usando un bucle en python","a":"for i in range(7, 12):\n    print(i)\n","stdout":"7\n8\n9\n10\n11\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 7 through 11 using a loop in python","a":"for i in range(7, 12):\n    print(i)\n","stdout":"7\n8\n9\n10\n11\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 11 al 14 usando un bucle en rust","a":"fn main() {\n    for i in 11..=14 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"11\n12\n13\n14\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 11 through 14 using a loop in rust","a":"fn main() {\n    for i in 11..=14 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"11\n12\n13\n14\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 11 al 14 usando un bucle en python","a":"for i in range(11, 15):\n    print(i)\n","stdout":"11\n12\n13\n14\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 11 through 14 using a loop in python","a":"for i in range(11, 15):\n    print(i)\n","stdout":"11\n12\n13\n14\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 13 al 18 usando un bucle en rust","a":"fn main() {\n    for i in 13..=18 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"13\n14\n15\n16\n17\n18\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 13 through 18 using a loop in rust","a":"fn main() {\n    for i in 13..=18 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"13\n14\n15\n16\n17\n18\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 13 al 18 usando un bucle en python","a":"for i in range(13, 19):\n    print(i)\n","stdout":"13\n14\n15\n16\n17\n18\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 13 through 18 using a loop in python","a":"for i in range(13, 19):\n    print(i)\n","stdout":"13\n14\n15\n16\n17\n18\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 17 al 21 usando un bucle en rust","a":"fn main() {\n    for i in 17..=21 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"17\n18\n19\n20\n21\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 17 through 21 using a loop in rust","a":"fn main() {\n    for i in 17..=21 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"17\n18\n19\n20\n21\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 17 al 21 usando un bucle en python","a":"for i in range(17, 22):\n    print(i)\n","stdout":"17\n18\n19\n20\n21\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 17 through 21 using a loop in python","a":"for i in range(17, 22):\n    print(i)\n","stdout":"17\n18\n19\n20\n21\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 19 al 25 usando un bucle en rust","a":"fn main() {\n    for i in 19..=25 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"19\n20\n21\n22\n23\n24\n25\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 19 through 25 using a loop in rust","a":"fn main() {\n    for i in 19..=25 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"19\n20\n21\n22\n23\n24\n25\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 19 al 25 usando un bucle en python","a":"for i in range(19, 26):\n    print(i)\n","stdout":"19\n20\n21\n22\n23\n24\n25\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 19 through 25 using a loop in python","a":"for i in range(19, 26):\n    print(i)\n","stdout":"19\n20\n21\n22\n23\n24\n25\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 23 al 28 usando un bucle en rust","a":"fn main() {\n    for i in 23..=28 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"23\n24\n25\n26\n27\n28\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 23 through 28 using a loop in rust","a":"fn main() {\n    for i in 23..=28 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"23\n24\n25\n26\n27\n28\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 23 al 28 usando un bucle en python","a":"for i in range(23, 29):\n    print(i)\n","stdout":"23\n24\n25\n26\n27\n28\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 23 through 28 using a loop in python","a":"for i in range(23, 29):\n    print(i)\n","stdout":"23\n24\n25\n26\n27\n28\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 29 al 35 usando un bucle en rust","a":"fn main() {\n    for i in 29..=35 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"29\n30\n31\n32\n33\n34\n35\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 29 through 35 using a loop in rust","a":"fn main() {\n    for i in 29..=35 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"29\n30\n31\n32\n33\n34\n35\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 29 al 35 usando un bucle en python","a":"for i in range(29, 36):\n    print(i)\n","stdout":"29\n30\n31\n32\n33\n34\n35\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 29 through 35 using a loop in python","a":"for i in range(29, 36):\n    print(i)\n","stdout":"29\n30\n31\n32\n33\n34\n35\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 31 al 34 usando un bucle en rust","a":"fn main() {\n    for i in 31..=34 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"31\n32\n33\n34\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 31 through 34 using a loop in rust","a":"fn main() {\n    for i in 31..=34 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"31\n32\n33\n34\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 31 al 34 usando un bucle en python","a":"for i in range(31, 35):\n    print(i)\n","stdout":"31\n32\n33\n34\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 31 through 34 using a loop in python","a":"for i in range(31, 35):\n    print(i)\n","stdout":"31\n32\n33\n34\n","group":"loop"}
+{"kind":"code_rust","q":"imprime del 37 al 41 usando un bucle en rust","a":"fn main() {\n    for i in 37..=41 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"37\n38\n39\n40\n41\n","group":"loop"}
+{"kind":"code_rust","q":"print integers from 37 through 41 using a loop in rust","a":"fn main() {\n    for i in 37..=41 {\n        println!(\"{i}\");\n    }\n}\n","stdout":"37\n38\n39\n40\n41\n","group":"loop"}
+{"kind":"code_python","q":"imprime del 37 al 41 usando un bucle en python","a":"for i in range(37, 42):\n    print(i)\n","stdout":"37\n38\n39\n40\n41\n","group":"loop"}
+{"kind":"code_python","q":"print integers from 37 through 41 using a loop in python","a":"for i in range(37, 42):\n    print(i)\n","stdout":"37\n38\n39\n40\n41\n","group":"loop"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 2","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(2));\n}\n","stdout":"4\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 2","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(2));\n}\n","stdout":"4\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 2","a":"def doble(n):\n    return n * 2\n\nprint(doble(2))\n","stdout":"4\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 2","a":"def doble(n):\n    return n * 2\n\nprint(doble(2))\n","stdout":"4\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 3","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(3));\n}\n","stdout":"6\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 3","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(3));\n}\n","stdout":"6\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 3","a":"def doble(n):\n    return n * 2\n\nprint(doble(3))\n","stdout":"6\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 3","a":"def doble(n):\n    return n * 2\n\nprint(doble(3))\n","stdout":"6\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 5","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(5));\n}\n","stdout":"10\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 5","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(5));\n}\n","stdout":"10\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 5","a":"def doble(n):\n    return n * 2\n\nprint(doble(5))\n","stdout":"10\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 5","a":"def doble(n):\n    return n * 2\n\nprint(doble(5))\n","stdout":"10\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 7","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(7));\n}\n","stdout":"14\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 7","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(7));\n}\n","stdout":"14\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 7","a":"def doble(n):\n    return n * 2\n\nprint(doble(7))\n","stdout":"14\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 7","a":"def doble(n):\n    return n * 2\n\nprint(doble(7))\n","stdout":"14\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 11","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(11));\n}\n","stdout":"22\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 11","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(11));\n}\n","stdout":"22\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 11","a":"def doble(n):\n    return n * 2\n\nprint(doble(11))\n","stdout":"22\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 11","a":"def doble(n):\n    return n * 2\n\nprint(doble(11))\n","stdout":"22\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 13","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(13));\n}\n","stdout":"26\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 13","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(13));\n}\n","stdout":"26\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 13","a":"def doble(n):\n    return n * 2\n\nprint(doble(13))\n","stdout":"26\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 13","a":"def doble(n):\n    return n * 2\n\nprint(doble(13))\n","stdout":"26\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 17","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(17));\n}\n","stdout":"34\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 17","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(17));\n}\n","stdout":"34\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 17","a":"def doble(n):\n    return n * 2\n\nprint(doble(17))\n","stdout":"34\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 17","a":"def doble(n):\n    return n * 2\n\nprint(doble(17))\n","stdout":"34\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 19","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(19));\n}\n","stdout":"38\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 19","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(19));\n}\n","stdout":"38\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 19","a":"def doble(n):\n    return n * 2\n\nprint(doble(19))\n","stdout":"38\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 19","a":"def doble(n):\n    return n * 2\n\nprint(doble(19))\n","stdout":"38\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 23","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(23));\n}\n","stdout":"46\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 23","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(23));\n}\n","stdout":"46\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 23","a":"def doble(n):\n    return n * 2\n\nprint(doble(23))\n","stdout":"46\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 23","a":"def doble(n):\n    return n * 2\n\nprint(doble(23))\n","stdout":"46\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 29","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(29));\n}\n","stdout":"58\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 29","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(29));\n}\n","stdout":"58\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 29","a":"def doble(n):\n    return n * 2\n\nprint(doble(29))\n","stdout":"58\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 29","a":"def doble(n):\n    return n * 2\n\nprint(doble(29))\n","stdout":"58\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 31","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(31));\n}\n","stdout":"62\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 31","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(31));\n}\n","stdout":"62\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 31","a":"def doble(n):\n    return n * 2\n\nprint(doble(31))\n","stdout":"62\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 31","a":"def doble(n):\n    return n * 2\n\nprint(doble(31))\n","stdout":"62\n","group":"double"}
+{"kind":"code_rust","q":"crea una función doble en rust y prueba con 37","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(37));\n}\n","stdout":"74\n","group":"double"}
+{"kind":"code_rust","q":"define a double function in rust and call it with 37","a":"fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(37));\n}\n","stdout":"74\n","group":"double"}
+{"kind":"code_python","q":"crea una función doble en python y prueba con 37","a":"def doble(n):\n    return n * 2\n\nprint(doble(37))\n","stdout":"74\n","group":"double"}
+{"kind":"code_python","q":"define a double function in python and call it with 37","a":"def doble(n):\n    return n * 2\n\nprint(doble(37))\n","stdout":"74\n","group":"double"}
+{"kind":"code_rust","q":"suma los elementos 2, 11 y 4 de una lista en rust","a":"fn main() {\n    let datos = vec![2, 11, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"17\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 2, 11, 4 in rust","a":"fn main() {\n    let datos = vec![2, 11, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"17\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 2, 11 y 4 de una lista en python","a":"datos = [2, 11, 4]\nprint(sum(datos))\n","stdout":"17\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 2, 11, 4 in python","a":"datos = [2, 11, 4]\nprint(sum(datos))\n","stdout":"17\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 3, 13 y 5 de una lista en rust","a":"fn main() {\n    let datos = vec![3, 13, 5];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"21\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 3, 13, 5 in rust","a":"fn main() {\n    let datos = vec![3, 13, 5];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"21\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 3, 13 y 5 de una lista en python","a":"datos = [3, 13, 5]\nprint(sum(datos))\n","stdout":"21\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 3, 13, 5 in python","a":"datos = [3, 13, 5]\nprint(sum(datos))\n","stdout":"21\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 5, 17 y 2 de una lista en rust","a":"fn main() {\n    let datos = vec![5, 17, 2];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"24\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 5, 17, 2 in rust","a":"fn main() {\n    let datos = vec![5, 17, 2];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"24\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 5, 17 y 2 de una lista en python","a":"datos = [5, 17, 2]\nprint(sum(datos))\n","stdout":"24\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 5, 17, 2 in python","a":"datos = [5, 17, 2]\nprint(sum(datos))\n","stdout":"24\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 7, 19 y 4 de una lista en rust","a":"fn main() {\n    let datos = vec![7, 19, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"30\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 7, 19, 4 in rust","a":"fn main() {\n    let datos = vec![7, 19, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"30\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 7, 19 y 4 de una lista en python","a":"datos = [7, 19, 4]\nprint(sum(datos))\n","stdout":"30\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 7, 19, 4 in python","a":"datos = [7, 19, 4]\nprint(sum(datos))\n","stdout":"30\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 11, 23 y 3 de una lista en rust","a":"fn main() {\n    let datos = vec![11, 23, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"37\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 11, 23, 3 in rust","a":"fn main() {\n    let datos = vec![11, 23, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"37\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 11, 23 y 3 de una lista en python","a":"datos = [11, 23, 3]\nprint(sum(datos))\n","stdout":"37\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 11, 23, 3 in python","a":"datos = [11, 23, 3]\nprint(sum(datos))\n","stdout":"37\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 13, 29 y 5 de una lista en rust","a":"fn main() {\n    let datos = vec![13, 29, 5];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"47\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 13, 29, 5 in rust","a":"fn main() {\n    let datos = vec![13, 29, 5];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"47\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 13, 29 y 5 de una lista en python","a":"datos = [13, 29, 5]\nprint(sum(datos))\n","stdout":"47\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 13, 29, 5 in python","a":"datos = [13, 29, 5]\nprint(sum(datos))\n","stdout":"47\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 17, 31 y 4 de una lista en rust","a":"fn main() {\n    let datos = vec![17, 31, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"52\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 17, 31, 4 in rust","a":"fn main() {\n    let datos = vec![17, 31, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"52\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 17, 31 y 4 de una lista en python","a":"datos = [17, 31, 4]\nprint(sum(datos))\n","stdout":"52\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 17, 31, 4 in python","a":"datos = [17, 31, 4]\nprint(sum(datos))\n","stdout":"52\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 19, 37 y 6 de una lista en rust","a":"fn main() {\n    let datos = vec![19, 37, 6];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"62\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 19, 37, 6 in rust","a":"fn main() {\n    let datos = vec![19, 37, 6];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"62\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 19, 37 y 6 de una lista en python","a":"datos = [19, 37, 6]\nprint(sum(datos))\n","stdout":"62\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 19, 37, 6 in python","a":"datos = [19, 37, 6]\nprint(sum(datos))\n","stdout":"62\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 23, 41 y 5 de una lista en rust","a":"fn main() {\n    let datos = vec![23, 41, 5];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"69\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 23, 41, 5 in rust","a":"fn main() {\n    let datos = vec![23, 41, 5];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"69\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 23, 41 y 5 de una lista en python","a":"datos = [23, 41, 5]\nprint(sum(datos))\n","stdout":"69\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 23, 41, 5 in python","a":"datos = [23, 41, 5]\nprint(sum(datos))\n","stdout":"69\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 29, 43 y 6 de una lista en rust","a":"fn main() {\n    let datos = vec![29, 43, 6];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"78\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 29, 43, 6 in rust","a":"fn main() {\n    let datos = vec![29, 43, 6];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"78\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 29, 43 y 6 de una lista en python","a":"datos = [29, 43, 6]\nprint(sum(datos))\n","stdout":"78\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 29, 43, 6 in python","a":"datos = [29, 43, 6]\nprint(sum(datos))\n","stdout":"78\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 31, 2 y 3 de una lista en rust","a":"fn main() {\n    let datos = vec![31, 2, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"36\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 31, 2, 3 in rust","a":"fn main() {\n    let datos = vec![31, 2, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"36\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 31, 2 y 3 de una lista en python","a":"datos = [31, 2, 3]\nprint(sum(datos))\n","stdout":"36\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 31, 2, 3 in python","a":"datos = [31, 2, 3]\nprint(sum(datos))\n","stdout":"36\n","group":"vector"}
+{"kind":"code_rust","q":"suma los elementos 37, 3 y 4 de una lista en rust","a":"fn main() {\n    let datos = vec![37, 3, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"44\n","group":"vector"}
+{"kind":"code_rust","q":"sum the list 37, 3, 4 in rust","a":"fn main() {\n    let datos = vec![37, 3, 4];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n","stdout":"44\n","group":"vector"}
+{"kind":"code_python","q":"suma los elementos 37, 3 y 4 de una lista en python","a":"datos = [37, 3, 4]\nprint(sum(datos))\n","stdout":"44\n","group":"vector"}
+{"kind":"code_python","q":"sum the list 37, 3, 4 in python","a":"datos = [37, 3, 4]\nprint(sum(datos))\n","stdout":"44\n","group":"vector"}
+{"kind":"code_rust","q":"comprueba si 2 es par en rust","a":"fn main() {\n    if 2 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"par\n","group":"even"}
+{"kind":"code_rust","q":"check whether 2 is even in rust","a":"fn main() {\n    if 2 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"par\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 2 es par en python","a":"if 2 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"par\n","group":"even"}
+{"kind":"code_python","q":"check whether 2 is even in python","a":"if 2 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"par\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 3 es par en rust","a":"fn main() {\n    if 3 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 3 is even in rust","a":"fn main() {\n    if 3 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 3 es par en python","a":"if 3 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 3 is even in python","a":"if 3 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 5 es par en rust","a":"fn main() {\n    if 5 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 5 is even in rust","a":"fn main() {\n    if 5 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 5 es par en python","a":"if 5 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 5 is even in python","a":"if 5 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 7 es par en rust","a":"fn main() {\n    if 7 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 7 is even in rust","a":"fn main() {\n    if 7 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 7 es par en python","a":"if 7 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 7 is even in python","a":"if 7 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 11 es par en rust","a":"fn main() {\n    if 11 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 11 is even in rust","a":"fn main() {\n    if 11 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 11 es par en python","a":"if 11 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 11 is even in python","a":"if 11 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 13 es par en rust","a":"fn main() {\n    if 13 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 13 is even in rust","a":"fn main() {\n    if 13 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 13 es par en python","a":"if 13 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 13 is even in python","a":"if 13 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 17 es par en rust","a":"fn main() {\n    if 17 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 17 is even in rust","a":"fn main() {\n    if 17 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 17 es par en python","a":"if 17 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 17 is even in python","a":"if 17 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 19 es par en rust","a":"fn main() {\n    if 19 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 19 is even in rust","a":"fn main() {\n    if 19 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 19 es par en python","a":"if 19 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 19 is even in python","a":"if 19 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 23 es par en rust","a":"fn main() {\n    if 23 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 23 is even in rust","a":"fn main() {\n    if 23 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 23 es par en python","a":"if 23 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 23 is even in python","a":"if 23 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 29 es par en rust","a":"fn main() {\n    if 29 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 29 is even in rust","a":"fn main() {\n    if 29 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 29 es par en python","a":"if 29 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 29 is even in python","a":"if 29 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 31 es par en rust","a":"fn main() {\n    if 31 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 31 is even in rust","a":"fn main() {\n    if 31 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 31 es par en python","a":"if 31 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 31 is even in python","a":"if 31 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"comprueba si 37 es par en rust","a":"fn main() {\n    if 37 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"check whether 37 is even in rust","a":"fn main() {\n    if 37 % 2 == 0 {\n        println!(\"par\");\n    } else {\n        println!(\"impar\");\n    }\n}\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"comprueba si 37 es par en python","a":"if 37 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_python","q":"check whether 37 is even in python","a":"if 37 % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\n","stdout":"impar\n","group":"even"}
+{"kind":"code_rust","q":"resta 11 de 2 con un programa rust","a":"fn main() {\n    let resultado = 2 - 11;\n    println!(\"{resultado}\");\n}\n","stdout":"-9\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 11 from 2 using rust","a":"fn main() {\n    let resultado = 2 - 11;\n    println!(\"{resultado}\");\n}\n","stdout":"-9\n","group":"subtract"}
+{"kind":"code_python","q":"resta 11 de 2 con un programa python","a":"resultado = 2 - 11\nprint(resultado)\n","stdout":"-9\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 11 from 2 using python","a":"resultado = 2 - 11\nprint(resultado)\n","stdout":"-9\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 13 de 3 con un programa rust","a":"fn main() {\n    let resultado = 3 - 13;\n    println!(\"{resultado}\");\n}\n","stdout":"-10\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 13 from 3 using rust","a":"fn main() {\n    let resultado = 3 - 13;\n    println!(\"{resultado}\");\n}\n","stdout":"-10\n","group":"subtract"}
+{"kind":"code_python","q":"resta 13 de 3 con un programa python","a":"resultado = 3 - 13\nprint(resultado)\n","stdout":"-10\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 13 from 3 using python","a":"resultado = 3 - 13\nprint(resultado)\n","stdout":"-10\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 17 de 5 con un programa rust","a":"fn main() {\n    let resultado = 5 - 17;\n    println!(\"{resultado}\");\n}\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 17 from 5 using rust","a":"fn main() {\n    let resultado = 5 - 17;\n    println!(\"{resultado}\");\n}\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_python","q":"resta 17 de 5 con un programa python","a":"resultado = 5 - 17\nprint(resultado)\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 17 from 5 using python","a":"resultado = 5 - 17\nprint(resultado)\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 19 de 7 con un programa rust","a":"fn main() {\n    let resultado = 7 - 19;\n    println!(\"{resultado}\");\n}\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 19 from 7 using rust","a":"fn main() {\n    let resultado = 7 - 19;\n    println!(\"{resultado}\");\n}\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_python","q":"resta 19 de 7 con un programa python","a":"resultado = 7 - 19\nprint(resultado)\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 19 from 7 using python","a":"resultado = 7 - 19\nprint(resultado)\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 23 de 11 con un programa rust","a":"fn main() {\n    let resultado = 11 - 23;\n    println!(\"{resultado}\");\n}\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 23 from 11 using rust","a":"fn main() {\n    let resultado = 11 - 23;\n    println!(\"{resultado}\");\n}\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_python","q":"resta 23 de 11 con un programa python","a":"resultado = 11 - 23\nprint(resultado)\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 23 from 11 using python","a":"resultado = 11 - 23\nprint(resultado)\n","stdout":"-12\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 29 de 13 con un programa rust","a":"fn main() {\n    let resultado = 13 - 29;\n    println!(\"{resultado}\");\n}\n","stdout":"-16\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 29 from 13 using rust","a":"fn main() {\n    let resultado = 13 - 29;\n    println!(\"{resultado}\");\n}\n","stdout":"-16\n","group":"subtract"}
+{"kind":"code_python","q":"resta 29 de 13 con un programa python","a":"resultado = 13 - 29\nprint(resultado)\n","stdout":"-16\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 29 from 13 using python","a":"resultado = 13 - 29\nprint(resultado)\n","stdout":"-16\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 31 de 17 con un programa rust","a":"fn main() {\n    let resultado = 17 - 31;\n    println!(\"{resultado}\");\n}\n","stdout":"-14\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 31 from 17 using rust","a":"fn main() {\n    let resultado = 17 - 31;\n    println!(\"{resultado}\");\n}\n","stdout":"-14\n","group":"subtract"}
+{"kind":"code_python","q":"resta 31 de 17 con un programa python","a":"resultado = 17 - 31\nprint(resultado)\n","stdout":"-14\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 31 from 17 using python","a":"resultado = 17 - 31\nprint(resultado)\n","stdout":"-14\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 37 de 19 con un programa rust","a":"fn main() {\n    let resultado = 19 - 37;\n    println!(\"{resultado}\");\n}\n","stdout":"-18\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 37 from 19 using rust","a":"fn main() {\n    let resultado = 19 - 37;\n    println!(\"{resultado}\");\n}\n","stdout":"-18\n","group":"subtract"}
+{"kind":"code_python","q":"resta 37 de 19 con un programa python","a":"resultado = 19 - 37\nprint(resultado)\n","stdout":"-18\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 37 from 19 using python","a":"resultado = 19 - 37\nprint(resultado)\n","stdout":"-18\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 41 de 23 con un programa rust","a":"fn main() {\n    let resultado = 23 - 41;\n    println!(\"{resultado}\");\n}\n","stdout":"-18\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 41 from 23 using rust","a":"fn main() {\n    let resultado = 23 - 41;\n    println!(\"{resultado}\");\n}\n","stdout":"-18\n","group":"subtract"}
+{"kind":"code_python","q":"resta 41 de 23 con un programa python","a":"resultado = 23 - 41\nprint(resultado)\n","stdout":"-18\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 41 from 23 using python","a":"resultado = 23 - 41\nprint(resultado)\n","stdout":"-18\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 43 de 29 con un programa rust","a":"fn main() {\n    let resultado = 29 - 43;\n    println!(\"{resultado}\");\n}\n","stdout":"-14\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 43 from 29 using rust","a":"fn main() {\n    let resultado = 29 - 43;\n    println!(\"{resultado}\");\n}\n","stdout":"-14\n","group":"subtract"}
+{"kind":"code_python","q":"resta 43 de 29 con un programa python","a":"resultado = 29 - 43\nprint(resultado)\n","stdout":"-14\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 43 from 29 using python","a":"resultado = 29 - 43\nprint(resultado)\n","stdout":"-14\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 2 de 31 con un programa rust","a":"fn main() {\n    let resultado = 31 - 2;\n    println!(\"{resultado}\");\n}\n","stdout":"29\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 2 from 31 using rust","a":"fn main() {\n    let resultado = 31 - 2;\n    println!(\"{resultado}\");\n}\n","stdout":"29\n","group":"subtract"}
+{"kind":"code_python","q":"resta 2 de 31 con un programa python","a":"resultado = 31 - 2\nprint(resultado)\n","stdout":"29\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 2 from 31 using python","a":"resultado = 31 - 2\nprint(resultado)\n","stdout":"29\n","group":"subtract"}
+{"kind":"code_rust","q":"resta 3 de 37 con un programa rust","a":"fn main() {\n    let resultado = 37 - 3;\n    println!(\"{resultado}\");\n}\n","stdout":"34\n","group":"subtract"}
+{"kind":"code_rust","q":"subtract 3 from 37 using rust","a":"fn main() {\n    let resultado = 37 - 3;\n    println!(\"{resultado}\");\n}\n","stdout":"34\n","group":"subtract"}
+{"kind":"code_python","q":"resta 3 de 37 con un programa python","a":"resultado = 37 - 3\nprint(resultado)\n","stdout":"34\n","group":"subtract"}
+{"kind":"code_python","q":"subtract 3 from 37 using python","a":"resultado = 37 - 3\nprint(resultado)\n","stdout":"34\n","group":"subtract"}
+{"kind":"learning","q":"qué es una función","a":"Una función agrupa una operación con argumentos y un resultado. Al dividir una tarea en funciones pequeñas, puedes probar cada parte por separado."}
+{"kind":"learning_en","q":"what is a function","a":"A function groups an operation with arguments and a result. Breaking a task into small functions lets you test the parts separately."}
+{"kind":"learning","q":"qué es el ownership en rust","a":"Ownership establece quién posee un valor. Cuando el dueño sale de su alcance, normalmente se libera el recurso; las referencias prestan acceso sin transferir propiedad."}
+{"kind":"learning_en","q":"what is ownership in rust","a":"Ownership determines who owns a value. When the owner leaves scope, its resource is normally released; borrowing gives access without transferring ownership."}
+{"kind":"learning","q":"explica la diferencia entre Option y Result","a":"Option expresa presencia o ausencia con Some y None. Result expresa éxito o fallo recuperable mediante Ok y Err y puede transportar información del error."}
+{"kind":"learning_en","q":"explain Option versus Result","a":"Option represents presence or absence using Some and None. Result represents success or a recoverable failure using Ok and Err and can carry error information."}
+{"kind":"learning","q":"cómo probar un programa","a":"Escribe un caso normal, casos límite y un caso que deba fallar. Compara el resultado con una referencia independiente, no con la misma implementación bajo prueba."}
+{"kind":"learning_en","q":"how to test a program","a":"Write a typical case, boundary cases, and a case that should fail. Compare results with an independent reference, rather than with the implementation being tested."}
+{"kind":"learning","q":"qué es una matriz","a":"Una matriz organiza números en filas y columnas. Multiplicar matrices requiere combinar productos de filas y columnas compatibles."}
+{"kind":"learning_en","q":"what is a matrix","a":"A matrix arranges numbers in rows and columns. Matrix multiplication combines products of compatible rows and columns."}
+{"kind":"learning","q":"cómo se mide la precisión de un modelo","a":"La precisión de clasificación mide la fracción de respuestas correctas. Un examen separado de los datos de entrenamiento ayuda a detectar memorización."}
+{"kind":"learning_en","q":"how do you measure model accuracy","a":"Classification accuracy measures the fraction of correct predictions. A test separate from the training data helps detect memorization."}
+{"kind":"learning","q":"qué es un gradiente","a":"Un gradiente expresa cómo cambia una función respecto a sus parámetros. Un optimizador lo usa para ajustar los pesos y reducir una pérdida."}
+{"kind":"learning_en","q":"what is a gradient","a":"A gradient describes how a function changes with respect to its parameters. An optimizer uses it to adjust weights and reduce a loss."}
+{"kind":"learning","q":"qué hace la memoria de un agente","a":"Una memoria guarda fuentes, decisiones y observaciones. Recuperar una cita vigente no es lo mismo que cambiar los parámetros de una red neuronal."}
+{"kind":"learning_en","q":"what does agent memory do","a":"Memory stores sources, decisions, and observations. Retrieving a current citation is different from changing the weights of a neural network."}
+{"kind":"learning","q":"qué hace el compilador","a":"Un compilador transforma código fuente en una representación ejecutable o intermedia. Los diagnósticos describen problemas que pueden impedir una compilación correcta."}
+{"kind":"learning_en","q":"what does a compiler do","a":"A compiler transforms source code into executable or intermediate representations. Diagnostics describe problems that may prevent correct compilation."}
+{"kind":"learning","q":"qué es una prueba de regresión","a":"Una prueba de regresión reproduce un comportamiento esperado para detectar si una modificación lo rompe. Debe ser específica y reproducible."}
+{"kind":"learning_en","q":"what is a regression test","a":"A regression test reproduces expected behavior to detect whether a change breaks it. It should be specific and reproducible."}
+{"kind":"learning","q":"qué es una red neuronal","a":"Una red neuronal transforma entradas mediante capas de operaciones con parámetros entrenables. Su rendimiento depende de los datos, la arquitectura y la evaluación."}
+{"kind":"learning_en","q":"what is a neural network","a":"A neural network transforms inputs through layers of operations with trainable parameters. Its performance depends on data, architecture, and evaluation."}
+{"kind":"learning","q":"qué es CUDA","a":"CUDA proporciona un modelo de programación para ejecutar operaciones paralelas en GPUs NVIDIA. Para aprovecharlo, se mide el costo de cómputo, transferencia y memoria."}
+{"kind":"learning_en","q":"what is CUDA","a":"CUDA provides a programming model for parallel operations on NVIDIA GPUs. Effective use requires measuring compute, transfer, and memory costs."}
+{"kind":"paragraph_es","q":"narra un misterio en observatorio con campana","a":"Cuando anochece, Nora llega a el observatorio. Descubre que una campana suena antes de que llegue el peligro; por eso avisa a los demás y busca la causa. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the observatory with a bell","a":"At dusk, Nora arrives at the observatory. She discovers that a bell rings before danger arrives, so she warns the others and looks for the cause. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en observatorio con carta","a":"Cuando anochece, Nora llega a el observatorio. Descubre que una carta describe algo que todavía no ha sucedido; por eso anota la fecha para comprobarla. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the observatory with a letter","a":"At dusk, Nora arrives at the observatory. She discovers that a letter describes something that has not happened yet, so she notes the date to check it. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en observatorio con llave","a":"Cuando anochece, Nora llega a el observatorio. Descubre que una llave abre dos caminos distintos; por eso marca ambos caminos antes de avanzar. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the observatory with a key","a":"At dusk, Nora arrives at the observatory. She discovers that a key opens two different paths, so she marks both paths before going farther. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en observatorio con lámpara","a":"Cuando anochece, Nora llega a el observatorio. Descubre que una lámpara muestra huellas invisibles; por eso sigue las huellas con cuidado. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the observatory with a lamp","a":"At dusk, Nora arrives at the observatory. She discovers that a lamp reveals invisible tracks, so she follows the tracks carefully. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en observatorio con retrato","a":"Cuando anochece, Nora llega a el observatorio. Descubre que un retrato cambia cuando nadie lo observa; por eso dibuja el rostro antes de mirar de nuevo. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the observatory with a portrait","a":"At dusk, Nora arrives at the observatory. She discovers that a portrait changes when no one looks, so she sketches the face before looking again. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en bosque con brújula","a":"Cuando anochece, Nora llega a el bosque. Descubre que una brújula apunta hacia un recuerdo; por eso la guarda para comparar recuerdos. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the forest with a compass","a":"At dusk, Nora arrives at the forest. She discovers that a compass points toward a memory, so she keeps it to compare memories. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en bosque con carta","a":"Cuando anochece, Nora llega a el bosque. Descubre que una carta describe algo que todavía no ha sucedido; por eso anota la fecha para comprobarla. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the forest with a letter","a":"At dusk, Nora arrives at the forest. She discovers that a letter describes something that has not happened yet, so she notes the date to check it. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en bosque con llave","a":"Cuando anochece, Nora llega a el bosque. Descubre que una llave abre dos caminos distintos; por eso marca ambos caminos antes de avanzar. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the forest with a key","a":"At dusk, Nora arrives at the forest. She discovers that a key opens two different paths, so she marks both paths before going farther. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en bosque con lámpara","a":"Cuando anochece, Nora llega a el bosque. Descubre que una lámpara muestra huellas invisibles; por eso sigue las huellas con cuidado. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the forest with a lamp","a":"At dusk, Nora arrives at the forest. She discovers that a lamp reveals invisible tracks, so she follows the tracks carefully. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en bosque con retrato","a":"Cuando anochece, Nora llega a el bosque. Descubre que un retrato cambia cuando nadie lo observa; por eso dibuja el rostro antes de mirar de nuevo. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the forest with a portrait","a":"At dusk, Nora arrives at the forest. She discovers that a portrait changes when no one looks, so she sketches the face before looking again. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en puerto con brújula","a":"Cuando anochece, Nora llega a el puerto. Descubre que una brújula apunta hacia un recuerdo; por eso la guarda para comparar recuerdos. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the port with a compass","a":"At dusk, Nora arrives at the port. She discovers that a compass points toward a memory, so she keeps it to compare memories. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en puerto con campana","a":"Cuando anochece, Nora llega a el puerto. Descubre que una campana suena antes de que llegue el peligro; por eso avisa a los demás y busca la causa. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the port with a bell","a":"At dusk, Nora arrives at the port. She discovers that a bell rings before danger arrives, so she warns the others and looks for the cause. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en puerto con llave","a":"Cuando anochece, Nora llega a el puerto. Descubre que una llave abre dos caminos distintos; por eso marca ambos caminos antes de avanzar. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the port with a key","a":"At dusk, Nora arrives at the port. She discovers that a key opens two different paths, so she marks both paths before going farther. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en puerto con lámpara","a":"Cuando anochece, Nora llega a el puerto. Descubre que una lámpara muestra huellas invisibles; por eso sigue las huellas con cuidado. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the port with a lamp","a":"At dusk, Nora arrives at the port. She discovers that a lamp reveals invisible tracks, so she follows the tracks carefully. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en puerto con retrato","a":"Cuando anochece, Nora llega a el puerto. Descubre que un retrato cambia cuando nadie lo observa; por eso dibuja el rostro antes de mirar de nuevo. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the port with a portrait","a":"At dusk, Nora arrives at the port. She discovers that a portrait changes when no one looks, so she sketches the face before looking again. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en torre con brújula","a":"Cuando anochece, Nora llega a la torre. Descubre que una brújula apunta hacia un recuerdo; por eso la guarda para comparar recuerdos. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tower with a compass","a":"At dusk, Nora arrives at the tower. She discovers that a compass points toward a memory, so she keeps it to compare memories. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en torre con campana","a":"Cuando anochece, Nora llega a la torre. Descubre que una campana suena antes de que llegue el peligro; por eso avisa a los demás y busca la causa. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tower with a bell","a":"At dusk, Nora arrives at the tower. She discovers that a bell rings before danger arrives, so she warns the others and looks for the cause. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en torre con carta","a":"Cuando anochece, Nora llega a la torre. Descubre que una carta describe algo que todavía no ha sucedido; por eso anota la fecha para comprobarla. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tower with a letter","a":"At dusk, Nora arrives at the tower. She discovers that a letter describes something that has not happened yet, so she notes the date to check it. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en torre con lámpara","a":"Cuando anochece, Nora llega a la torre. Descubre que una lámpara muestra huellas invisibles; por eso sigue las huellas con cuidado. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tower with a lamp","a":"At dusk, Nora arrives at the tower. She discovers that a lamp reveals invisible tracks, so she follows the tracks carefully. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en torre con retrato","a":"Cuando anochece, Nora llega a la torre. Descubre que un retrato cambia cuando nadie lo observa; por eso dibuja el rostro antes de mirar de nuevo. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tower with a portrait","a":"At dusk, Nora arrives at the tower. She discovers that a portrait changes when no one looks, so she sketches the face before looking again. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en refugio con brújula","a":"Cuando anochece, Nora llega a el refugio. Descubre que una brújula apunta hacia un recuerdo; por eso la guarda para comparar recuerdos. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the shelter with a compass","a":"At dusk, Nora arrives at the shelter. She discovers that a compass points toward a memory, so she keeps it to compare memories. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en refugio con campana","a":"Cuando anochece, Nora llega a el refugio. Descubre que una campana suena antes de que llegue el peligro; por eso avisa a los demás y busca la causa. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the shelter with a bell","a":"At dusk, Nora arrives at the shelter. She discovers that a bell rings before danger arrives, so she warns the others and looks for the cause. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en refugio con carta","a":"Cuando anochece, Nora llega a el refugio. Descubre que una carta describe algo que todavía no ha sucedido; por eso anota la fecha para comprobarla. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the shelter with a letter","a":"At dusk, Nora arrives at the shelter. She discovers that a letter describes something that has not happened yet, so she notes the date to check it. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en refugio con llave","a":"Cuando anochece, Nora llega a el refugio. Descubre que una llave abre dos caminos distintos; por eso marca ambos caminos antes de avanzar. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the shelter with a key","a":"At dusk, Nora arrives at the shelter. She discovers that a key opens two different paths, so she marks both paths before going farther. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en refugio con retrato","a":"Cuando anochece, Nora llega a el refugio. Descubre que un retrato cambia cuando nadie lo observa; por eso dibuja el rostro antes de mirar de nuevo. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the shelter with a portrait","a":"At dusk, Nora arrives at the shelter. She discovers that a portrait changes when no one looks, so she sketches the face before looking again. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en túnel con brújula","a":"Cuando anochece, Nora llega a el túnel. Descubre que una brújula apunta hacia un recuerdo; por eso la guarda para comparar recuerdos. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tunnel with a compass","a":"At dusk, Nora arrives at the tunnel. She discovers that a compass points toward a memory, so she keeps it to compare memories. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en túnel con campana","a":"Cuando anochece, Nora llega a el túnel. Descubre que una campana suena antes de que llegue el peligro; por eso avisa a los demás y busca la causa. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tunnel with a bell","a":"At dusk, Nora arrives at the tunnel. She discovers that a bell rings before danger arrives, so she warns the others and looks for the cause. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en túnel con carta","a":"Cuando anochece, Nora llega a el túnel. Descubre que una carta describe algo que todavía no ha sucedido; por eso anota la fecha para comprobarla. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tunnel with a letter","a":"At dusk, Nora arrives at the tunnel. She discovers that a letter describes something that has not happened yet, so she notes the date to check it. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en túnel con llave","a":"Cuando anochece, Nora llega a el túnel. Descubre que una llave abre dos caminos distintos; por eso marca ambos caminos antes de avanzar. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tunnel with a key","a":"At dusk, Nora arrives at the tunnel. She discovers that a key opens two different paths, so she marks both paths before going farther. In the end, she leaves a note so another person can investigate."}
+{"kind":"paragraph_es","q":"narra un misterio en túnel con lámpara","a":"Cuando anochece, Nora llega a el túnel. Descubre que una lámpara muestra huellas invisibles; por eso sigue las huellas con cuidado. Al terminar, deja una nota para que otra persona pueda investigar."}
+{"kind":"paragraph_en","q":"tell a mystery in the tunnel with a lamp","a":"At dusk, Nora arrives at the tunnel. She discovers that a lamp reveals invisible tracks, so she follows the tracks carefully. In the end, she leaves a note so another person can investigate."}

@@ -4,6 +4,7 @@
 extern crate alloc;
 pub mod bpe;
 pub mod scale;
+pub mod multilayer;
 pub mod lexical;
 use alloc::{string::String, vec, vec::Vec};
 pub const VOCAB: usize = 256;
