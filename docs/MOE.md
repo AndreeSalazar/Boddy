@@ -40,3 +40,14 @@ versionado; despues un Transformer MoE pequeno y su control denso con
 identico corpus y examen sin respuestas. No asignar expertos manualmente a
 idiomas: los nombres propuestos son una meta a evaluar, no una especializacion
 demostrada. Ninguna salida experimental se conecta de forma automatica al PC.
+
+## Despacho por experto
+El modulo moe/dispatch.rs representa lotes token-major como offsets y slots
+agrupados por experto. Conserva orden, rechaza rutas duplicadas y pesos
+invalidos, gather y combine verificados de manera determinista. Es el puente
+de referencia para GEMM agrupado en CUDA, no un kernel CUDA activo.
+
+SUPER GRAFO aportara hechos versionados y evidencias recuperadas a la entrada
+del modelo; el router neural decide expertos a partir de activaciones y no
+debe aceptar hechos sin procedencia. El grafo no reemplaza pesos, optimizador
+ni validacion de respuestas. Esta integracion de entrenamiento aun no existe.

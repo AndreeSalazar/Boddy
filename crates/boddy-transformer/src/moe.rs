@@ -1,6 +1,7 @@
 //! Sparse mixture of feed-forward experts. Scalar oracle for future CUDA routing.
 //! Top-k selection is discrete; gradients are exact within a fixed selection.
 //! The auxiliary loss uses detached batch assignment fractions.
+pub mod dispatch;
 use alloc::{vec, vec::Vec};
 
 #[derive(Clone, Copy, Debug)]
