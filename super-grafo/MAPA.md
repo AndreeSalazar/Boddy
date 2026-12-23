@@ -15,6 +15,7 @@ de la herramienta `guardar`: el ejecutable disponible aÃºn no la implementa.
 | Ruta | Papel | Depende de |
 |---|---|---|
 | `crates/boddy-agent` | Investigador de lectura y autoescuela Rust de seleccion, verificacion y transferencia acotada (implemented) | boddy-core, boddy-inference, boddy-reader, boddy-rust-tasks, boddy-supergrafo |
+| `crates/boddy-resident` | Supervisor local de autoescuela, recursos, entrenamiento pendiente y diario persistente (implemented) | boddy-agent, boddy-lab, boddy-reader, boddy-telemetry |
 | `crates/boddy-core` | Estados, cupos y evidencia (implemented) | boddy-contracts, boddy-mission, boddy-policy |
 | `crates/boddy-contracts` | Errores compartidos sin plataforma (implemented) |  |
 | `crates/boddy-mission` | Razon, objetivo y aceptacion (implemented) | boddy-contracts |
@@ -23,7 +24,7 @@ de la herramienta `guardar`: el ejecutable disponible aÃºn no la implementa.
 | `crates/boddy-reader` | Lectura de fuentes acotada y evidencia con SHA256 (implemented) |  |
 | `crates/boddy-rust-tasks` | Curriculo Rust y ejercicios tipados no_std con verificador finito de expresiones cerradas (implemented) |  |
 | `crates/boddy-supergrafo` | Consultas externas acotadas (implemented) |  |
-| `crates/boddy-app` | Casos de uso de la aplicacion (implemented) | boddy-agent, boddy-catalog, boddy-core, boddy-desktop, boddy-inference, boddy-lab, boddy-library, boddy-reader, boddy-supergrafo, boddy-telemetry |
+| `crates/boddy-app` | Casos de uso de la aplicacion (implemented) | boddy-agent, boddy-catalog, boddy-core, boddy-desktop, boddy-inference, boddy-lab, boddy-library, boddy-reader, boddy-resident, boddy-supergrafo, boddy-telemetry |
 | `crates/boddy-catalog` | Catalogo documental local (implemented) |  |
 | `crates/boddy-desktop` | Acciones manuales de escritorio registradas y auditadas (implemented) | boddy-reader |
 | `crates/boddy-lab` | Experimentos Tiny y Attention: destilacion verificada, corpus, entrenamiento, evaluacion y checkpoints propios (implemented) | boddy-cuda, boddy-neural, boddy-reader, boddy-rust-tasks, boddy-transformer, boddy-wgpu |

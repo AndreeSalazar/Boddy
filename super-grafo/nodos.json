@@ -110,10 +110,11 @@
         "boddy-lab",
         "boddy-library",
         "boddy-reader",
+        "boddy-resident",
         "boddy-supergrafo",
         "boddy-telemetry"
       ],
-      "layer": 4
+      "layer": 5
     },
     {
       "id": "boddy-catalog",
@@ -203,6 +204,20 @@
       "layer": 2
     },
     {
+      "id": "boddy-resident",
+      "path": "crates/boddy-resident",
+      "purpose": "Supervisor local de autoescuela, recursos, entrenamiento pendiente y diario persistente",
+      "status": "implemented",
+      "no_std": false,
+      "dependencies": [
+        "boddy-agent",
+        "boddy-lab",
+        "boddy-reader",
+        "boddy-telemetry"
+      ],
+      "layer": 4
+    },
+    {
       "id": "boddy-telemetry",
       "path": "crates/boddy-telemetry",
       "purpose": "Muestra de VRAM y uso de GPU, independiente del modelo",
@@ -220,7 +235,7 @@
       "dependencies": [
         "boddy-app"
       ],
-      "layer": 5
+      "layer": 6
     },
     {
       "id": "boddy-window",
@@ -231,7 +246,7 @@
       "dependencies": [
         "boddy-cli"
       ],
-      "layer": 6
+      "layer": 7
     },
     {
       "id": "biblioteca-forja",

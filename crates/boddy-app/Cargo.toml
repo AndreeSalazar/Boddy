@@ -14,6 +14,7 @@ boddy-lab = { path = "../boddy-lab" }
 boddy-desktop = { path = "../boddy-desktop" }
 boddy-reader = { path = "../boddy-reader" }
 boddy-agent = { path = "../boddy-agent" }
+boddy-resident = { path = "../boddy-resident" }
 boddy-telemetry = { path = "../boddy-telemetry" }
 boddy-inference = { path = "../boddy-inference" }
 serde = { version = "1", features = ["derive"] }

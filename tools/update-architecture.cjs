@@ -17,6 +17,7 @@ const descriptions = {
  'boddy-telemetry':'Muestra de VRAM y uso de GPU, independiente del modelo',
  'boddy-reader':'Lectura de fuentes acotada y evidencia con SHA256',
  'boddy-agent':'Investigador de lectura y autoescuela Rust de seleccion, verificacion y transferencia acotada',
+ 'boddy-resident':'Supervisor local de autoescuela, recursos, entrenamiento pendiente y diario persistente',
  'boddy-desktop':'Acciones manuales de escritorio registradas y auditadas',
  'boddy-neural':'MLP no_std de siguiente caracter y gradientes CPU de referencia',
  'boddy-transformer':'Decoder no_std con embeddings, atencion causal, RMSNorm y autodiferenciacion de referencia',

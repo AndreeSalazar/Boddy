@@ -92,6 +92,7 @@ dependencies = [
  "boddy-lab",
  "boddy-library",
  "boddy-reader",
+ "boddy-resident",
  "boddy-supergrafo",
  "boddy-telemetry",
  "serde",
@@ -188,6 +189,18 @@ version = "0.1.0"
 dependencies = [
  "serde_json",
  "sha2",
+]
+
+[[package]]
+name = "boddy-resident"
+version = "0.1.0"
+dependencies = [
+ "boddy-agent",
+ "boddy-lab",
+ "boddy-reader",
+ "boddy-telemetry",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

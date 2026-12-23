@@ -115,6 +115,11 @@ La capacidad real del motor se consulta antes de preparar el chat; si
 pides 8K con el perfil de 4K, Boddy aplica el presupuesto menor.
 El lanzador no reinicia una instancia que ya esté atendiendo.
 
+## Boddy Resident
+
+[Aprendizaje en segundo plano](docs/RESIDENT.md): supervisor de recursos,
+escuela persistente, pausa y reanudación; evita repetir corpus ya validados.
+
 ## CUDA IA
 
 [Entrenamiento modular CUDA](docs/CUDA.md): backend optativo para los pesos

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "os": "Windows",
+  "states": [
+    "started",
+    "practicing",
+    "learned",
+    "stopped",
+    "started",
+    "waiting",
+    "paused",
+    "waiting",
+    "stopped"
+  ],
+  "practice_count": 1,
+  "learn_count": 1,
+  "verified_revision": 2,
+  "web_citations": 5,
+  "pause_observed": true,
+  "resume_observed": true,
+  "graceful_stop": true,
+  "duplicate_cuda_trainings": 0,
+  "tests": 95,
+  "scope": "Resident control and verified existing skill; new corpus queue checked separately in isolated unit test"
+}

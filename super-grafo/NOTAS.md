@@ -28,7 +28,7 @@ Curriculo Rust y ejercicios tipados no_std con verificador finito de expresiones
 Consultas externas acotadas. Estado: implemented. Dependencias: ninguna.
 
 ## crates/boddy-app
-Casos de uso de la aplicacion y contexto optativo de Biblioteca para el chat. Estado: implemented. Dependencias: boddy-agent, boddy-catalog, boddy-core, boddy-desktop, boddy-inference, boddy-lab, boddy-library, boddy-reader, boddy-supergrafo, boddy-telemetry.
+Casos de uso de la aplicacion y contexto optativo de Biblioteca para el chat. Estado: implemented. Dependencias: boddy-agent, boddy-catalog, boddy-core, boddy-desktop, boddy-inference, boddy-lab, boddy-library, boddy-reader, boddy-resident, boddy-supergrafo, boddy-telemetry.
 
 ## crates/boddy-catalog
 Catalogo documental local. Estado: implemented. Dependencias: ninguna.
@@ -53,6 +53,9 @@ Entrenamiento MLP y cinta Transformer con shaders propios y tipos WGPU privados.
 
 ## crates/boddy-library
 Biblioteca local: registro, recuperacion lexica por presupuesto, recuerdos y exportacion con procedencia. Estado: implemented. Dependencias: boddy-reader, library-data.
+
+## crates/boddy-resident
+Supervisor local de autoescuela, recursos, entrenamiento pendiente y diario persistente. Estado: implemented. Dependencias: boddy-agent, boddy-lab, boddy-reader, boddy-telemetry.
 
 ## crates/boddy-telemetry
 Muestra de VRAM y uso de GPU, independiente del modelo. Estado: implemented. Dependencias: ninguna.

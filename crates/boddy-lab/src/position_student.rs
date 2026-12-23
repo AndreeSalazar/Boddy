@@ -199,6 +199,53 @@ pub fn generate(root: &Path, id: &str, prompt: &str) -> Result<Value, String> {
         json!({"model":id,"text":text,"ended":ended,"backend":"CPU","llm_calls":0,"verified":false,"scope":"expresiones educativas conocidas; no ejecutar"}),
     )
 }
+/// Finds an untrained verified corpus; duplicate training hashes are not new abilities.
+pub fn pending_corpus(
+    root: &Path,
+    attempted: &[String],
+) -> Result<Option<(String, String)>, String> {
+    let scope = Path::new(SCOPE);
+    boddy_reader::plain_path(root, scope)?;
+    let entries = match fs::read_dir(root.join(scope)) {
+        Ok(v) => v,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(e.to_string()),
+    };
+    let mut ids = Vec::new();
+    for (index, entry) in entries.enumerate() {
+        if index >= 256 {
+            return Err("Inventario de alumnos fuera de límite; requiere organización".into());
+        }
+        let entry = entry.map_err(|e| e.to_string())?;
+        if entry.file_type().map_err(|e| e.to_string())?.is_dir() {
+            ids.push(entry.file_name().to_string_lossy().into_owned());
+        }
+    }
+    ids.sort();
+    let mut trained = std::collections::BTreeSet::new();
+    // Los checkpoints corruptos no cuentan como una habilidad adquirida.
+    for id in ids.iter().filter(|id| valid(id)) {
+        if let Ok((m, w)) = load(root, id) {
+            let checked = exam(&w)?;
+            if checked["passed"] == checked["total"] {
+                if let Some(hash) = m["training_sha256"].as_str() {
+                    trained.insert(hash.to_string());
+                }
+            }
+        }
+    }
+    for id in ids.iter().filter(|id| id.starts_with("distill-")) {
+        let data = super::distillation::read(root, id)?;
+        let hash = data["training_sha256"]
+            .as_str()
+            .ok_or("Huella de corpus ausente")?;
+        if !trained.contains(hash) && !attempted.iter().any(|h| h == hash) {
+            return Ok(Some((id.clone(), hash.to_string())));
+        }
+    }
+    Ok(None)
+}
+
 pub fn train(root: &Path, dataset_id: &str, epochs: u64) -> Result<Value, String> {
     train_backend(root, dataset_id, epochs, false, None)
 }
@@ -335,6 +382,44 @@ fn train_backend(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn queue_accepts_new_verified_corpus_and_skips_duplicate_after_training() {
+        let root = std::env::temp_dir().join(format!(
+            "boddy-pending-test-{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        fs::create_dir(&root).unwrap();
+        let reply = json!({"model_id":"qwen2.5-coder-7b","backend":"local-llama-cpp","finish_reason":"stop","content":json!({"suma":"a+b","resta":"a-b","producto":"a*b","mayor":"a.max(b)","menor":"a.min(b)","absoluto":"a.abs()"}).to_string(),"usage":{}});
+        let first = super::super::distillation::save(&root, &reply).unwrap();
+        let first_id = first["id"].as_str().unwrap();
+        let hash = first["training_sha256"].as_str().unwrap().to_string();
+        assert_eq!(
+            pending_corpus(&root, &[]).unwrap(),
+            Some((first_id.to_string(), hash.clone()))
+        );
+        assert!(pending_corpus(&root, &[hash]).unwrap().is_none());
+        let model = train(&root, first_id, 50).unwrap();
+        assert_eq!(model["exam"]["after"]["passed"], 12);
+        let second = super::super::distillation::save(&root, &reply).unwrap();
+        assert!(pending_corpus(&root, &[]).unwrap().is_none());
+        for id in [first_id, second["id"].as_str().unwrap()] {
+            let dir = root.join(SCOPE).join(id);
+            fs::remove_file(dir.join("dataset.json")).unwrap();
+            fs::remove_dir(dir).unwrap();
+        }
+        let dir = root.join(SCOPE).join(model["id"].as_str().unwrap());
+        for name in ["weights.f32le", "checkpoint.json", "metrics.json"] {
+            fs::remove_file(dir.join(name)).unwrap();
+        }
+        fs::remove_dir(dir).unwrap();
+        fs::remove_dir(root.join(SCOPE)).unwrap();
+        fs::remove_dir(root.join("data")).unwrap();
+        fs::remove_dir(root).unwrap();
+    }
     #[test]
     fn decoder_learns_bytes_instead_of_replaying_answer() {
         let rows =
