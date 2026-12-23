@@ -1,0 +1,138 @@
+{
+  "scope": "real local CLI Qwen; arithmetic independently checked; general prose reviewed by same model only",
+  "cases": [
+    {
+      "response": {
+        "calls": 2,
+        "content": "El resultado es 87. Lo he comprobado con mi calculadora Rust.",
+        "draft_valid": false,
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 0,
+          "estado": "sin_evidencia",
+          "fuentes": [],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada"
+        },
+        "model": "boddy-reason-host-v1",
+        "model_id": "qwen3.5-9b",
+        "review": "host_exact_arithmetic",
+        "revision_valid": false,
+        "status": "reply",
+        "verified_arithmetic": true
+      },
+      "question": "/razona (17+8)*4-13"
+    },
+    {
+      "response": {
+        "calls": 2,
+        "content": "Entiendo que los errores de c├│digo pueden ser frustrantes, pero recuerda que cada uno es una oportunidad para aprender y mejorar tu programa.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 371,
+          "estado": "incluido",
+          "fuentes": [
+            {
+              "id": "boddy-rust-i32-estricto-v1",
+              "linea": 1,
+              "revision": 2,
+              "ruta": "evals/operative-runs/suma-segura-rust-25160-1797824425524619500.txt"
+            }
+          ],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada"
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [
+          "boddy-rust-i32-estricto-v1"
+        ],
+        "model_id": "qwen3.5-9b",
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      },
+      "question": "/razona Dame una respuesta amable para alguien frustrado por un error de codigo."
+    },
+    {
+      "response": {
+        "calls": 2,
+        "content": "En Rust, la propiedad (ownership) asegura que cada valor tenga un ├║nico propietario en un momento dado, previniendo fugas de memoria y condiciones de carrera. Por ejemplo, si `let s = String::from(\"hola\");`, `s` es el propietario; intentar moverlo a otra variable sin transferir la propiedad causar├í un error de compilaci├│n.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 371,
+          "estado": "incluido",
+          "fuentes": [
+            {
+              "id": "boddy-rust-i32-estricto-v1",
+              "linea": 1,
+              "revision": 2,
+              "ruta": "evals/operative-runs/suma-segura-rust-25160-1797824425524619500.txt"
+            }
+          ],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada"
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [
+          "boddy-rust-i32-estricto-v1"
+        ],
+        "model_id": "qwen3.5-9b",
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      },
+      "question": "/reason Explain ownership in Rust with a simple example."
+    },
+    {
+      "response": {
+        "calls": 2,
+        "content": "El ejemplo ilustra un contrato estricto para la suma de enteros de 32 bits (i32), donde se utiliza el tipo Result para reportar errores de formato y se emplea aritm├®tica comprobada para manejar desbordamientos.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 371,
+          "estado": "incluido",
+          "fuentes": [
+            {
+              "id": "boddy-rust-i32-estricto-v1",
+              "linea": 1,
+              "revision": 2,
+              "ruta": "evals/operative-runs/suma-segura-rust-25160-1797824425524619500.txt"
+            }
+          ],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada"
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [
+          "boddy-rust-i32-estricto-v1"
+        ],
+        "model_id": "qwen3.5-9b",
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      },
+      "question": "/razona explica el ejemplo del ejercicio de suma segura i32"
+    }
+  ]
+}

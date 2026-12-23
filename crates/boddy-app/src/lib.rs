@@ -8,6 +8,7 @@ mod knowledge_queue;
 mod model_catalog;
 mod pc_plan;
 mod repo_qa;
+mod reason;
 mod story;
 mod story_arc;
 mod story_sim;

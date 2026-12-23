@@ -1,0 +1,105 @@
+{
+  "scope": "real local CLI Qwen, language hint and reasoning; general prose reviewed by same model only",
+  "cases": [
+    {
+      "response": {
+        "calls": 2,
+        "content": "Ownership in Rust ensures memory safety by requiring each value to have a single owner. When the owner goes out of scope, the value is automatically dropped. For example, a String is owned by a variable; copying it creates a new owner, while moving it transfers ownership without copying.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 371,
+          "estado": "incluido",
+          "fuentes": [
+            {
+              "id": "boddy-rust-i32-estricto-v1",
+              "linea": 1,
+              "revision": 2,
+              "ruta": "evals/operative-runs/suma-segura-rust-25160-1797824425524619500.txt"
+            }
+          ],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada"
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [
+          "boddy-rust-i32-estricto-v1"
+        ],
+        "model_id": "qwen3.5-9b",
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      },
+      "question": "/reason Explain ownership in Rust with a simple example."
+    },
+    {
+      "response": {
+        "calls": 2,
+        "content": "El resultado es 87. Lo he comprobado con mi calculadora Rust.",
+        "draft_valid": true,
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 0,
+          "estado": "sin_evidencia",
+          "fuentes": [],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada"
+        },
+        "model": "boddy-reason-host-v1",
+        "model_id": "qwen3.5-9b",
+        "review": "host_exact_arithmetic",
+        "revision_valid": true,
+        "status": "reply",
+        "verified_arithmetic": true
+      },
+      "question": "/razona (17+8)*4-13"
+    },
+    {
+      "response": {
+        "calls": 2,
+        "content": "Para hacer divertido un juego sencillo, enf├│cate en la jugabilidad clara, el feedback inmediato y la progresi├│n. Evita la complejidad innecesaria y prioriza la diversi├│n en cada interacci├│n.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 0,
+          "estado": "sin_evidencia",
+          "fuentes": [],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada"
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [],
+        "model_id": "qwen3.5-9b",
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      },
+      "question": "/razona charla conmigo sobre como hacer divertido un juego sencillo."
+    },
+    {
+      "response": {
+        "content": "Mi idea: elijamos una tarea peque├▒a y real, construyamos un prototipo y midamos si funciona. Despu├®s buscamos mejoras. Si quieres ideas abiertas de una historia o un juego, todav├¡a necesito el motor generativo de Studio.",
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "creative",
+        "model": "pos-1798033772063496700",
+        "personality": "boddy-local-v1",
+        "status": "reply"
+      },
+      "question": "Me gustaria conversar sobre por que los videojuegos son divertidos."
+    }
+  ]
+}

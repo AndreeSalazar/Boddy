@@ -1,0 +1,126 @@
+{
+  "scope": "real local CLI Qwen; host lexical filter and integer check, semantic review not independent",
+  "cases": [
+    {
+      "response": {
+        "calls": 2,
+        "content": "In Rust, ownership ensures memory safety without garbage collection. Each value has a single owner; when it goes out of scope, the memory is freed. For example, let x = 5; x is owned by the current scope, and moving it to another variable transfers ownership without copying.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 371,
+          "estado": "incluido",
+          "fuentes": [
+            {
+              "id": "boddy-rust-i32-estricto-v1",
+              "linea": 1,
+              "revision": 2,
+              "ruta": "evals/operative-runs/suma-segura-rust-25160-1797824425524619500.txt"
+            }
+          ],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada",
+          "used_in_reasoning": false
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [],
+        "model_id": "qwen3.5-9b",
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      },
+      "question": "/reason Explain ownership in Rust with a simple example."
+    },
+    {
+      "response": {
+        "calls": 2,
+        "content": "El ejemplo ilustra un contrato estricto para la suma de enteros de 32 bits (i32), donde se utiliza el tipo Result para reportar errores de formato y se emplea aritm├®tica comprobada para manejar desbordamientos.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 371,
+          "estado": "incluido",
+          "fuentes": [
+            {
+              "id": "boddy-rust-i32-estricto-v1",
+              "linea": 1,
+              "revision": 2,
+              "ruta": "evals/operative-runs/suma-segura-rust-25160-1797824425524619500.txt"
+            }
+          ],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada",
+          "used_in_reasoning": true
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [
+          "boddy-rust-i32-estricto-v1"
+        ],
+        "model_id": "qwen3.5-9b",
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      },
+      "question": "/razona explica el ejemplo del ejercicio de suma segura i32"
+    },
+    {
+      "response": {
+        "calls": 2,
+        "content": "Los videojuegos son divertidos porque combinan desaf├¡os interactivos con recompensas inmediatas, permitiendo a los jugadores experimentar agencia, narrativa inmersiva y creatividad en entornos seguros.",
+        "draft_valid": true,
+        "executed": false,
+        "factually_verified": false,
+        "free_form_model_generation": true,
+        "intent": "reasoning",
+        "knowledge": {
+          "estado": "not_requested",
+          "used_in_reasoning": false
+        },
+        "model": "qwen3.5-9b",
+        "model_claimed_source_ids": [],
+        "model_id": "qwen3.5-9b",
+        "review": "same_model_critique_not_independent",
+        "source_relevance_verified": false,
+        "status": "reply",
+        "verified_arithmetic": false
+      },
+      "question": "Me gustaria conversar sobre por que los videojuegos son divertidos."
+    },
+    {
+      "response": {
+        "calls": 2,
+        "content": "El resultado es 87. Lo he comprobado con mi calculadora Rust.",
+        "draft_valid": true,
+        "executed": false,
+        "free_form_model_generation": false,
+        "intent": "reasoning",
+        "knowledge": {
+          "context_bytes": 0,
+          "estado": "sin_evidencia",
+          "fuentes": [],
+          "hipotesis_excluidas": [],
+          "revisar": [],
+          "revision_semantica": "no_automatizada",
+          "used_in_reasoning": false
+        },
+        "model": "boddy-reason-host-v1",
+        "model_id": "qwen3.5-9b",
+        "review": "host_exact_arithmetic",
+        "revision_valid": true,
+        "status": "reply",
+        "verified_arithmetic": true
+      },
+      "question": "/razona (17+8)*4-13"
+    }
+  ]
+}

@@ -138,6 +138,12 @@ pub fn run(
     confirmed: Option<&str>,
     model: Option<&str>,
 ) -> Result<Value, String> {
+    // Explicit reasoning mode uses local inference, never PC actions.
+    if confirmed.is_none() && model.is_none() {
+        if let Some(q) = question.strip_prefix("/razona ").or_else(|| question.strip_prefix("/reason ")).or_else(|| question.strip_prefix("razona ")) {
+            return super::reason::respond(root, q, true);
+        }
+    }
     // Creative mode is a preference, not a forced intent. Never pass generated text to tools.
     let question = if confirmed.is_none() && model.is_none() {
         question
@@ -212,12 +218,14 @@ pub fn run(
             let state=boddy_resident::status(root)?;
             Ok(reply(format!("La escuela está {}. Estoy reuniendo evidencia de tus proyectos y corrigiendo lo que puedo verificar. Si termino el material, esperaré nuevas lecciones; no fingiré aprender por repetir.",state["last_event"]["state"].as_str().unwrap_or("sin verificar")),&id,intent))
         }
+        "creative" if confirmed.is_none() && model.is_none()=>super::reason::respond(root,question,false),
         "creative"=>Ok(reply("Mi idea: elijamos una tarea pequeña y real, construyamos un prototipo y midamos si funciona. Después buscamos mejoras. Si quieres ideas abiertas de una historia o un juego, todavía necesito el motor generativo de Studio.",&id,intent)),
         "web_rust"|"web_python"=>lookup(root,&id,intent,q),
         "resident_status"|"resources"|"source_list"|"open_project"|"open_graph"=>{
             if question.contains([';','&','|','>','<','/','\\',':']){return Ok(reply("No ejecutaré una acción con separadores de comandos.",&id,"abstain"));}
             super::pc_plan::route(root,&id,q,intent,confirmed)
         }
+        _ if confirmed.is_none() && model.is_none() => super::reason::respond(root,question,false),
         _=>Ok(reply("No tengo evidencia o una capacidad local suficiente para eso. Reformúlalo o explícame qué quieres lograr.",&id,"abstain")),
     }
 }
