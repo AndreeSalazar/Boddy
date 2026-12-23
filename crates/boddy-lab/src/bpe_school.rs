@@ -157,6 +157,63 @@ fn exam_rows() -> Vec<Row> {
     }
     ret
 }
+/// Independent paraphrases, never used to choose training duration.
+fn final_rows() -> Vec<Row> {
+    let mut out = Vec::new();
+    for r in lines(HELD) {
+        let kind = if r[0] == "es" {
+            "paragraph_es"
+        } else {
+            "paragraph_en"
+        };
+        let q = if r[0] == "es" {
+            format!("narra una escena larga de {} con {}", r[3], r[4])
+        } else {
+            format!("tell a short story in a {} with {}", r[3], r[4])
+        };
+        out.push(row(kind, &q, &canonical_paragraph(r[2])));
+    }
+    for (id, q) in [
+        ("hello-rust", "rust: show me a hello world program"),
+        ("hello-python", "programa un saludo en python"),
+        (
+            "function-rust",
+            "dame una función que duplique un entero en rust",
+        ),
+        ("loop-rust", "ejemplo for de uno a tres con rust"),
+        (
+            "checked-rust",
+            "how can I check integer addition overflow in rust",
+        ),
+        ("vector-rust", "rust example summing a vector"),
+        ("borrow-rust", "write a rust example borrowing a string"),
+        ("result-rust", "cómo manejo un error de parseo en rust"),
+        (
+            "function-python",
+            "python: define and call a function that doubles a number",
+        ),
+        ("loop-python", "escribe un for del uno al tres en python"),
+        (
+            "mean-python",
+            "python calcula la media aritmética de una lista",
+        ),
+        ("gcd-python", "calculate greatest common divisor in python"),
+        ("list-python", "muéstrame cómo sumar una lista en python"),
+    ] {
+        let l = code_school::LESSONS.iter().find(|l| l.id == id).unwrap();
+        out.push(row(
+            if l.lang == "rust" {
+                "code_rust"
+            } else {
+                "code_python"
+            },
+            q,
+            l.code,
+        ));
+    }
+    out
+}
+
 fn hash(b: &[u8]) -> String {
     format!("{:x}", Sha256::digest(b))
 }
@@ -329,7 +386,133 @@ pub fn inspect_tokenizer() -> Result<Value, String> {
     Ok(json!({"rows":data.len(),"merges":bpe.merges(),"evaluation":tokenizer_eval(&bpe)?}))
 }
 
+fn cuda_shape(c: LexConfig) -> boddy_cuda::lexical::Shape {
+    boddy_cuda::lexical::Shape {
+        vocab: c.vocab,
+        dim: c.dim,
+        context: c.context,
+        history: c.history,
+    }
+}
+fn max_error(a: &[f32], b: &[f32]) -> f32 {
+    a.iter()
+        .zip(b)
+        .map(|(a, b)| (a - b).abs())
+        .fold(0., f32::max)
+}
+fn parity_case(
+    root: &Path,
+    c: LexConfig,
+    samples: &[boddy_cuda::lexical::Sample],
+) -> Result<Value, String> {
+    let initial = lexical::initialize(c, 701).map_err(str::to_owned)?;
+    let mut cpu = initial.clone();
+    let mut g = vec![0.; cpu.len()];
+    let mut acc = g.clone();
+    let mut losses = Vec::new();
+    let start = Instant::now();
+    for s in samples {
+        losses.push(
+            lexical::loss_gradient(c, &cpu, &s.prompt, &s.history, s.target, &mut g)
+                .map_err(str::to_owned)?,
+        );
+        lexical::step(&mut cpu, &g, &mut acc, 0.07).map_err(str::to_owned)?;
+    }
+    let cpu_ms = start.elapsed().as_millis();
+    let gpu = boddy_cuda::lexical::train(root, cuda_shape(c), &initial, samples, 0.07, true)?;
+    let wg = max_error(&cpu, &gpu.weights);
+    let gg = max_error(&g, gpu.gradient.as_ref().ok_or("Falta gradiente GPU")?);
+    let ag = max_error(
+        &acc,
+        gpu.accumulator.as_ref().ok_or("Falta acumulador GPU")?,
+    );
+    let lg = max_error(&losses, &gpu.losses);
+    let passed = if samples.len() == 1 {
+        wg < 0.0005 && gg < 0.00002 && ag < 0.00002 && lg < 0.00002
+    } else {
+        wg < 0.01 && gg < 0.005 && ag < 0.01 && lg < 0.01
+    };
+    Ok(
+        json!({"parameters":c.parameters(),"steps":samples.len(),"gradient_max_abs":gg,"weights_max_abs":wg,"accumulator_max_abs":ag,"loss_max_abs":lg,"passed":passed,"cpu_ms":cpu_ms,"gpu_kernel_ms":gpu.kernel_ms,"gpu_total_ms":gpu.elapsed_ms,"sm":[gpu.sm.0,gpu.sm.1],"vram_mib":gpu.vram_mib,"allocated_mib":gpu.allocated_mib}),
+    )
+}
+pub fn cuda_parity(root: &Path) -> Result<Value, String> {
+    use boddy_cuda::lexical::Sample;
+    let small = LexConfig {
+        vocab: 23,
+        dim: 16,
+        context: 32,
+        history: 12,
+    };
+    let s = Sample {
+        prompt: vec![2, 3, 2, 5],
+        history: vec![7, 7, 2],
+        target: 11,
+    };
+    let many: Vec<_> = (0..32)
+        .map(|i| Sample {
+            prompt: vec![2, 3, i % 23, 5],
+            history: vec![7, i % 23, 2],
+            target: (i * 3) % 23,
+        })
+        .collect();
+    // Full shape and repeated/colliding token gradients test the actual million-weight matrix.
+    let full = LexConfig {
+        vocab: 1568,
+        dim: 128,
+        context: 256,
+        history: 128,
+    };
+    let big = Sample {
+        prompt: (0..70).map(|i| i % 17 + 4).collect(),
+        history: (0..90).map(|i| i % 29 + 4).collect(),
+        target: 1500,
+    };
+    let initial = lexical::initialize(small, 701).map_err(str::to_owned)?;
+    let one = boddy_cuda::lexical::train(root, cuda_shape(small), &initial, &many, 0.07, true)?;
+    let first =
+        boddy_cuda::lexical::train(root, cuda_shape(small), &initial, &many[..16], 0.07, true)?;
+    let resumed = boddy_cuda::lexical::train_resume(
+        root,
+        cuda_shape(small),
+        &first.weights,
+        &many[16..],
+        0.07,
+        true,
+        first.accumulator.as_deref(),
+    )?;
+    let split_w = max_error(&one.weights, &resumed.weights);
+    let split_a = max_error(
+        one.accumulator.as_deref().ok_or("acc")?,
+        resumed.accumulator.as_deref().ok_or("acc")?,
+    );
+    let split_l = max_error(&one.losses[16..], &resumed.losses);
+    let split_pass = split_w < 0.00001 && split_a < 0.00001 && split_l < 0.00001;
+    let cases = vec![
+        parity_case(root, small, &[s])?,
+        parity_case(root, small, &many)?,
+        parity_case(root, full, &[big])?,
+    ];
+    Ok(
+        json!({"passed":split_pass&&cases.iter().all(|c|c["passed"]==true),"resume_parity":{"passed":split_pass,"weights_max_abs":split_w,"accumulator_max_abs":split_a,"loss_max_abs":split_l},"cases":cases,"method":"CPU Rust gradiente analítico, GPU CUDA gradiente+AdaGrad, mismas muestras y pesos"}),
+    )
+}
+
 pub fn train(root: &Path, steps: u64) -> Result<Value, String> {
+    train_backend(root, steps, false, None)
+}
+pub fn train_cuda(root: &Path, steps: u64) -> Result<Value, String> {
+    train_backend(root, steps, true, None)
+}
+pub fn resume_cuda(root: &Path, parent: &str, steps: u64) -> Result<Value, String> {
+    train_backend(root, steps, true, Some(parent))
+}
+fn train_backend(
+    root: &Path,
+    steps: u64,
+    cuda: bool,
+    parent: Option<&str>,
+) -> Result<Value, String> {
     if !(1..=150000).contains(&steps) {
         return Err("Pasos 1..150000".into());
     }
@@ -359,20 +542,97 @@ pub fn train(root: &Path, steps: u64) -> Result<Value, String> {
     let mut g = vec![0.; w.len()];
     let mut acc = g.clone();
     let mut rng = Rng(63);
-    let before = loss(&e, &w, &valid)?;
-    let mut sampled = vec![false; train.len()];
-    for i in 0..steps {
-        let ri = (rng.next_u32() >> 8) as usize % train.len();
-        sampled[ri] = true;
-        let r = &train[ri];
-        let pos = (rng.next_u32() >> 8) as usize % r.a.len();
-        lexical::loss_gradient(c, &w, &r.p, &e.history(&r.a, pos), r.a[pos], &mut g)
-            .map_err(str::to_owned)?;
-        lexical::step(&mut w, &g, &mut acc, 0.07).map_err(str::to_owned)?;
-        if i % 4000 == 3999 && w.iter().any(|a| !a.is_finite()) {
-            return Err("Pesos no finitos".into());
+    let mut previous_steps = 0u64;
+    let mut optimizer: Option<Vec<f32>> = None;
+    if let Some(id) = parent {
+        // Evaluate and hash-check weights, tokenizer, labels and curriculum first.
+        let _ = evaluate_model(root, id)?;
+        let m: Value = serde_json::from_slice(&read_checkpoint(root, id, "checkpoint.json", 4096)?)
+            .map_err(|e| e.to_string())?;
+        previous_steps = m["total_steps"].as_u64().ok_or("Faltan pasos acumulados")?;
+        if previous_steps == 0
+            || previous_steps > 1_500_000 - steps
+            || m["optimizer"] != "adagrad-fp32-v1"
+            || m["sampler"] != "lcg63-hi24"
+            || m["merges_sha256"]
+                != hash(&serde_json::to_vec(e.bpe.merges()).map_err(|e| e.to_string())?)
+        {
+            return Err("Checkpoint de continuación incompatible".into());
+        }
+        let weights = read_checkpoint(root, id, "weights.f32le", c.parameters() * 4)?;
+        let a = read_checkpoint(root, id, "optimizer.f32le", c.parameters() * 4)?;
+        if a.len() != c.parameters() * 4
+            || m["optimizer_sha256"] != hash(&a)
+            || weights.len() != c.parameters() * 4
+            || m["weights_sha256"] != hash(&weights)
+        {
+            return Err("Estado del optimizador corrupto".into());
+        }
+        let restored: Vec<_> = a
+            .chunks_exact(4)
+            .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
+            .collect();
+        if restored.iter().any(|x| !x.is_finite() || *x < 0.) {
+            return Err("Acumulador inválido".into());
+        }
+        w = weights
+            .chunks_exact(4)
+            .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
+            .collect();
+        optimizer = Some(restored);
+        // Same sample stream as a single uninterrupted training run.
+        for _ in 0..previous_steps {
+            rng.next_u32();
+            rng.next_u32();
         }
     }
+    let before = loss(&e, &w, &valid)?;
+    let mut sampled = vec![false; train.len()];
+    let gpu_info = if cuda {
+        let parity = cuda_parity(root)?;
+        if parity["passed"] != true {
+            return Err(format!("Paridad CUDA no aprobada: {parity}"));
+        }
+        let mut schedule = Vec::with_capacity(steps as usize);
+        for _ in 0..steps {
+            let ri = (rng.next_u32() >> 8) as usize % train.len();
+            sampled[ri] = true;
+            let r = &train[ri];
+            let pos = (rng.next_u32() >> 8) as usize % r.a.len();
+            schedule.push(boddy_cuda::lexical::Sample {
+                prompt: r.p.clone(),
+                history: e.history(&r.a, pos),
+                target: r.a[pos],
+            });
+        }
+        let gpu = boddy_cuda::lexical::train_resume(
+            root,
+            cuda_shape(c),
+            &w,
+            &schedule,
+            0.07,
+            true,
+            optimizer.as_deref(),
+        )?;
+        optimizer = Some(gpu.accumulator.ok_or("CUDA no conservó el optimizador")?);
+        w = gpu.weights;
+        json!({"sm":[gpu.sm.0,gpu.sm.1],"vram_mib":gpu.vram_mib,"allocated_mib":gpu.allocated_mib,"kernel_ms":gpu.kernel_ms,"total_ms":gpu.elapsed_ms,
+            "first_loss":gpu.losses.first(),"last_loss":gpu.losses.last(),"parity":parity})
+    } else {
+        for i in 0..steps {
+            let ri = (rng.next_u32() >> 8) as usize % train.len();
+            sampled[ri] = true;
+            let r = &train[ri];
+            let pos = (rng.next_u32() >> 8) as usize % r.a.len();
+            lexical::loss_gradient(c, &w, &r.p, &e.history(&r.a, pos), r.a[pos], &mut g)
+                .map_err(str::to_owned)?;
+            lexical::step(&mut w, &g, &mut acc, 0.07).map_err(str::to_owned)?;
+            if i % 4000 == 3999 && w.iter().any(|a| !a.is_finite()) {
+                return Err("Pesos no finitos".into());
+            }
+        }
+        Value::Null
+    };
     let after = loss(&e, &w, &valid)?;
     let exam = eval(&e, &w, &held)?;
     let id = format!(
@@ -396,8 +656,13 @@ pub fn train(root: &Path, steps: u64) -> Result<Value, String> {
             .collect::<Vec<_>>(),
     )
     .map_err(|err| err.to_string())?;
-    let meta = json!({"schema":1,"architecture":"dual-attention-bpe-v1","parameters":c.parameters(),"vocab":c.vocab,"context":CONTEXT,"history":HISTORY,"dim":DIM,"weights_sha256":hash(&weights),"merges_sha256":hash(&merges),"labels_sha256":hash(&labels),"training_sha256":hash(&corpus_bytes)});
+    let optimizer_bytes =
+        optimizer.map(|a| a.iter().flat_map(|x| x.to_le_bytes()).collect::<Vec<_>>());
+    let meta = json!({"schema":1,"total_steps":previous_steps+steps,"parent":parent,"optimizer":if cuda{"adagrad-fp32-v1"}else{"none"},"sampler":"lcg63-hi24","optimizer_sha256":optimizer_bytes.as_ref().map(|a|hash(a)),"architecture":"dual-attention-bpe-v1","parameters":c.parameters(),"vocab":c.vocab,"context":CONTEXT,"history":HISTORY,"dim":DIM,"weights_sha256":hash(&weights),"merges_sha256":hash(&merges),"labels_sha256":hash(&labels),"training_sha256":hash(&corpus_bytes)});
     write_new(&dir.join("weights.f32le"), &weights)?;
+    if let Some(a) = optimizer_bytes {
+        write_new(&dir.join("optimizer.f32le"), &a)?;
+    }
     write_new(&dir.join("merges.json"), &merges)?;
     write_new(&dir.join("labels.json"), &labels)?;
     write_new(
@@ -412,7 +677,7 @@ pub fn train(root: &Path, steps: u64) -> Result<Value, String> {
     if stored_bytes != weights || restored != e.bpe {
         return Err("Checkpoint no reversible".into());
     }
-    let report = json!({"id":id,"parameters":c.parameters(),"vocab":c.vocab,"rows":rows.len(),"sampled_rows":sampled.iter().filter(|x|**x).count(),"steps":steps,"loss":{"before":before,"after":after},"tokenizer":tokenizer_report,"exam":exam,"checkpoint_hashes":meta,"checkpoint_roundtrip":true,"elapsed_ms":started.elapsed().as_millis(),"experimental_only":true,"llm_calls":0});
+    let report = json!({"id":id,"parameters":c.parameters(),"vocab":c.vocab,"rows":rows.len(),"sampled_rows":sampled.iter().filter(|x|**x).count(),"steps":steps,"total_steps":previous_steps+steps,"parent":parent,"loss":{"before":before,"after":after},"tokenizer":tokenizer_report,"exam":exam,"checkpoint_hashes":meta,"checkpoint_roundtrip":true,"elapsed_ms":started.elapsed().as_millis(),"experimental_only":true,"llm_calls":0,"backend":if cuda {"CUDA"}else{"CPU Rust"},"gpu":gpu_info});
     write_new(
         &dir.join("metrics.json"),
         &serde_json::to_vec_pretty(&report).map_err(|err| err.to_string())?,
@@ -441,6 +706,12 @@ fn read_checkpoint(root: &Path, id: &str, name: &str, max: usize) -> Result<Vec<
     Ok(out)
 }
 pub fn evaluate_model(root: &Path, id: &str) -> Result<Value, String> {
+    evaluate_rows(root, id, &exam_rows())
+}
+pub fn evaluate_final(root: &Path, id: &str) -> Result<Value, String> {
+    evaluate_rows(root, id, &final_rows())
+}
+fn evaluate_rows(root: &Path, id: &str, held: &[Row]) -> Result<Value, String> {
     let meta: Value = serde_json::from_slice(&read_checkpoint(root, id, "checkpoint.json", 4096)?)
         .map_err(|e| e.to_string())?;
     let merge_bytes = read_checkpoint(root, id, "merges.json", 128 * 1024)?;
@@ -482,7 +753,7 @@ pub fn evaluate_model(root: &Path, id: &str) -> Result<Value, String> {
         return Err("Pesos BPE no finitos".into());
     }
     Ok(
-        json!({"id":id,"parameters":c.parameters(),"exam":eval(&e,&w,&exam_rows())?,"tokenizer":tokenizer_eval(&e.bpe)?}),
+        json!({"id":id,"parameters":c.parameters(),"exam":eval(&e,&w,held)?,"tokenizer":tokenizer_eval(&e.bpe)?}),
     )
 }
 
@@ -496,5 +767,11 @@ mod tests {
         let known: BTreeSet<_> = data.iter().map(|r| (&r.kind, &r.q)).collect();
         assert!(held.iter().all(|r| !known.contains(&(&r.kind, &r.q))));
         assert_eq!(held.len(), 25);
+        let dev: BTreeSet<_> = held.iter().map(|r| (&r.kind, &r.q)).collect();
+        let final_set = final_rows();
+        assert_eq!(final_set.len(), 25);
+        assert!(final_set
+            .iter()
+            .all(|r| !known.contains(&(&r.kind, &r.q)) && !dev.contains(&(&r.kind, &r.q))));
     }
 }

@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "accumulator_max_abs": 1.4901161193847656E-08,
+      "allocated_mib": 0,
+      "cpu_ms": 0,
+      "gpu_kernel_ms": 0.08499199897050858,
+      "gpu_total_ms": 145,
+      "gradient_max_abs": 2.9802322387695312E-08,
+      "loss_max_abs": 2.384185791015625E-07,
+      "parameters": 2375,
+      "passed": true,
+      "sm": [
+        8,
+        6
+      ],
+      "steps": 1,
+      "vram_mib": 12287,
+      "weights_max_abs": 1.4901161193847656E-07
+    },
+    {
+      "accumulator_max_abs": 7.152557373046875E-07,
+      "allocated_mib": 0,
+      "cpu_ms": 0,
+      "gpu_kernel_ms": 0.7915520071983337,
+      "gpu_total_ms": 123,
+      "gradient_max_abs": 2.384185791015625E-07,
+      "loss_max_abs": 2.384185791015625E-07,
+      "parameters": 2375,
+      "passed": true,
+      "sm": [
+        8,
+        6
+      ],
+      "steps": 32,
+      "vram_mib": 12287,
+      "weights_max_abs": 2.886354923248291E-05
+    },
+    {
+      "accumulator_max_abs": 5.21540641784668E-08,
+      "allocated_mib": 11,
+      "cpu_ms": 2,
+      "gpu_kernel_ms": 0.1085439994931221,
+      "gpu_total_ms": 123,
+      "gradient_max_abs": 8.940696716308594E-08,
+      "loss_max_abs": 4.76837158203125E-07,
+      "parameters": 1037856,
+      "passed": true,
+      "sm": [
+        8,
+        6
+      ],
+      "steps": 1,
+      "vram_mib": 12287,
+      "weights_max_abs": 2.3096799850463867E-07
+    }
+  ],
+  "method": "CPU Rust gradiente analítico, GPU CUDA gradiente+AdaGrad, mismas muestras y pesos",
+  "passed": true
+}

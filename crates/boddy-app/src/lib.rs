@@ -175,8 +175,24 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{}",boddy_lab::bpe_school::inspect_tokenizer()?);
             Ok(())
         }
+        [command, id] if command == "bpe-examen-final" => {
+            println!("{}",boddy_lab::bpe_school::evaluate_final(root(),id)?);
+            Ok(())
+        }
         [command, id] if command == "bpe-examen" => {
             println!("{}",boddy_lab::bpe_school::evaluate_model(root(),id)?);
+            Ok(())
+        }
+        [command] if command == "cuda-lenguaje-paridad" => {
+            println!("{}",boddy_lab::bpe_school::cuda_parity(root())?);
+            Ok(())
+        }
+        [command, parent, steps] if command == "bpe-continuar-cuda" => {
+            println!("{}",boddy_lab::bpe_school::resume_cuda(root(),parent,steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            Ok(())
+        }
+        [command, steps] if command == "bpe-entrenar-cuda" => {
+            println!("{}",boddy_lab::bpe_school::train_cuda(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
             Ok(())
         }
         [command, steps] if command == "bpe-entrenar" => {

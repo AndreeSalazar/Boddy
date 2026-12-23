@@ -1,0 +1,376 @@
+{
+  "backend": "CUDA",
+  "checkpoint_hashes": {
+    "architecture": "dual-attention-bpe-v1",
+    "context": 256,
+    "dim": 128,
+    "history": 128,
+    "labels_sha256": "2139a1e046f98345c9579801508d604f4290be85592af6ba442eb6a059c82c06",
+    "merges_sha256": "aa207420fcecf1c9a9b6e1f8310b47137ba5e0c2b3a987942a2ca9507c0f52d6",
+    "parameters": 1037856,
+    "schema": 1,
+    "training_sha256": "3bfcc8d37f12c43199c71cc6f4effedd330104165764f9855f0f48f4f0f3520f",
+    "vocab": 1568,
+    "weights_sha256": "08ebbb6f8f08b48d34920355af8f11a9c9963f5461c0d775dba6159eb1388712"
+  },
+  "checkpoint_roundtrip": true,
+  "elapsed_ms": 14597,
+  "exam": {
+    "code_exact": 6,
+    "exact": 10,
+    "items": [
+      {
+        "ended": true,
+        "exact": true,
+        "kind": "paragraph_es",
+        "question": "escribe un párrafo con museo y sombras",
+        "target": "Al amanecer, Lía entra en el museo. Allí descubre que las sombras muestran recuerdos que Lía nunca vivió. En vez de huir, decide seguir la sombra más pequeña para investigar el misterio.",
+        "text": "Al amanecer, Lía entra en el museo. Allí descubre que las sombras muestran recuerdos que Lía nunca vivió. En vez de huir, decide seguir la sombra más pequeña para investigar el misterio.",
+        "tokens": 68
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "paragraph_en",
+        "question": "write a paragraph with museum and shadows",
+        "target": "At dawn, Lia enters the museum. There she discovers that the shadows show memories that Lia never lived. Instead of running away, she decides to follow the smallest shadow to investigate the mystery.",
+        "text": "At dawn, Lia enters the lighthouse. There she discovers that the shadows show memories that Lia never lived. Instead of running away, she decides to follow the smallest shadow to investigate the mystery.",
+        "tokens": 70
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "kind": "paragraph_es",
+        "question": "escribe un párrafo con estación y radio",
+        "target": "Al amanecer, Lía entra en la estación. Allí descubre que una radio anuncia un mensaje del día siguiente. En vez de huir, decide anotar la hora del mensaje para investigar el misterio.",
+        "text": "Al amanecer, Lía entra en la estación. Allí descubre que una radio anuncia un mensaje del día siguiente. En vez de huir, decide anotar la hora del mensaje para investigar el misterio.",
+        "tokens": 68
+      },
+      {
+        "ended": false,
+        "exact": false,
+        "kind": "paragraph_en",
+        "question": "write a paragraph with station and radio",
+        "target": "At dawn, Lia enters the station. There she discovers that a radio broadcasts a message from the next day. Instead of running away, she decides to write down the time of the message to investigate the mystery.",
+        "text": "At dawn, Lia enters the lighthouse. There she discovers that a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a radio broadcasts a ",
+        "tokens": 192
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "paragraph_es",
+        "question": "escribe un párrafo con biblioteca y puertas",
+        "target": "Al amanecer, Lía entra en la biblioteca. Allí descubre que las puertas cambian de destino cada vez que Lía respira. En vez de huir, decide marcar la puerta con tiza para investigar el misterio.",
+        "text": "Al amanecer, Lía entra en la estación. Allí descubre que las puertas cambian de destino cada vez que Lía respira. En vez de huir, decide marcar la puerta con tiza para investigar el misterio.",
+        "tokens": 72
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "paragraph_en",
+        "question": "write a paragraph with library and doors",
+        "target": "At dawn, Lia enters the library. There she discovers that the doors change destinations whenever Lia breathes. Instead of running away, she decides to mark the door with chalk to investigate the mystery.",
+        "text": "At dawn, Lia enters the lighthouse. There she discovers that the doors change destinations whenever Lia breathes. Instead of running away, she decides to mark the door with chalk to investigate the mystery.",
+        "tokens": 70
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "kind": "paragraph_es",
+        "question": "escribe un párrafo con jardín y relojes",
+        "target": "Al amanecer, Lía entra en el jardín. Allí descubre que los relojes borran un minuto cada vez que suena una campana. En vez de huir, decide escuchar en silencio la próxima campanada para investigar el misterio.",
+        "text": "Al amanecer, Lía entra en el jardín. Allí descubre que los relojes borran un minuto cada vez que suena una campana. En vez de huir, decide escuchar en silencio la próxima campanada para investigar el misterio.",
+        "tokens": 76
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "paragraph_en",
+        "question": "write a paragraph with garden and clocks",
+        "target": "At dawn, Lia enters the garden. There she discovers that the clocks erase a minute whenever a bell rings. Instead of running away, she decides to listen quietly for the next bell to investigate the mystery.",
+        "text": "At dawn, Lia enters the lighthouse. There she discovers that the clocks erase a minute whenever a bell rings. Instead of running away, she decides to listen quietly for the next bell to investigate the mystery.",
+        "tokens": 76
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "paragraph_es",
+        "question": "escribe un párrafo con faro y espejos",
+        "target": "Al amanecer, Lía entra en el faro. Allí descubre que los espejos reflejan personas que todavía no llegaron. En vez de huir, decide mirar el reflejo sin tocar el cristal para investigar el misterio.",
+        "text": "Al amanecer, Lía entra en el faro. Allí descubre que los espejos reflejan personas que todavía no llegaron. En vez de huir, decide mirar el reflejo sin tocar el reflejo sin tocar el reflejo sin tocar el reflejo sin tocar el reflejo sin tocar el reflejo sin tocar el reflejo sin tocar el reflejo sin tocar el reflejo sin tocar el reflejo sin  para investigar el reflejo el misterio.",
+        "tokens": 143
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "paragraph_en",
+        "question": "write a paragraph with lighthouse and mirrors",
+        "target": "At dawn, Lia enters the lighthouse. There she discovers that the mirrors reflect people who have not arrived yet. Instead of running away, she decides to watch the reflection without touching the glass to investigate the mystery.",
+        "text": "At dawn, Lia enters the market. There she discovers that the mirrors reflect people who have not arrived yet. Instead of running away, she decides to watch the reflection without touching the glass to investigate the mystery.",
+        "tokens": 78
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "kind": "paragraph_es",
+        "question": "escribe un párrafo con mercado y mapas",
+        "target": "Al amanecer, Lía entra en el mercado. Allí descubre que los mapas trazan caminos hasta lugares desaparecidos. En vez de huir, decide guardar una copia del mapa para investigar el misterio.",
+        "text": "Al amanecer, Lía entra en el mercado. Allí descubre que los mapas trazan caminos hasta lugares desaparecidos. En vez de huir, decide guardar una copia del mapa para investigar el misterio.",
+        "tokens": 66
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "paragraph_en",
+        "question": "write a paragraph with market and maps",
+        "target": "At dawn, Lia enters the market. There she discovers that the maps trace paths to places that have disappeared. Instead of running away, she decides to keep a copy of the map to investigate the mystery.",
+        "text": "At dawn, Lia enters the library. There she discovers that the maps trace paths to places that have disappeared. Instead of running away, she decides to keep a copy of the map to investigate the mystery.",
+        "tokens": 76
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "kind": "code_rust",
+        "question": "¿cómo codifico un hola en rust?",
+        "target": "fn main() {\n    println!(\"Hola mundo\");\n}\n",
+        "text": "fn main() {\n    println!(\"Hola mundo\");\n}\n",
+        "tokens": 16
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "code_python",
+        "question": "how do i print hello world in python?",
+        "target": "print('Hola mundo')\n",
+        "text": "from statistics import mean\n\ndatos = [10, 20, 30]\nprint(mean(datos))\n",
+        "tokens": 29
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "kind": "code_rust",
+        "question": "cómo defino una función rust",
+        "target": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(21));\n}\n",
+        "text": "fn doble(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", doble(21));\n}\n",
+        "tokens": 43
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "code_rust",
+        "question": "write a loop in rust",
+        "target": "fn main() {\n    for i in 1..=3 {\n        println!(\"{i}\");\n    }\n}\n",
+        "text": "fn main() {\n    for i in 1..=3 {\n        println!(\"{i}\");\n    }\n}\n}\n}\n}\n",
+        "tokens": 34
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "code_rust",
+        "question": "rust sumar sin overflow",
+        "target": "fn suma(a: i32, b: i32) -> Option<i32> {\n    a.checked_add(b)\n}\nfn main() {\n    println!(\"{:?}\", suma(20, 22));\n    println!(\"{:?}\", suma(i32::MAX, 1));\n}\n",
+        "text": "fn main() {\n    println!(\"Hola mundo\");\n}\n",
+        "tokens": 16
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "kind": "code_rust",
+        "question": "muéstrame un vector en rust",
+        "target": "fn main() {\n    let datos = vec![1, 2, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "text": "fn main() {\n    let datos = vec![1, 2, 3];\n    let total: i32 = datos.iter().sum();\n    println!(\"{total}\");\n}\n",
+        "tokens": 48
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "code_rust",
+        "question": "cómo paso una referencia en rust",
+        "target": "fn longitud(s: &str) -> usize {\n    s.len()\n}\nfn main() {\n    let texto = String::from(\"Rust\");\n    println!(\"{}\", longitud(&texto));\n    println!(\"{texto}\");\n}\n",
+        "text": "fn main() {\n    println!(\"Hola mundo\");\n}\n",
+        "tokens": 16
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "code_rust",
+        "question": "handle errors with result in rust",
+        "target": "fn numero(s: &str) -> Result<i32, std::num::ParseIntError> {\n    s.parse()\n}\nfn main() {\n    match numero(\"42\") {\n        Ok(n) => println!(\"{n}\"),\n        Err(_) => println!(\"Error\"),\n    }\n    println!(\"{}\", numero(\"abc\").is_err());\n}\n",
+        "text": "fn main() {\n    println!(\"Hola mundo\");\n}\n",
+        "tokens": 16
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "kind": "code_python",
+        "question": "cómo programo una función en python",
+        "target": "def doble(n):\n    return n * 2\n\nprint(doble(21))\n",
+        "text": "def doble(n):\n    return n * 2\n\nprint(doble(21))\n",
+        "tokens": 22
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "code_python",
+        "question": "how do i use a loop in python",
+        "target": "for i in range(1, 4):\n    print(i)\n",
+        "text": "from math import gcd\n\nprint(gcd(18, 12))\n",
+        "tokens": 18
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "kind": "code_python",
+        "question": "how do I calculate average in python",
+        "target": "from statistics import mean\n\ndatos = [10, 20, 30]\nprint(mean(datos))\n",
+        "text": "from statistics import mean\n\ndatos = [10, 20, 30]\nprint(mean(datos))\n",
+        "tokens": 29
+      },
+      {
+        "ended": true,
+        "exact": false,
+        "kind": "code_python",
+        "question": "python máximo común divisor ejemplo",
+        "target": "from math import gcd\n\nprint(gcd(18, 12))\n",
+        "text": "print('Hola mundo')\n",
+        "tokens": 7
+      },
+      {
+        "ended": true,
+        "exact": true,
+        "kind": "code_python",
+        "question": "python sum a list example",
+        "target": "datos = [1, 2, 3]\nprint(sum(datos))\n",
+        "text": "datos = [1, 2, 3]\nprint(sum(datos))\n",
+        "tokens": 21
+      }
+    ],
+    "paragraph_exact": 4,
+    "total": 25
+  },
+  "experimental_only": true,
+  "gpu": {
+    "allocated_mib": 160,
+    "first_loss": 7.084677219390869,
+    "kernel_ms": 11960.3466796875,
+    "last_loss": 0.45312249660491943,
+    "parity": {
+      "cases": [
+        {
+          "accumulator_max_abs": 1.4901161193847656E-08,
+          "allocated_mib": 0,
+          "cpu_ms": 0,
+          "gpu_kernel_ms": 0.05222399905323982,
+          "gpu_total_ms": 144,
+          "gradient_max_abs": 2.9802322387695312E-08,
+          "loss_max_abs": 2.384185791015625E-07,
+          "parameters": 2375,
+          "passed": true,
+          "sm": [
+            8,
+            6
+          ],
+          "steps": 1,
+          "vram_mib": 12287,
+          "weights_max_abs": 1.341104507446289E-07
+        },
+        {
+          "accumulator_max_abs": 5.960464477539062E-07,
+          "allocated_mib": 0,
+          "cpu_ms": 0,
+          "gpu_kernel_ms": 0.7731199860572815,
+          "gpu_total_ms": 123,
+          "gradient_max_abs": 3.5762786865234375E-07,
+          "loss_max_abs": 2.384185791015625E-07,
+          "parameters": 2375,
+          "passed": true,
+          "sm": [
+            8,
+            6
+          ],
+          "steps": 32,
+          "vram_mib": 12287,
+          "weights_max_abs": 4.3585896492004395E-06
+        },
+        {
+          "accumulator_max_abs": 5.21540641784668E-08,
+          "allocated_mib": 11,
+          "cpu_ms": 2,
+          "gpu_kernel_ms": 0.1085439994931221,
+          "gpu_total_ms": 143,
+          "gradient_max_abs": 8.940696716308594E-08,
+          "loss_max_abs": 4.76837158203125E-07,
+          "parameters": 1037856,
+          "passed": true,
+          "sm": [
+            8,
+            6
+          ],
+          "steps": 1,
+          "vram_mib": 12287,
+          "weights_max_abs": 1.6391277313232422E-07
+        }
+      ],
+      "method": "CPU Rust gradiente analítico, GPU CUDA gradiente+AdaGrad, mismas muestras y pesos",
+      "passed": true
+    },
+    "sm": [
+      8,
+      6
+    ],
+    "total_ms": 12222,
+    "vram_mib": 12287
+  },
+  "id": "bpe-1798037206124197000",
+  "llm_calls": 0,
+  "loss": {
+    "after": 0.10686527192592621,
+    "before": 7.353328704833984
+  },
+  "parameters": 1037856,
+  "rows": 491,
+  "sampled_rows": 491,
+  "steps": 150000,
+  "tokenizer": {
+    "all_roundtrip": true,
+    "items": [
+      {
+        "bytes": 49,
+        "kind": "es",
+        "roundtrip": true,
+        "source": "¿Cómo codifico un saludo en Rust? ¡Hola, Eddi!",
+        "tokens": 29
+      },
+      {
+        "bytes": 52,
+        "kind": "en",
+        "roundtrip": true,
+        "source": "Write a paragraph about a gardener and a lighthouse.",
+        "tokens": 21
+      },
+      {
+        "bytes": 50,
+        "kind": "rust",
+        "roundtrip": true,
+        "source": "fn main() {\n    println!(\"¡Hola, Lía! 🦀\");\n}\n",
+        "tokens": 24
+      },
+      {
+        "bytes": 47,
+        "kind": "python",
+        "roundtrip": true,
+        "source": "def cubo(n):\n    return n ** 3\n\nprint(cubo(7))\n",
+        "tokens": 25
+      },
+      {
+        "bytes": 24,
+        "kind": "utf8",
+        "roundtrip": true,
+        "source": "漢字 — café 🐈\r\n\t",
+        "tokens": 22
+      }
+    ],
+    "vocab": 1536
+  },
+  "vocab": 1568
+}

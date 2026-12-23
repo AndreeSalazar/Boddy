@@ -97,6 +97,83 @@ pub fn answer(q: &str) -> Option<Value> {
         json!({"status":"reply","content":format!("{}\n\n{}\n{}\n{}",if english{"Example:"}else{"Ejemplo:"},l.code,if english{l.en}else{l.es},if english{format!("Expected output:\n{}",l.stdout)}else{format!("Salida esperada:\n{}",l.stdout)}),"model":"boddy-code-school-v1","intent":"programming_lesson","lesson":l.id,"source":l.code,"expected_stdout":l.stdout,"executed":false,"free_form_model_generation":false}),
     )
 }
+/// Answer questions about current competence using the retained exam instead of claiming mastery.
+pub fn competence(root: &Path, q: &str) -> Option<Value> {
+    let lang = match (term(q, "rust"), term(q, "python")) {
+        (true, false) => "rust",
+        (false, true) => "python",
+        _ => return None,
+    };
+    if ![
+        "que tan bueno",
+        "que tan buena",
+        "nivel",
+        "dominas",
+        "dominio",
+        "experto",
+        "expert",
+        "skill level",
+        "how good",
+        "how well",
+        "proficient",
+    ]
+    .iter()
+    .any(|t| term(q, t))
+    {
+        return None;
+    }
+    let en = [
+        "how good",
+        "how well",
+        "skill level",
+        "expert",
+        "proficient",
+    ]
+    .iter()
+    .any(|t| term(q, t));
+    let total = LESSONS.iter().filter(|l| l.lang == lang).count();
+    let rel = Path::new("evals/code-school-v1.json");
+    let passed = (|| -> Result<usize, String> {
+        use std::io::Read;
+        boddy_reader::plain_path(root, rel)?;
+        let mut bytes = Vec::new();
+        fs::File::open(root.join(rel))
+            .map_err(|e| e.to_string())?
+            .take(65537)
+            .read_to_end(&mut bytes)
+            .map_err(|e| e.to_string())?;
+        if bytes.len() > 65536 {
+            return Err("Informe demasiado grande".into());
+        }
+        let report: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
+        let items = report["items"].as_array().ok_or("Informe sin pruebas")?;
+        Ok(LESSONS
+            .iter()
+            .filter(|l| {
+                l.lang == lang
+                    && items.iter().any(|i| {
+                        i["id"] == l.id
+                            && i["language"] == l.lang
+                            && i["source"] == l.code
+                            && i["expected"] == l.stdout
+                            && i["actual"] == l.stdout
+                            && i["passed"] == true
+                    })
+            })
+            .count())
+    })()
+    .ok();
+    let text=match (en,passed){
+    (false,Some(n))=>format!("Mi nivel de {lang} todavía es principiante operativo. Mi escuela verificó {n}/{total} lecciones con programas y salidas esperadas. No he superado una evaluación de experto; puedo practicar problemas nuevos y consultar documentación oficial."),
+    (true,Some(n))=>format!("My {lang} level is still practical beginner. My school verified {n}/{total} exercises by running programs and checking outputs. I have not passed an expert assessment; I can practice new problems and consult official documentation."),
+    (false,None)=>format!("Mi nivel de {lang} todavía es principiante y no tengo disponible el informe del examen. No debo afirmar que ya soy experto."),
+    (true,None)=>format!("My {lang} level is still beginner and the exam report is unavailable. I cannot claim expert mastery."),
+ };
+    Some(
+        json!({"status":"reply","content":text,"model":"boddy-code-school-v1","intent":"competence","language":lang,"verified_lessons":passed,"catalog_lessons":total,"executed":false,"free_form_model_generation":false}),
+    )
+}
+
 pub fn exam(root: &Path) -> Result<Value, String> {
     let id = format!(
         "code-exam-{}",
