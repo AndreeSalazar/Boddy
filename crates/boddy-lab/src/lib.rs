@@ -30,6 +30,7 @@ pub mod pc_curriculum;
 pub mod position_student;
 pub mod program_composer;
 pub mod repair;
+pub mod web_ingest;
 const CONTROL: &str = include_str!("../../../training/evals/tiny-language-v1.txt");
 
 fn encode(text: &str) -> Result<Vec<u32>, String> {

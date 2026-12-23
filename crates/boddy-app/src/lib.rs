@@ -191,6 +191,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             Ok(())
         }
+        [command] if command == "corpus-web-inspect" => {
+            println!("{}", boddy_lab::web_ingest::inspect(root())?);
+            Ok(())
+        }
         [command] if command == "moe-cuda" => {
             let r = boddy_lab::moe_cuda::verify(root())?;
             println!("{}", r);

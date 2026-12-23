@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "smol-smoltalk-en",
+      "repo": "HuggingFaceTB/smol-smoltalk",
+      "revision": "f73fe857d519ff6ac5af2ea67c4d3834da7b8bcc",
+      "license": "apache-2.0",
+      "lang": "en",
+      "column": "messages"
+    },
+    {
+      "id": "oasst2-es",
+      "repo": "bertin-project/oasst2_es_instruct_hf",
+      "revision": "f7a09051189c7974b9d04b907584746f2951faf2",
+      "license": "apache-2.0",
+      "lang": "es",
+      "column": "instruction"
+    }
+  ]
+}
