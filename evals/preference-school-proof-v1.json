@@ -1,0 +1,10 @@
+{
+  "verified_programs": 432,
+  "parallel_workers": 12,
+  "max_concurrent": 12,
+  "seconds": 11.029142300001695,
+  "train_pairs": 288,
+  "held_pairs": 48,
+  "fresh_programs": 16,
+  "scope": "only authored fixtures; no model code executed"
+}

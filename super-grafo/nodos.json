@@ -285,6 +285,14 @@
       "layer": 0
     },
     {
+      "id": "preference-school-v1",
+      "path": "python/boddy_lab/evaluation/preference_school.py",
+      "purpose": "Doce trabajadores verifican programas propios y preparan preferencias; CUDA ajusta adaptador experimental",
+      "status": "partial",
+      "dependencies": ["heavy-student-lab-v1"],
+      "layer": 3
+    },
+    {
       "id": "heavy-student-lab-v1",
       "path": "python/boddy_lab/evaluation/heavy_student.py",
       "purpose": "Adaptador LoRA 18,46M sobre Qwen 1,5B, laboratorio CUDA y examen reservado",

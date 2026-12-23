@@ -1,0 +1,289 @@
+{
+  "rows": 16,
+  "strict": 6,
+  "correct": 6,
+  "by_lang": {
+    "rust": {
+      "correct": 2,
+      "total": 8
+    },
+    "python": {
+      "correct": 4,
+      "total": 8
+    }
+  },
+  "items": [
+    {
+      "group": "fresh-rust-0",
+      "lang": "rust",
+      "expected": "30",
+      "output": "18",
+      "strict": false,
+      "correct": false,
+      "seconds": 6.036432899996726,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 106,
+        "total_tokens": 109,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "group": "fresh-rust-1",
+      "lang": "rust",
+      "expected": "42",
+      "output": "42",
+      "strict": true,
+      "correct": true,
+      "seconds": 0.21012830000108806,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 92,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-rust-2",
+      "lang": "rust",
+      "expected": "13",
+      "output": "12",
+      "strict": false,
+      "correct": false,
+      "seconds": 0.24058379999769386,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 104,
+        "total_tokens": 107,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-rust-3",
+      "lang": "rust",
+      "expected": "12",
+      "output": "12",
+      "strict": true,
+      "correct": true,
+      "seconds": 0.20241790000000037,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 99,
+        "total_tokens": 102,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-rust-4",
+      "lang": "rust",
+      "expected": "7 5",
+      "output": "10 6",
+      "strict": false,
+      "correct": false,
+      "seconds": 0.2445856999984244,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 92,
+        "total_tokens": 97,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-rust-5",
+      "lang": "rust",
+      "expected": "None",
+      "output": "Some",
+      "strict": false,
+      "correct": false,
+      "seconds": 0.18335039999874425,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 88,
+        "total_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-rust-6",
+      "lang": "rust",
+      "expected": "22",
+      "output": "x",
+      "strict": false,
+      "correct": false,
+      "seconds": 0.1670501000007789,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 93,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-rust-7",
+      "lang": "rust",
+      "expected": "ERROR",
+      "output": "index out of bounds: the length is 2",
+      "strict": false,
+      "correct": false,
+      "seconds": 0.35163920000195503,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 82,
+        "total_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-python-8",
+      "lang": "python",
+      "expected": "5 20",
+      "output": "5 23",
+      "strict": false,
+      "correct": false,
+      "seconds": 0.2998888000001898,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 87,
+        "total_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-python-9",
+      "lang": "python",
+      "expected": "7 1",
+      "output": "7 1",
+      "strict": true,
+      "correct": true,
+      "seconds": 0.20736570000008214,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 88,
+        "total_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-python-10",
+      "lang": "python",
+      "expected": "[9, 5, 1]",
+      "output": "[1, 7]",
+      "strict": false,
+      "correct": false,
+      "seconds": 0.2803946000021824,
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 79,
+        "total_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-python-11",
+      "lang": "python",
+      "expected": "32",
+      "output": "32",
+      "strict": true,
+      "correct": true,
+      "seconds": 0.19775750000189873,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-python-12",
+      "lang": "python",
+      "expected": "[2, 4] [2, 4, 6]",
+      "output": "[2, 4] [2, 4, 6]",
+      "strict": true,
+      "correct": true,
+      "seconds": 0.4617413000014494,
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 81,
+        "total_tokens": 97,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-python-13",
+      "lang": "python",
+      "expected": "7 5",
+      "output": "7 6",
+      "strict": false,
+      "correct": false,
+      "seconds": 0.22872799999822746,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 81,
+        "total_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-python-14",
+      "lang": "python",
+      "expected": "180",
+      "output": "45",
+      "strict": false,
+      "correct": false,
+      "seconds": 0.18360720000055153,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 83,
+        "total_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    {
+      "group": "fresh-python-15",
+      "lang": "python",
+      "expected": "ERROR",
+      "output": "ERROR",
+      "strict": true,
+      "correct": true,
+      "seconds": 0.17678999999770895,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 68,
+        "total_tokens": 70,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    }
+  ]
+}
