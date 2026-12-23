@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "base": "boddy-own-language-v4",
+  "base_digest": "907969a7159d3057586b6e80dc3feb18df9185375fad3756e0752c7a11d48bf0",
+  "tokenizer_sha256": "4fe7f352d4c261ecc50c448b1259a77070f3e4fb13d5df27f9e07b892f77ae22",
+  "checkpoint_sha256": "735da0cd63fedd077e13dedb02ddf3af6b073ddfcdf4861fcbfe92c07a7074e8",
+  "manifest_sha256": "073c47c574a62f6466e3f1c8cbd84f993ecd792c2a1d5d22b6d7d53f115e9426",
+  "parameters": 8753922,
+  "counts": {
+    "es": {
+      "train_questions": 3500,
+      "held_questions": 250,
+      "fresh_questions": 250,
+      "train_windows": 12327,
+      "held_windows": 825,
+      "fresh_windows": 839,
+      "train_no_answer_windows": 7949,
+      "held_titles": 383
+    },
+    "en": {
+      "train_questions": 3500,
+      "held_questions": 250,
+      "fresh_questions": 250,
+      "train_windows": 7389,
+      "held_windows": 552,
+      "fresh_windows": 538,
+      "train_no_answer_windows": 4340,
+      "held_titles": 35
+    }
+  },
+  "prior": "v1",
+  "positive_fraction": 0.75,
+  "initial": {
+    "es": {
+      "total": 250,
+      "exact": 2,
+      "f1": 0.013282051282051281,
+      "literal": 250,
+      "abstained": 227,
+      "answerable": 250,
+      "exact_answerable": 2,
+      "unanswerable": 0,
+      "correct_abstentions": 0
+    },
+    "en": {
+      "total": 250,
+      "exact": 110,
+      "f1": 0.4435428571428571,
+      "literal": 250,
+      "abstained": 229,
+      "answerable": 128,
+      "exact_answerable": 0,
+      "unanswerable": 122,
+      "correct_abstentions": 110
+    }
+  },
+  "final": {
+    "es": {
+      "total": 250,
+      "exact": 4,
+      "f1": 0.08792268721990083,
+      "literal": 250,
+      "abstained": 35,
+      "answerable": 250,
+      "exact_answerable": 4,
+      "unanswerable": 0,
+      "correct_abstentions": 0
+    },
+    "en": {
+      "total": 250,
+      "exact": 37,
+      "f1": 0.1872533982925287,
+      "literal": 250,
+      "abstained": 72,
+      "answerable": 128,
+      "exact_answerable": 1,
+      "unanswerable": 122,
+      "correct_abstentions": 36
+    }
+  },
+  "initial_fresh": {
+    "es": {
+      "total": 250,
+      "exact": 2,
+      "f1": 0.020248196248196248,
+      "literal": 250,
+      "abstained": 225,
+      "answerable": 250,
+      "exact_answerable": 2,
+      "unanswerable": 0,
+      "correct_abstentions": 0
+    },
+    "en": {
+      "total": 250,
+      "exact": 113,
+      "f1": 0.4640920634920635,
+      "literal": 250,
+      "abstained": 221,
+      "answerable": 129,
+      "exact_answerable": 2,
+      "unanswerable": 121,
+      "correct_abstentions": 111
+    }
+  },
+  "final_fresh": {
+    "es": {
+      "total": 250,
+      "exact": 4,
+      "f1": 0.09658420468420467,
+      "literal": 250,
+      "abstained": 27,
+      "answerable": 250,
+      "exact_answerable": 4,
+      "unanswerable": 0,
+      "correct_abstentions": 0
+    },
+    "en": {
+      "total": 250,
+      "exact": 44,
+      "f1": 0.2037878004559219,
+      "literal": 250,
+      "abstained": 75,
+      "answerable": 129,
+      "exact_answerable": 6,
+      "unanswerable": 121,
+      "correct_abstentions": 38
+    }
+  },
+  "updates": 1800,
+  "samples_seen": 43200,
+  "device": "cuda",
+  "seconds": 83.39347439999983,
+  "external_base": null,
+  "promoted": false,
+  "scope": "Reading supplied passages, deterministic overlapping context windows of 192 tokens, all windows aggregated without answer oracle; held article groups; negatives from answer-absent windows and human SQuAD v2; extractive, not general factual accuracy."
+}

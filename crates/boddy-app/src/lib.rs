@@ -13,6 +13,8 @@ mod repo_qa;
 mod reason;
 mod logic;
 mod own_language;
+mod own_reader;
+mod evidence_sentence;
 mod story;
 mod story_arc;
 mod story_sim;

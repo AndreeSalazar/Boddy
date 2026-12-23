@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "results": {
+    "es": {
+      "total": 150,
+      "answerable": 150,
+      "sentence_contains_gold": 96,
+      "literal": 150,
+      "python_parity": 150,
+      "unanswerable": 0,
+      "unanswerable_abstained": 0
+    },
+    "en": {
+      "total": 150,
+      "answerable": 80,
+      "sentence_contains_gold": 68,
+      "literal": 150,
+      "python_parity": 150,
+      "unanswerable": 70,
+      "unanswerable_abstained": 1
+    }
+  },
+  "metric": "actual Rust CLI passage retrieval; answer contained, not exact QA; 4 CPU workers",
+  "seconds": 1.2552247999992687
+}

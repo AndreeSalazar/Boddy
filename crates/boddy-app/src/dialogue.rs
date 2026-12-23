@@ -176,6 +176,23 @@ pub fn run(
             return super::own_language::run(root,q);
         }
     }
+    if confirmed.is_none() && model.is_none() {
+        if let Some(q)=question.strip_prefix("/propio-lee ").or_else(||question.strip_prefix("/own-read ")) {
+            let Some((q,c))=q.split_once(" | ") else {
+                return Ok(reply("Formato: /propio-lee pregunta | texto de evidencia","boddy-own-reader-host","clarify"));
+            };
+            return super::own_reader::retrieve(q,c);
+        }
+        if let Some(q)=question.strip_prefix("/propio-neural-lee ") {
+            let Some((q,c))=q.split_once(" | ") else {
+                return Ok(reply("Formato: /propio-neural-lee pregunta | texto de evidencia","boddy-own-reader-host","clarify"));
+            };
+            return super::own_reader::run(root,q,c);
+        }
+        if let Some(q)=question.strip_prefix("/propio-memoria ").or_else(||question.strip_prefix("/own-memory ")) {
+            return super::own_reader::memory(root,q);
+        }
+    }
     const HOST_INTENT: &str = "boddy-host-intent-v1";
     if let (Some(action),Some(HOST_INTENT))=(confirmed,model){
         let q=neural::normalize(question)?;

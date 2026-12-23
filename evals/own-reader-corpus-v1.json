@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "repo": "PlanTL-GOB-ES/SQAC",
+      "revision": "f9928e8819596a601b8887cc5f8598b15d589a82",
+      "license": "cc-by-sa-4.0",
+      "lang": "es",
+      "file": "train.json",
+      "bytes": 11042089,
+      "sha256": "1d5c76176646e2ae7bdcd8b5ec6f18349102a9363aa25ad7d0e48262d7480d43"
+    },
+    {
+      "repo": "PlanTL-GOB-ES/SQAC",
+      "revision": "f9928e8819596a601b8887cc5f8598b15d589a82",
+      "license": "cc-by-sa-4.0",
+      "lang": "es",
+      "file": "dev.json",
+      "bytes": 1402428,
+      "sha256": "ec748f222626e5081a34193ca469bcf8112092837678a6948a2d6ae7d6629d1a"
+    },
+    {
+      "repo": "PlanTL-GOB-ES/SQAC",
+      "revision": "f9928e8819596a601b8887cc5f8598b15d589a82",
+      "license": "cc-by-sa-4.0",
+      "lang": "es",
+      "file": "test.json",
+      "bytes": 1345694,
+      "sha256": "af84d20d4afeba9a6936c3c7d8b5f577a15af5461c8f0e29f94286bb2205b18d"
+    },
+    {
+      "repo": "rajpurkar/squad_v2",
+      "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
+      "license": "cc-by-sa-4.0",
+      "lang": "en",
+      "file": "squad_v2/train-00000-of-00001.parquet",
+      "bytes": 16369982,
+      "sha256": "f6da32ffb482ff463ad056477740d1bb284b96a45db3a08bee6a225ca6abf291"
+    },
+    {
+      "repo": "rajpurkar/squad_v2",
+      "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
+      "license": "cc-by-sa-4.0",
+      "lang": "en",
+      "file": "squad_v2/validation-00000-of-00001.parquet",
+      "bytes": 1350511,
+      "sha256": "0560174ab095c5ac0a8c8dc8da05f1625453c45a77e4ce9cabc6947ddfdd24cb"
+    }
+  ],
+  "note": "Local learning experiment. Original dataset licenses and attribution preserved; no corpus distributed."
+}

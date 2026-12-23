@@ -36,13 +36,39 @@ pub fn run(root: &Path, q: &str) -> Result<Value, String> {
         return Err("Pregunta fuera de presupuesto".into());
     }
     let tag = tag(root)?;
-    for p in [SCRIPT, PYTHON] {
+    let (r, elapsed_ms) = local_worker(
+        root,
+        SCRIPT,
+        &["--infer", "--tag", tag],
+        json!({"question":q}),
+    )?;
+    if r["experimental"] != true || r["external_base"] != Value::Null || r["checkpoint"] != tag {
+        return Err("Identidad de generador invalida".into());
+    }
+    let answer = r["content"].as_str().ok_or("sin texto")?;
+    let msg = if answer.trim().is_empty() {
+        "El modelo propio aun no produjo texto util.".into()
+    } else {
+        format!("{answer}\n\n[Experimental: pesos propios, sin Qwen. No verificado.]")
+    };
+    Ok(
+        json!({"status":"reply","intent":"own_language","model":format!("boddy-own-language-{tag}"),"content":msg,"free_form_model_generation":true,"executed":false,"experimental":true,"external_base":null,"local_usage":{"prompt_tokens":r["prompt_tokens"],"completion_tokens":r["completion_tokens"]},"parameters":r["parameters"],"elapsed_ms":elapsed_ms}),
+    )
+}
+
+pub(super) fn local_worker(
+    root: &Path,
+    script: &str,
+    args: &[&str],
+    payload: Value,
+) -> Result<(Value, u128), String> {
+    for p in [script, PYTHON] {
         boddy_reader::plain_path(root, Path::new(p))?;
     }
     let mut cmd = Command::new(root.join(PYTHON));
     cmd.args(["-I", "-B"])
-        .arg(root.join(SCRIPT))
-        .args(["--infer", "--tag", tag])
+        .arg(root.join(script))
+        .args(args)
         .current_dir(root)
         .env("PYTHONUTF8", "1")
         .env("HF_HUB_OFFLINE", "1")
@@ -61,7 +87,7 @@ pub fn run(root: &Path, q: &str) -> Result<Value, String> {
         .stdin
         .take()
         .ok_or("sin stdin")?
-        .write_all(&serde_json::to_vec(&json!({"question":q})).map_err(|e| e.to_string())?)
+        .write_all(&serde_json::to_vec(&payload).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
     let start = Instant::now();
     while child.try_wait().map_err(|e| e.to_string())?.is_none() {
@@ -74,19 +100,9 @@ pub fn run(root: &Path, q: &str) -> Result<Value, String> {
     }
     let out = child.wait_with_output().map_err(|e| e.to_string())?;
     if !out.status.success() || out.stdout.len() > 8192 {
-        return Err("No se pudo cargar el generador propio".into());
+        return Err("No se pudo cargar el modelo propio".into());
     }
     let r: Value = serde_json::from_slice(&out.stdout).map_err(|_| "Salida propia invalida")?;
-    if r["experimental"] != true || r["external_base"] != Value::Null || r["checkpoint"] != tag {
-        return Err("Identidad de generador invalida".into());
-    }
-    let answer = r["content"].as_str().ok_or("sin texto")?;
-    let msg = if answer.trim().is_empty() {
-        "El modelo propio aun no produjo texto util.".into()
-    } else {
-        format!("{answer}\n\n[Experimental: pesos propios, sin Qwen. No verificado.]")
-    };
-    Ok(
-        json!({"status":"reply","intent":"own_language","model":format!("boddy-own-language-{tag}"),"content":msg,"free_form_model_generation":true,"executed":false,"experimental":true,"external_base":null,"local_usage":{"prompt_tokens":r["prompt_tokens"],"completion_tokens":r["completion_tokens"]},"parameters":r["parameters"],"elapsed_ms":start.elapsed().as_millis()}),
-    )
+
+    Ok((r, start.elapsed().as_millis()))
 }

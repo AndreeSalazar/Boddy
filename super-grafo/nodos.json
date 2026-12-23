@@ -285,6 +285,30 @@
       "layer": 0
     },
     {
+      "id": "own-reader",
+      "path": "python/boddy_lab/evaluation/own_reader.py",
+      "purpose": "Lector neuronal propio de fragmentos y abstencion; inferencia bidireccional, spans de fuente sin generacion",
+      "status": "implemented",
+      "dependencies": ["own-language-foundation"],
+      "layer": 2
+    },
+    {
+      "id": "evidence-sentence",
+      "path": "crates/boddy-app/src/evidence_sentence.rs",
+      "purpose": "Seleccion lexica determinista de frase literal, sin certificar respuesta ni semantica",
+      "status": "implemented",
+      "dependencies": [],
+      "layer": 1
+    },
+    {
+      "id": "own-reader-host",
+      "path": "crates/boddy-app/src/own_reader.rs",
+      "purpose": "Ruta explicita de lectura propia y memoria vigente; valida fragmento literal, no verdad semantica",
+      "status": "implemented",
+      "dependencies": ["own-reader", "boddy-supergrafo"],
+      "layer": 3
+    },
+    {
       "id": "own-language-foundation",
       "path": "python/boddy_lab/evaluation/own_language.py",
       "purpose": "Decoder bilingue inicializado desde cero; corpus publico sin hechos aprobados; checkpoints propios, CPU/CUDA",
