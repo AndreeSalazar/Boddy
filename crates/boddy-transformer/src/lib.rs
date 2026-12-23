@@ -4,6 +4,7 @@
 extern crate alloc;
 pub mod bpe;
 pub mod lexical;
+pub mod moe;
 pub mod multilayer;
 pub mod scale;
 use alloc::{string::String, vec, vec::Vec};
