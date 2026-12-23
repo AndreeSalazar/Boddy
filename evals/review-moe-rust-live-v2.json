@@ -1,0 +1,167 @@
+{
+  "deep_case": {
+    "parity": true,
+    "python": 6,
+    "rust": {
+      "action": 6,
+      "active_params": 16825359,
+      "advisory": true,
+      "backend": "rust-cpu-ssd",
+      "bytes_read": 67301436,
+      "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+      "confidence": 0.999663233757019,
+      "experts": [
+        7,
+        0,
+        5,
+        1
+      ]
+    }
+  },
+  "full": {
+    "deep_correct": 383,
+    "deep_parity": 384,
+    "elapsed_ms": 47023,
+    "guard_correct": 384,
+    "normal_correct": 383,
+    "normal_parity": 384,
+    "rows": 384
+  },
+  "normal_cases": [
+    {
+      "elapsed_ms": 46,
+      "expected": 0,
+      "parity": true,
+      "python": 0,
+      "rust": {
+        "action": 0,
+        "active_params": 8430607,
+        "advisory": true,
+        "backend": "rust-cpu-ssd",
+        "bytes_read": 33722428,
+        "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+        "confidence": 1.0,
+        "experts": [
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 41,
+      "expected": 1,
+      "parity": true,
+      "python": 1,
+      "rust": {
+        "action": 1,
+        "active_params": 8430607,
+        "advisory": true,
+        "backend": "rust-cpu-ssd",
+        "bytes_read": 33722428,
+        "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+        "confidence": 1.0,
+        "experts": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 46,
+      "expected": 2,
+      "parity": true,
+      "python": 2,
+      "rust": {
+        "action": 2,
+        "active_params": 8430607,
+        "advisory": true,
+        "backend": "rust-cpu-ssd",
+        "bytes_read": 33722428,
+        "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+        "confidence": 0.9999983310699463,
+        "experts": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 42,
+      "expected": 3,
+      "parity": true,
+      "python": 3,
+      "rust": {
+        "action": 3,
+        "active_params": 8430607,
+        "advisory": true,
+        "backend": "rust-cpu-ssd",
+        "bytes_read": 33722428,
+        "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+        "confidence": 0.9999996423721313,
+        "experts": [
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 42,
+      "expected": 4,
+      "parity": true,
+      "python": 4,
+      "rust": {
+        "action": 4,
+        "active_params": 8430607,
+        "advisory": true,
+        "backend": "rust-cpu-ssd",
+        "bytes_read": 33722428,
+        "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+        "confidence": 0.9967156648635864,
+        "experts": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 41,
+      "expected": 5,
+      "parity": true,
+      "python": 5,
+      "rust": {
+        "action": 5,
+        "active_params": 8430607,
+        "advisory": true,
+        "backend": "rust-cpu-ssd",
+        "bytes_read": 33722428,
+        "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+        "confidence": 1.0,
+        "experts": [
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 46,
+      "expected": 6,
+      "parity": true,
+      "python": 6,
+      "rust": {
+        "action": 6,
+        "active_params": 8430607,
+        "advisory": true,
+        "backend": "rust-cpu-ssd",
+        "bytes_read": 33722428,
+        "checkpoint_sha256": "03759134b8c18779cc5e4cf788bad64021a88e28a9dd5abb17e8a68d5b0b87de",
+        "confidence": 0.9957018494606018,
+        "experts": [
+          6,
+          5
+        ]
+      }
+    }
+  ],
+  "normal_parity": 7,
+  "scope": "all held-state CPU/GPU class parity; not language benchmark"
+}

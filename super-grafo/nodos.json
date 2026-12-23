@@ -295,7 +295,7 @@
     {
       "id": "review-moe-lab-v1",
       "path": "python/boddy_lab/evaluation/metacognition.py",
-      "purpose": "MoE experimental de revision estructurada; predicciones auditadas por Rust, sin activar chat",
+      "purpose": "MoE de revision estructurada entrenado por Python/CUDA, inferencia Rust CPU/SSD activa como asesor de dialogo",
       "status": "partial",
       "dependencies": [],
       "layer": 1

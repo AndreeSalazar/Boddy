@@ -138,6 +138,11 @@ pub fn run(
     confirmed: Option<&str>,
     model: Option<&str>,
 ) -> Result<Value, String> {
+    if confirmed.is_none() && model.is_none() {
+        if let Some(q)=question.strip_prefix("/razona-memoria ").or_else(||question.strip_prefix("/reason-memory ")) {
+            return super::reason::respond_grounded(root,q);
+        }
+    }
     // Explicit reasoning mode uses local inference, never PC actions.
     if confirmed.is_none() && model.is_none() {
         if let Some(q) = question.strip_prefix("/razona ").or_else(|| question.strip_prefix("/reason ")).or_else(|| question.strip_prefix("razona ")) {

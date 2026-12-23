@@ -190,6 +190,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{}", self_model::snapshot(root()));
             Ok(())
         }
+        [command] if command == "moe-revision-vivo" => {
+            println!("{}", review_exam::live_exam(root())?);
+            Ok(())
+        }
         [command] if command == "metacognicion-examen" => {
             println!("{}", review_exam::exam(root())?);
             Ok(())

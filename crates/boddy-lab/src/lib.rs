@@ -301,3 +301,5 @@ mod tests {
         assert!(train(Path::new("."), 0).is_err());
     }
 }
+
+pub mod review_moe;

@@ -138,6 +138,17 @@ fn memory_relevant(question: &str, context: &str) -> bool {
         >= 2
 }
 pub fn respond(root: &Path, question: &str, use_memory: bool) -> Result<Value, String> {
+    respond_inner(root, question, use_memory, false)
+}
+pub fn respond_grounded(root: &Path, question: &str) -> Result<Value, String> {
+    respond_inner(root, question, true, true)
+}
+fn respond_inner(
+    root: &Path,
+    question: &str,
+    use_memory: bool,
+    strict_memory: bool,
+) -> Result<Value, String> {
     let question = question.trim();
     if question.is_empty() || question.chars().count() > 1200 {
         return Ok(fallback(
@@ -167,11 +178,52 @@ pub fn respond(root: &Path, question: &str, use_memory: bool) -> Result<Value, S
         .filter(|c| memory_relevant(question, c));
     let ids = if context.is_some() { ids } else { Vec::new() };
     let used = context.is_some();
-    let mut answer = bounded(question, context, &ids, exact, boddy_inference::research);
+    let mut answer = if strict_memory && !used {
+        let mut reply=fallback("No encontré evidencia vigente pertinente en SUPER GRAFO. Prefiero investigar antes de afirmar algo sobre tu proyecto.");
+        reply["review"] = json!("no_usable_evidence");
+        reply["calls"] = json!(0);
+        reply
+    } else {
+        bounded(question, context, &ids, exact, boddy_inference::research)
+    };
     answer["knowledge"] = memory
         .map(|m| m.metadata)
         .unwrap_or(json!({"estado":if use_memory{"not_available"}else{"not_requested"}}));
     answer["knowledge"]["used_in_reasoning"] = json!(used);
+    // Host-derived facts: no permission is inferred from the LLM. This advice is
+    // for a possible next study cycle; it cannot trigger or authorize any action.
+    let verified = answer["verified_arithmetic"] == true;
+    let stale = answer["knowledge"]["revisar"]
+        .as_array()
+        .is_some_and(|a| !a.is_empty());
+    let evidence = if verified || used {
+        0
+    } else if stale {
+        2
+    } else {
+        1
+    };
+    let verification = if verified {
+        0
+    } else if answer["review"] == "unavailable" {
+        2
+    } else {
+        1
+    };
+    let q = question.to_lowercase();
+    let domain = if exact.is_some() {
+        2
+    } else if q.contains("rust") {
+        0
+    } else if q.contains("python") {
+        1
+    } else if used {
+        5
+    } else {
+        7
+    };
+    answer["moe_review"] =
+        super::review_exam::advisory(root, [1, 0, 0, 0, evidence, verification], domain);
     Ok(answer)
 }
 #[cfg(test)]
