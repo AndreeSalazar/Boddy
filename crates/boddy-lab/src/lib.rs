@@ -21,6 +21,8 @@ pub mod distillation;
 pub mod curriculum;
 pub mod natural;
 pub mod repair;
+pub mod pc_curriculum;
+pub mod program_composer;
 pub mod position_student;
 pub mod checkpoints;
 const CONTROL: &str = include_str!("../../../training/evals/tiny-language-v1.txt");

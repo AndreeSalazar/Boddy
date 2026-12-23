@@ -11,7 +11,10 @@ use std::{
 
 #[cfg(test)]
 use boddy_cuda::PARAMETERS;
-use boddy_cuda::{positions_for_weights, EXTENDED_POSITIONS, FEATURES, POSITIONS, VOCAB};
+use boddy_cuda::{
+    features_for_weights, positions_for_weights, EXTENDED_POSITIONS, FEATURES, POSITIONS, VOCAB,
+    WIDE_FEATURES,
+};
 const SCOPE: &str = "data/distillation";
 
 fn symbol(b: u8) -> Option<usize> {
@@ -28,18 +31,36 @@ fn byte(id: usize) -> u8 {
         (id + 31) as u8
     }
 }
-fn features(prompt: &str) -> Result<Vec<usize>, String> {
+fn features(prompt: &str, count: usize) -> Result<Vec<usize>, String> {
     if prompt.is_empty() || prompt.len() > 128 || !prompt.bytes().all(|b| (32..=126).contains(&b)) {
         return Err("Prompt ASCII de 1 a 128 bytes requerido.".into());
     }
     let lower = prompt.to_ascii_lowercase();
     let mut indices = vec![0];
+    // The legacy checkpoints retain exactly the original 255 trigram buckets.
+    let trigram_buckets = if count == WIDE_FEATURES {
+        767
+    } else {
+        count - 1
+    };
     for gram in lower.as_bytes().windows(3) {
         let mut hash = 2166136261u32;
         for b in gram {
             hash = (hash ^ u32::from(*b)).wrapping_mul(16777619);
         }
-        indices.push(1 + hash as usize % (FEATURES - 1));
+        indices.push(1 + hash as usize % trigram_buckets);
+    }
+    if count == WIDE_FEATURES {
+        for word in lower
+            .split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+            .filter(|s| !s.is_empty())
+        {
+            let mut hash = 2166136261u32;
+            for b in word.bytes() {
+                hash = (hash ^ u32::from(b)).wrapping_mul(16777619);
+            }
+            indices.push(768 + hash as usize % 256);
+        }
     }
     indices.sort_unstable();
     indices.dedup();
@@ -47,9 +68,10 @@ fn features(prompt: &str) -> Result<Vec<usize>, String> {
 }
 fn distribution(weights: &[f32], position: usize, x: &[usize]) -> [f32; VOCAB] {
     let scale = 1.0 / (x.len() as f32).sqrt();
+    let count = features_for_weights(weights.len()).expect("validated shape");
     let mut p = [0.0; VOCAB];
     for (t, v) in p.iter_mut().enumerate() {
-        let base = (position * VOCAB + t) * FEATURES;
+        let base = (position * VOCAB + t) * count;
         *v = x.iter().map(|f| weights[base + f]).sum::<f32>() * scale;
     }
     let max = p.iter().copied().fold(f32::NEG_INFINITY, f32::max);
@@ -63,7 +85,10 @@ fn distribution(weights: &[f32], position: usize, x: &[usize]) -> [f32; VOCAB] {
     p
 }
 fn predict(weights: &[f32], prompt: &str) -> Result<(String, bool), String> {
-    let x = features(prompt)?;
+    let x = features(
+        prompt,
+        features_for_weights(weights.len()).ok_or("Forma inválida")?,
+    )?;
     let mut out = String::new();
     let positions = positions_for_weights(weights.len()).ok_or("Forma de alumno inválida")?;
     for pos in 0..positions {
@@ -85,7 +110,7 @@ struct Row {
     features: Vec<usize>,
     targets: Vec<usize>,
 }
-fn rows(text: &str, positions: usize) -> Result<Vec<Row>, String> {
+fn rows(text: &str, positions: usize, count: usize) -> Result<Vec<Row>, String> {
     let mut rows = Vec::new();
     for line in text.lines() {
         let (prefix, answer) = line.split_once(": ").ok_or("Fila no válida")?;
@@ -98,7 +123,7 @@ fn rows(text: &str, positions: usize) -> Result<Vec<Row>, String> {
             return Err("Respuesta demasiado larga.".into());
         }
         rows.push(Row {
-            features: features(&format!("{prefix}: "))?,
+            features: features(&format!("{prefix}: "), count)?,
             targets,
         });
     }
@@ -120,6 +145,7 @@ fn loss(weights: &[f32], rows: &[Row]) -> f32 {
     sum / n as f32
 }
 fn fit(weights: &mut [f32], rows: &[Row], epochs: u64) {
+    let count = features_for_weights(weights.len()).expect("validated shape");
     for _ in 0..epochs {
         for row in rows {
             let scale = 1.0 / (row.features.len() as f32).sqrt();
@@ -127,7 +153,7 @@ fn fit(weights: &mut [f32], rows: &[Row], epochs: u64) {
                 let p = distribution(weights, pos, &row.features);
                 for (token, probability) in p.iter().enumerate() {
                     let gradient = (probability - f32::from(token == *target)) * scale;
-                    let base = (pos * VOCAB + token) * FEATURES;
+                    let base = (pos * VOCAB + token) * count;
                     for feature in &row.features {
                         weights[base + feature] -= 0.7 * gradient;
                     }
@@ -158,13 +184,21 @@ fn exam(weights: &[f32]) -> Result<Value, String> {
 }
 pub(super) fn select_expression(weights: &[f32], prompt: &str) -> Result<Value, String> {
     let language = prompt.split_whitespace().next().ok_or("Idioma ausente")?;
-    let x = features(&format!("{prompt}: "))?;
+    let x = features(
+        &format!("{prompt}: "),
+        features_for_weights(weights.len()).ok_or("Forma inválida")?,
+    )?;
     let positions = positions_for_weights(weights.len()).ok_or("Forma inválida")?;
     let scores: Vec<_> = (0..positions)
         .map(|pos| distribution(weights, pos, &x))
         .collect();
     let mut ranked = Vec::new();
-    for expr in super::natural::candidates(language) {
+    let candidates: Vec<_> = if language == "pc" {
+        super::pc_curriculum::candidates().collect()
+    } else {
+        super::natural::candidates(language).collect()
+    };
+    for expr in candidates {
         let ids: Vec<_> = expr
             .bytes()
             .chain(std::iter::once(b'\n'))
@@ -210,6 +244,62 @@ pub fn test_natural(root: &Path, id: &str) -> Result<Value, String> {
     let (_, weights) = load(root, id)?;
     natural_exam(&weights)
 }
+fn pc_exam(weights: &[f32]) -> Result<Value, String> {
+    let mut items = Vec::new();
+    for (prompt, expected) in super::pc_curriculum::held() {
+        let result = select_expression(weights, prompt)?;
+        items.push(json!({"prompt":prompt,"expected":expected,"selected":result["candidate"],"passed":result["candidate"]==expected}));
+    }
+    Ok(
+        json!({"passed":items.iter().filter(|r|r["passed"]==true).count(),"total":items.len(),"items":items}),
+    )
+}
+/// Only checkpoints trained on the checked PC curriculum may be selected for UI suggestions.
+pub fn latest_pc_model(root: &Path) -> Result<String, String> {
+    boddy_reader::plain_path(root, Path::new(SCOPE))?;
+    let mut ids = Vec::new();
+    for (i, e) in fs::read_dir(root.join(SCOPE))
+        .map_err(|e| e.to_string())?
+        .enumerate()
+    {
+        if i >= 256 {
+            return Err("Inventario excedido".into());
+        }
+        let e = e.map_err(|e| e.to_string())?;
+        let id = e.file_name().to_string_lossy().into_owned();
+        if e.file_type().map_err(|e| e.to_string())?.is_dir() && valid(&id) {
+            ids.push(id);
+        }
+    }
+    ids.sort_by(|a, b| b.cmp(a));
+    for id in ids {
+        let Ok((m, w)) = load(root, &id) else {
+            continue;
+        };
+        let Some(dataset) = m["dataset"]
+            .as_str()
+            .filter(|id| id.starts_with("distill5-"))
+        else {
+            continue;
+        };
+        let data = read_dataset(root, dataset)?;
+        if m["training_sha256"] != data["training_sha256"]
+            || m["architecture"] != "boddy-positional-lexical-v3"
+        {
+            continue;
+        }
+        let basic = exam(&w)?;
+        let pc = pc_exam(&w)?;
+        if basic["passed"] == basic["total"] && pc["passed"].as_u64().unwrap_or(0) >= 5 {
+            return Ok(id);
+        }
+    }
+    Err("No hay alumno PC verificado; abre Studio para otras consultas.".into())
+}
+pub fn test_pc(root: &Path, id: &str) -> Result<Value, String> {
+    let (_, w) = load(root, id)?;
+    pc_exam(&w)
+}
 fn hash(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
@@ -243,9 +333,19 @@ pub(super) fn load(root: &Path, id: &str) -> Result<(Value, Vec<f32>), String> {
         Some("boddy-positional-trigram-v2") if m["positions"] == EXTENDED_POSITIONS => {
             EXTENDED_POSITIONS
         }
+        Some("boddy-positional-lexical-v3")
+            if m["positions"] == EXTENDED_POSITIONS && m["features"] == WIDE_FEATURES =>
+        {
+            EXTENDED_POSITIONS
+        }
         _ => return Err("Arquitectura incompatible".into()),
     };
-    let parameters = FEATURES * VOCAB * positions;
+    let parameters = if m["architecture"] == "boddy-positional-lexical-v3" {
+        WIDE_FEATURES
+    } else {
+        FEATURES
+    } * VOCAB
+        * positions;
     let bytes = read("weights.f32le", (parameters * 4) as u64)?;
     if m["schema"] != 1
         || m["parameters"] != parameters
@@ -272,7 +372,9 @@ pub fn generate(root: &Path, id: &str, prompt: &str) -> Result<Value, String> {
 }
 /// Finds an untrained verified corpus; duplicate training hashes are not new abilities.
 fn read_dataset(root: &Path, id: &str) -> Result<Value, String> {
-    if id.starts_with("distill4-") {
+    if id.starts_with("distill5-") {
+        super::pc_curriculum::read(root, id)
+    } else if id.starts_with("distill4-") {
         super::repair::read(root, id)
     } else if id.starts_with("distill3-") {
         super::natural::read(root, id)
@@ -321,6 +423,7 @@ pub fn pending_corpus(
             || id.starts_with("distill2-")
             || id.starts_with("distill3-")
             || id.starts_with("distill4-")
+            || id.starts_with("distill5-")
     }) {
         let data = read_dataset(root, id)?;
         let hash = data["training_sha256"]
@@ -334,11 +437,11 @@ pub fn pending_corpus(
 }
 
 pub fn train(root: &Path, dataset_id: &str, epochs: u64) -> Result<Value, String> {
-    train_backend(root, dataset_id, epochs, false, None)
+    train_backend(root, dataset_id, epochs, false, None, false)
 }
 
 pub fn train_cuda(root: &Path, dataset_id: &str, epochs: u64) -> Result<Value, String> {
-    train_backend(root, dataset_id, epochs, true, None)
+    train_backend(root, dataset_id, epochs, true, None, false)
 }
 
 pub fn continue_training(
@@ -348,33 +451,46 @@ pub fn continue_training(
     parent: &str,
     cuda: bool,
 ) -> Result<Value, String> {
-    train_backend(root, dataset_id, epochs, cuda, Some(parent))
+    train_backend(root, dataset_id, epochs, cuda, Some(parent), false)
 }
 
+pub fn train_wide_cuda(root: &Path, dataset_id: &str, epochs: u64) -> Result<Value, String> {
+    train_backend(root, dataset_id, epochs, true, None, true)
+}
 fn train_backend(
     root: &Path,
     dataset_id: &str,
     epochs: u64,
     cuda: bool,
     parent: Option<&str>,
+    wide: bool,
 ) -> Result<Value, String> {
     if !(1..=100).contains(&epochs) {
         return Err("Épocas: 1..100".into());
     }
     let data = read_dataset(root, dataset_id)?;
+    let wide = wide || data["schema"] == 5;
     let corpus = data["training_text"].as_str().ok_or("Corpus ausente")?;
-    let positions = if data["schema"] == 2 || data["schema"] == 3 || data["schema"] == 4 {
-        EXTENDED_POSITIONS
-    } else {
-        POSITIONS
-    };
-    let parameters = FEATURES * VOCAB * positions;
-    let architecture = if positions == EXTENDED_POSITIONS {
+    let positions =
+        if data["schema"] == 2 || data["schema"] == 3 || data["schema"] == 4 || data["schema"] == 5
+        {
+            EXTENDED_POSITIONS
+        } else {
+            POSITIONS
+        };
+    if wide && positions != EXTENDED_POSITIONS {
+        return Err("El perfil amplio requiere corpus v2 o posterior".into());
+    }
+    let count = if wide { WIDE_FEATURES } else { FEATURES };
+    let parameters = count * VOCAB * positions;
+    let architecture = if wide {
+        "boddy-positional-lexical-v3"
+    } else if positions == EXTENDED_POSITIONS {
         "boddy-positional-trigram-v2"
     } else {
         "boddy-positional-trigram-v1"
     };
-    let rows = rows(corpus, positions)?;
+    let rows = rows(corpus, positions, count)?;
     let (mut weights, prior_epochs) = if let Some(parent) = parent {
         let (manifest, weights) = load(root, parent)?;
         if manifest["dataset"] != dataset_id
@@ -421,6 +537,7 @@ fn train_backend(
             || loss_error > 1e-5
             || exam(&reference)? != exam(&trained.weights)?
             || natural_exam(&reference)? != natural_exam(&trained.weights)?
+            || (data["schema"] == 5 && pc_exam(&reference)? != pc_exam(&trained.weights)?)
         {
             return Err(format!(
                 "CUDA no coincide con la referencia: pesos {error}, pérdida {loss_error}"
@@ -456,7 +573,7 @@ fn train_backend(
         .iter()
         .flat_map(|x| x.to_le_bytes())
         .collect::<Vec<_>>();
-    let manifest = json!({"schema":1,"architecture":architecture,"positions":positions,"id":id,"parameters":parameters,
+    let manifest = json!({"schema":1,"architecture":architecture,"features":count,"positions":positions,"id":id,"parameters":parameters,
         "weights_sha256":hash(&bytes),"dataset":dataset_id,"training_sha256":data["training_sha256"],"teacher_model":data["teacher_model"],
         "epochs":epochs,"completed_epochs":completed_epochs,"parent_id":parent,"pretrained_weights":null,"training_backend":backend});
     super::write_new(&root.join(&rel).join("weights.f32le"), &bytes)?;
@@ -473,9 +590,9 @@ fn train_backend(
     {
         return Err("Recuperación posicional no exacta".into());
     }
-    let report = json!({"id":id,"parameters":parameters,"positions":positions,"backend":backend,"parity":parity,"weights_bytes":bytes.len(),
+    let report = json!({"id":id,"parameters":parameters,"features":count,"nonzero_parameters":weights.iter().filter(|w|**w!=0.0).count(),"positions":positions,"backend":backend,"parity":parity,"weights_bytes":bytes.len(),
         "corpus":dataset_id,"epochs":epochs,"completed_epochs":completed_epochs,"parent_id":parent,"loss":{"before":loss_before,"after":loss_after},"exam":{"before":before,"after":after},"checkpoint_roundtrip":true,
-        "natural_exam":natural_exam(&weights)?,"llm_calls":0,"production_model_changed":false});
+        "natural_exam":natural_exam(&weights)?,"pc_exam":pc_exam(&weights)?,"llm_calls":0,"production_model_changed":false});
     super::write_new(
         &root.join(rel).join("metrics.json"),
         &serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?,
@@ -536,6 +653,7 @@ mod tests {
         let rows = rows(
             "objetivo suma: a+b\nrust suma: a+b\nobjetivo resta: a-b\nrust resta: a-b\n",
             POSITIONS,
+            FEATURES,
         )
         .unwrap();
         let mut w = vec![0.0; PARAMETERS];

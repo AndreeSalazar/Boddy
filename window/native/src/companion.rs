@@ -2,6 +2,7 @@ use crate::{
     host::{Services, append_log},
     voice,
 };
+use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{
     base::Disableable,
     component::{
@@ -326,6 +327,16 @@ impl Render for Icon {
     }
 }
 
+fn action_label(a: &str) -> Option<&'static str> {
+    Some(match a {
+        "resident_status" => "Consultar estudio",
+        "resources" => "Ver recursos GPU",
+        "source_list" => "Listar código local",
+        "open_project" => "Abrir carpeta Boddy",
+        "open_graph" => "Abrir SUPER GRAFO",
+        _ => return None,
+    })
+}
 struct Panel {
     services: Services,
     current: Presence,
@@ -334,6 +345,7 @@ struct Panel {
     busy: bool,
     speaking: bool,
     notice: String,
+    pending_pc: Option<(String, String, String)>,
     _sub: Subscription,
 }
 impl Panel {
@@ -377,7 +389,8 @@ impl Panel {
             answer: GREETING.into(),
             busy: false,
             speaking: false,
-            notice: "Modo local · sin profesor".into(),
+            notice: "Modo local · escribe pc + una orden".into(),
+            pending_pc: None,
             _sub: sub,
         }
     }
@@ -387,7 +400,12 @@ impl Panel {
             return;
         }
         self.input.update(cx, |s, cx| s.set_value("", w, cx));
+        self.pending_pc = None;
         let lower = q.to_lowercase();
+        if lower.starts_with("pc ") {
+            self.request_pc(q, None, cx);
+            return;
+        }
         if ["hola", "hola boddy", "buenos dias", "buenos días"].contains(&lower.as_str()) {
             self.answer = GREETING.into();
             cx.notify();
@@ -424,6 +442,57 @@ impl Panel {
             });
         })
         .detach();
+    }
+    fn request_pc(
+        &mut self,
+        q: String,
+        approval: Option<(String, String)>,
+        cx: &mut Context<Self>,
+    ) {
+        self.busy = true;
+        cx.notify();
+        let s = self.services.clone();
+        let question = q.clone();
+        let task = cx.background_executor().spawn(async move {
+            let payload = match approval {
+                Some((model, action)) => {
+                    json!({"question":question,"model":model,"confirmed":action})
+                }
+                None => json!({"question":question}),
+            };
+            s.call("cerebro-pc", &payload)
+        });
+        cx.spawn(async move|weak,cx|{
+            let result=task.await;
+            let _=weak.update(cx,|this,cx|{
+                this.busy=false;
+                this.pending_pc=None;
+                this.answer=match result{
+                    Ok(v) if v["status"]=="confirmation_required"=>{
+                        let action=v["action"].as_str().unwrap_or("").to_owned();
+                        let model=v["model"].as_str().unwrap_or("").to_owned();
+                        if let Some(label)=action_label(&action){
+                            this.pending_pc=Some((q,model,action));
+                            format!("Propuesta: {label}.\n{}\nNo he ejecutado nada; confirma si es lo que quieres.",v["plan"]["description"].as_str().or_else(||v["plan"]["program"].as_str()).unwrap_or(""))
+                        }else{"No reconozco esa acción.".into()}
+                    }
+                    Ok(v) if v["status"]=="completed"=>{
+                        format!("{}: completado.\n{}",action_label(v["action"].as_str().unwrap_or("")).unwrap_or("PC"),
+                            serde_json::to_string_pretty(&v["result"]).unwrap_or_default().chars().take(1600).collect::<String>())
+                    }
+                    Ok(_)=>"No puedo realizar esa orden con el catálogo local permitido.".into(),
+                    Err(e)=>e,
+                };
+                cx.notify();
+            });
+        }).detach();
+    }
+    fn confirm_pc(&mut self, cx: &mut Context<Self>) {
+        if !self.busy {
+            if let Some((q, id, action)) = self.pending_pc.take() {
+                self.request_pc(q, Some((id, action)), cx);
+            }
+        }
     }
     fn speak(&mut self, cx: &mut Context<Self>) {
         if self.speaking {
@@ -554,6 +623,30 @@ impl Render for Panel {
                             .on_click(cx.listener(|this, _, w, cx| this.send(w, cx))),
                     ),
             )
+            .when(self.pending_pc.is_some(), |v| {
+                v.child(
+                    div()
+                        .flex()
+                        .gap_2()
+                        .child(
+                            Button::new("approve-pc")
+                                .primary()
+                                .label("Confirmar acción")
+                                .disabled(self.busy)
+                                .on_click(cx.listener(|this, _, _, cx| this.confirm_pc(cx))),
+                        )
+                        .child(
+                            Button::new("cancel-pc")
+                                .outline()
+                                .label("Cancelar")
+                                .on_click(cx.listener(|this, _, _, cx| {
+                                    this.pending_pc = None;
+                                    this.answer = "Acción cancelada.".into();
+                                    cx.notify();
+                                })),
+                        ),
+                )
+            })
             .child(
                 div()
                     .flex()

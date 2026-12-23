@@ -83,3 +83,6 @@ No se añade el programa al arranque automático ni se modifica el volumen.
 
 El indicador verifica el PID y la ruta del ejecutable, no solo la presencia
 del archivo de bloqueo. El estado se consulta cada diez segundos.
+Compañero v2: escribe "pc" seguido de una orden para obtener una propuesta
+del alumno local. Confirmar o Cancelar son controles explícitos, no órdenes
+que el modelo pueda pulsar. Consulta docs/CEREBRO-V5.md.

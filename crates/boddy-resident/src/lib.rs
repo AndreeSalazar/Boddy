@@ -88,7 +88,7 @@ fn tick(root: &Path, memory: &mut Memory, web: bool, cuda: bool, pc: bool) -> Re
                         root,
                         memory,
                         "trained_cuda",
-                        json!({"dataset":id,"model":result["id"],"passed":result["exam"]["after"]["passed"],"total":result["exam"]["after"]["total"],"parity":result["parity"],"natural_exam":result["natural_exam"],"active_model_changed":false}),
+                        json!({"dataset":id,"model":result["id"],"passed":result["exam"]["after"]["passed"],"total":result["exam"]["after"]["total"],"parity":result["parity"],"natural_exam":result["natural_exam"],"pc_exam":result["pc_exam"],"active_model_changed":false}),
                     );
                 }
             }

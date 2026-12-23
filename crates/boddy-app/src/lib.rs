@@ -1,5 +1,6 @@
 mod chat_library;
 mod repo_qa;
+mod pc_plan;
 mod model_catalog;
 mod knowledge_chat;
 mod knowledge_flow;
@@ -147,9 +148,29 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             Ok(())
         }
+        [command] if command=="cerebro-pc" => {
+            let mut input=String::new();io::stdin().take(4097).read_to_string(&mut input).map_err(|e|e.to_string())?;
+            if input.len()>4096{return Err("Petición PC demasiado grande".into());}
+            let r:serde_json::Value=serde_json::from_str(&input).map_err(|e|e.to_string())?;
+            let question=r["question"].as_str().ok_or("Falta objetivo PC")?;
+            let id=if r["confirmed"].is_string(){r["model"].as_str().ok_or("Falta modelo confirmado")?.to_owned()}else{boddy_lab::position_student::latest_pc_model(root())?};
+            let result=pc_plan::run(root(),&id,question,r["confirmed"].as_str())?;
+            println!("{result}");Ok(())
+        }
+        [command,id,question] if command=="plan-pc" => {
+            println!("{}",pc_plan::run(root(),id,question,None)?);Ok(())
+        }
+        [command,id,question,confirmed] if command=="usar-pc" => {
+            println!("{}",pc_plan::run(root(),id,question,Some(confirmed))?);Ok(())
+        }
+        [command,id,first,second] if command=="componer" => {
+            println!("{}",boddy_lab::program_composer::compose(root(),id,first,second)?);Ok(())
+        }
         [command, flags @ ..] if command == "destilar-rust" => {
             let result = match flags {
                 [flag,base] if flag=="--ampliar-natural" => boddy_lab::natural::save(root(),base)?,
+                [flag,base] if flag=="--escuela-pc" => boddy_lab::pc_curriculum::save(root(),base)?,
+                [flag,id] if flag=="--examen-pc" => boddy_lab::position_student::test_pc(root(),id)?,
                 [flag,id] if flag=="--examen-natural" => boddy_lab::position_student::test_natural(root(),id)?,
                 [flag,id,prompt] if flag=="--seleccionar" => boddy_lab::position_student::select_natural(root(),id,prompt)?,
                 [flag,base] if flag=="--reunir-matematica" => {
@@ -162,6 +183,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 }
                 [flag,id,epochs,parent] if flag == "--posicional-cuda" || flag == "--posicional" => {
                     boddy_lab::position_student::continue_training(root(),id,epochs.parse().map_err(|_| "Épocas inválidas")?,parent,flag=="--posicional-cuda")?
+                }
+                [flag,id,epochs] if flag == "--amplio-cuda" => {
+                    boddy_lab::position_student::train_wide_cuda(root(),id,epochs.parse().map_err(|_| "Épocas inválidas")?)?
                 }
                 [flag,id,epochs] if flag == "--posicional-cuda" => {
                     boddy_lab::position_student::train_cuda(root(),id,epochs.parse().map_err(|_| "Épocas inválidas")?)?
@@ -178,7 +202,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     let steps=steps.parse::<u64>().map_err(|_| "Pasos inválidos")?;
                     boddy_lab::distillation::train(root(),id,steps,Some(parent))?
                 }
-                _ => return Err("Uso: destilar-rust --reunir | --reunir-matematica BASE | --ampliar-natural BASE | --examen-natural ID | --seleccionar ID PROMPT | --entrenar ID PASOS [PADRE] | --posicional ID EPOCAS | --posicional-cuda ID EPOCAS [PADRE] | --generar ID PROMPT".into()),
+                _ => return Err("Uso: destilar-rust --reunir | --reunir-matematica BASE | --ampliar-natural BASE | --examen-natural ID | --seleccionar ID PROMPT | --entrenar ID PASOS [PADRE] | --posicional ID EPOCAS | --posicional-cuda ID EPOCAS [PADRE] | --amplio-cuda ID EPOCAS | --escuela-pc BASE | --examen-pc ID | --generar ID PROMPT".into()),
             };
             println!("{result}");
             Ok(())
@@ -413,7 +437,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         [] => {
-            println!("Boddy — IA personal local\n\nComandos:\n  resident --estado|--pausa|--reanudar|--detener|--una-vez|--run SEGUNDOS [--web] [--cuda] [--pc]\n  destilar-rust --reunir | --reunir-matematica BASE | --ampliar-natural BASE | --examen-natural ID | --seleccionar ID PROMPT | --entrenar ID PASOS [PADRE] | --posicional ID EPOCAS | --posicional-cuda ID EPOCAS [PADRE] | --generar ID PROMPT (Qwen profesor y Attention propio)\n  autoescuela-web [--actualizar [fuente]] (capturas oficiales y comprobación de citas)\n  autoescuela-rust --estado|--ciclo (aprendizaje acotado y transferencia con SUPER GRAFO)\n  practica hola-mundo|hola-rust (genera y verifica un archivo de práctica)\n  practica saludo-rust [--registrar] (compila y prueba dos planes cerrados)\n  practica suma-segura-rust (examen local de formato y desbordamiento)\n  practica guardar-reglas-rust (verifica y guarda en SUPER GRAFO)\n  practica transferencia-rust [--desde-memoria] (reutiliza correcciones con control de contrato)\n  guion [--borrador-local|--simular|--arco] (continuidad de personajes, JSON por stdin)\n  profesor (JSON: estado o consultar pregunta pública a NVIDIA)\n  web-rust (JSON: catalogo, actualizar, consultar, historial, valorar)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
+            println!("Boddy — IA personal local\n\nComandos:\n  resident --estado|--pausa|--reanudar|--detener|--una-vez|--run SEGUNDOS [--web] [--cuda] [--pc]\n  destilar-rust --reunir | --reunir-matematica BASE | --ampliar-natural BASE | --examen-natural ID | --seleccionar ID PROMPT | --entrenar ID PASOS [PADRE] | --posicional ID EPOCAS | --posicional-cuda ID EPOCAS [PADRE] | --amplio-cuda ID EPOCAS | --escuela-pc BASE | --examen-pc ID | --generar ID PROMPT (Qwen profesor y Attention propio)\n  autoescuela-web [--actualizar [fuente]] (capturas oficiales y comprobación de citas)\n  autoescuela-rust --estado|--ciclo (aprendizaje acotado y transferencia con SUPER GRAFO)\n  practica hola-mundo|hola-rust (genera y verifica un archivo de práctica)\n  practica saludo-rust [--registrar] (compila y prueba dos planes cerrados)\n  practica suma-segura-rust (examen local de formato y desbordamiento)\n  practica guardar-reglas-rust (verifica y guarda en SUPER GRAFO)\n  practica transferencia-rust [--desde-memoria] (reutiliza correcciones con control de contrato)\n  guion [--borrador-local|--simular|--arco] (continuidad de personajes, JSON por stdin)\n  profesor (JSON: estado o consultar pregunta pública a NVIDIA)\n  web-rust (JSON: catalogo, actualizar, consultar, historial, valorar)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
             Ok(())
         }
         [command] if command == "proposito" => {

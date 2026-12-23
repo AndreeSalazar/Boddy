@@ -8,6 +8,7 @@ use std::{
 };
 
 pub const FEATURES: usize = 256;
+pub const WIDE_FEATURES: usize = 1024;
 pub const VOCAB: usize = 96;
 pub const POSITIONS: usize = 12;
 pub const EXTENDED_POSITIONS: usize = 32;
@@ -15,9 +16,16 @@ pub const PARAMETERS: usize = FEATURES * VOCAB * POSITIONS;
 const MAGIC: u32 = 0x42444331;
 const VERSION: u32 = 1;
 pub fn positions_for_weights(count: usize) -> Option<usize> {
-    [POSITIONS, EXTENDED_POSITIONS]
-        .into_iter()
-        .find(|p| FEATURES * VOCAB * p == count)
+    if count == WIDE_FEATURES * VOCAB * EXTENDED_POSITIONS {
+        Some(EXTENDED_POSITIONS)
+    } else {
+        [POSITIONS, EXTENDED_POSITIONS]
+            .into_iter()
+            .find(|p| FEATURES * VOCAB * p == count)
+    }
+}
+pub fn features_for_weights(count: usize) -> Option<usize> {
+    positions_for_weights(count).map(|p| count / (VOCAB * p))
 }
 fn output_size(count: usize) -> usize {
     6 * 4 + count * 4
@@ -39,6 +47,7 @@ pub struct Trained {
 
 fn encode(initial: &[f32], rows: &[Example<'_>], epochs: u64) -> Result<Vec<u8>, String> {
     let positions = positions_for_weights(initial.len()).ok_or("Forma CUDA incompatible.")?;
+    let features = features_for_weights(initial.len()).ok_or("Forma CUDA incompatible.")?;
     if initial.iter().any(|v| !v.is_finite())
         || !(1..=160).contains(&rows.len())
         || !(1..=100).contains(&epochs)
@@ -50,7 +59,7 @@ fn encode(initial: &[f32], rows: &[Example<'_>], epochs: u64) -> Result<Vec<u8>,
     for value in [
         MAGIC,
         VERSION,
-        FEATURES as u32,
+        features as u32,
         VOCAB as u32,
         positions as u32,
         epochs as u32,
@@ -60,10 +69,10 @@ fn encode(initial: &[f32], rows: &[Example<'_>], epochs: u64) -> Result<Vec<u8>,
     }
     for row in rows {
         if row.features.is_empty()
-            || row.features.len() > FEATURES
+            || row.features.len() > features
             || row.targets.is_empty()
             || row.targets.len() > positions
-            || row.features.iter().any(|f| *f >= FEATURES)
+            || row.features.iter().any(|f| *f >= features)
             || row.features.windows(2).any(|p| p[0] >= p[1])
             || row.targets.iter().any(|t| *t >= VOCAB)
         {
@@ -241,6 +250,32 @@ mod tests {
             &[Example {
                 features: &[0, 1],
                 targets: &targets
+            }],
+            1
+        )
+        .is_err());
+    }
+    #[test]
+    fn accepts_wide_shape_and_checks_feature_bounds() {
+        let n = WIDE_FEATURES * VOCAB * EXTENDED_POSITIONS;
+        assert_eq!(features_for_weights(n), Some(1024));
+        assert_eq!(positions_for_weights(n), Some(32));
+        let weights = vec![0.0; n];
+        let buf = encode(
+            &weights,
+            &[Example {
+                features: &[0, 900],
+                targets: &[1],
+            }],
+            1,
+        )
+        .unwrap();
+        assert_eq!(u32::from_le_bytes(buf[8..12].try_into().unwrap()), 1024);
+        assert!(encode(
+            &weights,
+            &[Example {
+                features: &[1024],
+                targets: &[1]
             }],
             1
         )
