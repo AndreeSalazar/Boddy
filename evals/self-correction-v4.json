@@ -1,0 +1,88 @@
+{
+  "teacher_calls": 0,
+  "final_exam_reserved": true,
+  "follow_up": "pending",
+  "initial": {
+    "memory": {
+      "attempted_corpora": [
+        "b29b053d7efe08edd342c07834deedd872999251d7d2a1a640975449566639ab",
+        "d169a0f0cf38d58cbf0396a64e9087ffb7029ca0f750358e75f327dc34eb6e31"
+      ],
+      "attempted_missing": false,
+      "attempted_revision": 2,
+      "correction_round": 1,
+      "verified_revision": 2,
+      "web_cursor": 0,
+      "web_refresh_at": 1798635398,
+      "web_retry_at": 0
+    },
+    "pid": 4852,
+    "result": {
+      "corrected": 2,
+      "development": [
+        {
+          "expected": "a.checked_add(b)",
+          "passed": true,
+          "prompt": "rust adiciona ambos operandos y devuelve Option si cabe",
+          "selected": "a.checked_add(b)"
+        },
+        {
+          "expected": "a.checked_sub(b)",
+          "passed": false,
+          "prompt": "rust sustrae el segundo entero con verificacion de limites",
+          "selected": "a.checked_add(b)"
+        },
+        {
+          "expected": "a.checked_div(b)",
+          "passed": true,
+          "prompt": "rust cociente entero con divisor nulo controlado",
+          "selected": "a.checked_div(b)"
+        },
+        {
+          "expected": "a.checked_rem(b)",
+          "passed": true,
+          "prompt": "rust residuo modulo seguro de dos operandos",
+          "selected": "a.checked_rem(b)"
+        },
+        {
+          "expected": "a.checked_abs()",
+          "passed": false,
+          "prompt": "rust magnitud positiva con comprobacion de i32 minimo",
+          "selected": "a.checked_mul(b)"
+        },
+        {
+          "expected": "gcd(a, b)",
+          "passed": true,
+          "prompt": "python calcula el divisor comun mas grande",
+          "selected": "gcd(a, b)"
+        },
+        {
+          "expected": "lcm(a, b)",
+          "passed": true,
+          "prompt": "python calcula el multiplo comun mas pequeno",
+          "selected": "lcm(a, b)"
+        },
+        {
+          "expected": "abs(a - b)",
+          "passed": true,
+          "prompt": "python diferencia en magnitud sin importar orden",
+          "selected": "abs(a - b)"
+        }
+      ],
+      "id": "distill4-1798031983721282400",
+      "new_corpus": true,
+      "round": 1,
+      "rows": 122,
+      "student": "pos-1798031709368175800",
+      "training_sha256": "c73e5d94e79aac627e9ccef675bc92ddd2f49ff39cf32efde5529a43398a933f"
+    },
+    "schema": 1,
+    "state": "self_correction",
+    "time_unix": 1798031983
+  },
+  "workspace_tests": 100,
+  "cuda_build": "13.3.73",
+  "clippy": "pass",
+  "schema": 1,
+  "interval_seconds": 120
+}

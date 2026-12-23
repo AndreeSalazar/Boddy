@@ -102,7 +102,7 @@ fn rows(text: &str, positions: usize) -> Result<Vec<Row>, String> {
             targets,
         });
     }
-    if rows.is_empty() || rows.len() > 128 {
+    if rows.is_empty() || rows.len() > 160 {
         return Err("Corpus fuera de límites.".into());
     }
     Ok(rows)
@@ -156,7 +156,7 @@ fn exam(weights: &[f32]) -> Result<Value, String> {
         json!({"passed":items.iter().filter(|x|x["passed"]==true).count(),"total":items.len(),"items":items}),
     )
 }
-fn select_expression(weights: &[f32], prompt: &str) -> Result<Value, String> {
+pub(super) fn select_expression(weights: &[f32], prompt: &str) -> Result<Value, String> {
     let language = prompt.split_whitespace().next().ok_or("Idioma ausente")?;
     let x = features(&format!("{prompt}: "))?;
     let positions = positions_for_weights(weights.len()).ok_or("Forma inválida")?;
@@ -217,7 +217,7 @@ fn valid(id: &str) -> bool {
     id.strip_prefix("pos-")
         .is_some_and(|s| !s.is_empty() && s.len() <= 30 && s.bytes().all(|b| b.is_ascii_digit()))
 }
-fn load(root: &Path, id: &str) -> Result<(Value, Vec<f32>), String> {
+pub(super) fn load(root: &Path, id: &str) -> Result<(Value, Vec<f32>), String> {
     if !valid(id) {
         return Err("ID posicional inválido".into());
     }
@@ -272,7 +272,9 @@ pub fn generate(root: &Path, id: &str, prompt: &str) -> Result<Value, String> {
 }
 /// Finds an untrained verified corpus; duplicate training hashes are not new abilities.
 fn read_dataset(root: &Path, id: &str) -> Result<Value, String> {
-    if id.starts_with("distill3-") {
+    if id.starts_with("distill4-") {
+        super::repair::read(root, id)
+    } else if id.starts_with("distill3-") {
         super::natural::read(root, id)
     } else if id.starts_with("distill2-") {
         super::curriculum::read(root, id)
@@ -315,7 +317,10 @@ pub fn pending_corpus(
         }
     }
     for id in ids.iter().filter(|id| {
-        id.starts_with("distill-") || id.starts_with("distill2-") || id.starts_with("distill3-")
+        id.starts_with("distill-")
+            || id.starts_with("distill2-")
+            || id.starts_with("distill3-")
+            || id.starts_with("distill4-")
     }) {
         let data = read_dataset(root, id)?;
         let hash = data["training_sha256"]
@@ -358,7 +363,7 @@ fn train_backend(
     }
     let data = read_dataset(root, dataset_id)?;
     let corpus = data["training_text"].as_str().ok_or("Corpus ausente")?;
-    let positions = if data["schema"] == 2 || data["schema"] == 3 {
+    let positions = if data["schema"] == 2 || data["schema"] == 3 || data["schema"] == 4 {
         EXTENDED_POSITIONS
     } else {
         POSITIONS

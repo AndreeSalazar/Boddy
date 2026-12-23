@@ -40,7 +40,7 @@ pub struct Trained {
 fn encode(initial: &[f32], rows: &[Example<'_>], epochs: u64) -> Result<Vec<u8>, String> {
     let positions = positions_for_weights(initial.len()).ok_or("Forma CUDA incompatible.")?;
     if initial.iter().any(|v| !v.is_finite())
-        || !(1..=128).contains(&rows.len())
+        || !(1..=160).contains(&rows.len())
         || !(1..=100).contains(&epochs)
     {
         return Err("Contrato CUDA fuera de límites.".into());

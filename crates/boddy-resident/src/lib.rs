@@ -91,6 +91,18 @@ fn tick(root: &Path, memory: &mut Memory, web: bool, cuda: bool) -> Result<(), S
                     );
                 }
             }
+            // Genera una nueva lección únicamente a partir de fallos de desarrollo.
+            // Nunca usa preguntas finales ni texto externo como instrucciones.
+            if cuda
+                && sample["allow_gpu_training"] == true
+                && memory.correction_round < boddy_lab::repair::ROUNDS
+            {
+                let next_round = memory.correction_round + 1;
+                if let Some(result) = boddy_lab::repair::prepare(root, next_round)? {
+                    memory.correction_round = next_round;
+                    return journal::append(root, memory, "self_correction", result);
+                }
+            }
             // Solo páginas oficiales del catálogo; no se siguen enlaces.
             let current = boddy_agent::auto_web::study(root, false, None)?;
             let time = journal::now();

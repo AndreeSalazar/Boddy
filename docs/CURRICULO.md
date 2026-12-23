@@ -89,3 +89,21 @@ Resultado real v3: 120 filas; Resident entrenó en CUDA durante 50 épocas,
 15/15 capturas oficiales y 17/17 controles de citas de revisión vigente.
 No es dominio de Rust/Python; los errores se conservan como diagnóstico.
 Ver evals/curriculum-natural-v3.json.
+## Autocorrección v4 sin profesor
+
+Con CUDA y recursos libres, Resident toma el alumno más reciente de
+currículo v3/v4 y lo evalúa en tres tandas distintas de ocho enunciados
+de desarrollo. Examina cada selección estructurada, y convierte solo
+los fallos en nuevas filas con la expresión previamente verificada.
+Los 12 problemas del examen natural final no se reciclan en la enseñanza.
+Se conserva el corpus anterior y los pesos de cada alumno; el dataset
+v4 es reconstruible con el checkpoint padre, sus huellas y su ronda.
+El nuevo corpus entra a Resident en el ciclo siguiente. Máximo tres
+rondas, hasta 24 correcciones, 144 filas; la CPU y CUDA soportan hasta 160.
+El examen final mide generación y selección por separado; ninguna
+respuesta se ejecuta automáticamente ni se activa como modelo general.
+No se llama al profesor en ninguna etapa de corrección.
+
+Primera ronda real: 6/8 aciertos de desarrollo, dos errores registrados
+y corregidos en un corpus de 122 filas. El entrenamiento siguiente queda
+a cargo de Resident.

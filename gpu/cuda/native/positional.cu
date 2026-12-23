@@ -58,7 +58,7 @@ int main(){
     uint32_t positions=read_word();if(positions!=12&&positions!=MAX_P)fail("Forma incompatible");
     size_t weights_count=F*V*positions;
     uint32_t epochs=read_word(),count=read_word();
-    if(!epochs||epochs>100||!count||count>128)fail("Límites excedidos");
+    if(!epochs||epochs>100||!count||count>160)fail("Límites excedidos");
     std::vector<Example> rows(count);
     for(auto& row:rows){
         row.nf=read_word();row.nt=read_word();

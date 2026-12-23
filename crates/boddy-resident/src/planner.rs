@@ -12,6 +12,8 @@ pub struct Memory {
     pub web_cursor: usize,
     #[serde(default)]
     pub attempted_corpora: Vec<String>,
+    #[serde(default)]
+    pub correction_round: usize,
 }
 #[derive(Debug, PartialEq, Eq)]
 pub enum Action {

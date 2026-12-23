@@ -35,11 +35,12 @@ no garantiza que otra aplicación no pueda iniciarse durante una acción.
    aprobado con la misma huella, entrena 50 épocas (CPU de referencia).
    Exige GPU libre, no llama al maestro, no activa un nuevo modelo de producción.
    Los intentos fallidos quedan registrados; no repite el mismo corpus.
-3. La escuela v2 Rust/Python deja datasets nuevos de 32 posiciones en la misma cola CUDA; el profesor no se inicia solo. Si se habilita Web, actualiza una fuente oficial faltante por ciclo;
+3. Con CUDA y recursos libres, Resident prepara hasta tres rondas de autocorrección de desarrollo. Cada fallo genera un ejemplo nuevo respaldado por el corpus verificado; el entrenamiento sucede en el siguiente ciclo. No se contamina el examen final ni se activa un modelo nuevo.
+4. La escuela v2 Rust/Python deja datasets nuevos de 32 posiciones en la misma cola CUDA; el profesor no se inicia solo. Si se habilita Web, actualiza una fuente oficial faltante por ciclo;
    cuando están las 15, rota una comprobación semanal y retrocede seis
    horas ante un fallo de red. Solo envía identificadores fijos, sin archivos
    privados ni enlaces seguidos de las páginas.
-4. Si no hay novedades, espera. No gasta tokens ni GPU por repetir lo ya
+5. Si no hay novedades, espera. No gasta tokens ni GPU por repetir lo ya
    verificado. El catálogo aún es estrecho: no aprende cualquier profesión
    ni navega Internet libremente. Ampliarlo requiere nuevas tareas verificables.
 
