@@ -158,10 +158,46 @@ pub fn parity(root: &Path) -> Result<Value, String> {
     }
     let large_loss = (ll - lo.losses[0]).abs();
     let large_pass = large_loss < 0.001 && large_error < 0.002;
+    let max_width = cpu::Config {
+        vocab: 19,
+        dim: 1024,
+        heads: 16,
+        layers: 1,
+        ff: 4096,
+        context: 4,
+    };
+    let mut lw = cpu::initialize(max_width, 109).map_err(str::to_owned)?;
+    let ls = gpu::Sample {
+        tokens: vec![1, 2, 3, 4],
+        targets: vec![-1, 3, 4, 5],
+    };
+    let lo = gpu::train(
+        root,
+        shape(max_width),
+        &lw,
+        std::slice::from_ref(&ls),
+        0.,
+        true,
+    )?;
+    let ll = cpu::loss(max_width, &lw, &ls.tokens, &ls.targets).map_err(str::to_owned)?;
+    let lg = lo.gradient.ok_or("Falta gradiente 1024")?;
+    let mut max_width_error = 0.0f32;
+    for i in [max_width.layer(0).n1 + 1000, max_width.final_norm() + 1000] {
+        let x = lw[i];
+        let eps = 0.002;
+        lw[i] = x + eps;
+        let p = cpu::loss(max_width, &lw, &ls.tokens, &ls.targets).map_err(str::to_owned)?;
+        lw[i] = x - eps;
+        let m = cpu::loss(max_width, &lw, &ls.tokens, &ls.targets).map_err(str::to_owned)?;
+        lw[i] = x;
+        max_width_error = max_width_error.max(((p - m) / (2. * eps) - lg[i]).abs());
+    }
+    let max_width_loss = (ll - lo.losses[0]).abs();
+    let max_width_pass = max_width_loss < 0.001 && max_width_error < 0.002;
     let identical = gpu.weights == w;
     Ok(
         json!({"shape":{"parameters":c.parameters(),"layers":c.layers,"heads":c.heads,"dim":c.dim},"loss_cpu":oracle,"loss_cuda":gpu.losses[0],"loss_abs_error":loss_error,
- "causal_future_error":causal_error,"rate_zero_unchanged":identical,"gradients":gradients,"wide_strided":{"passed":wide_pass,"dimension":384,"loss_abs_error":wide_loss,"gradient_max_abs":wide_max},"large_strided":{"passed":large_pass,"dimension":768,"loss_abs_error":large_loss,"gradient_max_abs":large_error},"passed":large_pass&&wide_pass&&loss_error<0.0001&&causal_error<0.000001&&identical&&gradients.iter().all(|g|g["passed"]==true),"sm":[gpu.sm.0,gpu.sm.1]}),
+ "causal_future_error":causal_error,"rate_zero_unchanged":identical,"gradients":gradients,"wide_strided":{"passed":wide_pass,"dimension":384,"loss_abs_error":wide_loss,"gradient_max_abs":wide_max},"large_strided":{"passed":large_pass,"dimension":768,"loss_abs_error":large_loss,"gradient_max_abs":large_error},"max_width":{"passed":max_width_pass,"dimension":1024,"loss_abs_error":max_width_loss,"gradient_max_abs":max_width_error},"passed":max_width_pass&&large_pass&&wide_pass&&loss_error<0.0001&&causal_error<0.000001&&identical&&gradients.iter().all(|g|g["passed"]==true),"sm":[gpu.sm.0,gpu.sm.1]}),
     )
 }
 /// Convert full prompt + completion into overlapping causal windows; mask prompt

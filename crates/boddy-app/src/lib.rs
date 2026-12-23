@@ -168,91 +168,188 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         [command] if command == "escala-modelo" => {
-            println!("{}",boddy_lab::bpe_school::scale_report()?);
+            println!("{}", boddy_lab::bpe_school::scale_report()?);
             Ok(())
         }
         [command] if command == "tokenizador-examen" => {
-            println!("{}",boddy_lab::bpe_school::inspect_tokenizer()?);
+            println!("{}", boddy_lab::bpe_school::inspect_tokenizer()?);
             Ok(())
         }
         [command, id] if command == "bpe-examen-final" => {
-            println!("{}",boddy_lab::bpe_school::evaluate_final(root(),id)?);
+            println!("{}", boddy_lab::bpe_school::evaluate_final(root(), id)?);
             Ok(())
         }
         [command, id] if command == "bpe-examen" => {
-            println!("{}",boddy_lab::bpe_school::evaluate_model(root(),id)?);
+            println!("{}", boddy_lab::bpe_school::evaluate_model(root(), id)?);
             Ok(())
         }
         [command] if command == "transformer-paridad" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::parity(root())?);
+            println!("{}", boddy_lab::bpe_school::multilayer::parity(root())?);
             Ok(())
         }
         [command, steps] if command == "transformer-curriculo" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::train_expanded(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::train_expanded(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos inválidos")?
+                )?
+            );
             Ok(())
         }
         [command] if command == "transformer-estado-paridad" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::state::adam_parity(root())?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::state::adam_parity(root())?
+            );
             Ok(())
         }
-        [command, id] if command == "transformer-generar-100m" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::state::generate_pilot(root(),id)?);
+        [command, id]
+            if command == "transformer-generar-100m" || command == "transformer-generar-300m" =>
+        {
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::state::generate_pilot(root(), id)?
+            );
+            Ok(())
+        }
+        [command, id] if command == "transformer-examen-grande" => {
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::state::generate_full(root(), id)?
+            );
+            Ok(())
+        }
+        [command, steps] if command == "transformer-300m" => {
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::state::train_300(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos invalidos")?
+                )?
+            );
             Ok(())
         }
         [command, steps] if command == "transformer-100m" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::state::train(root(),steps.parse().map_err(|_|"Pasos inválidos")?,None)?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::state::train(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos inválidos")?,
+                    None
+                )?
+            );
             Ok(())
         }
         [command, id, steps] if command == "transformer-continuar" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::state::train(root(),steps.parse().map_err(|_|"Pasos inválidos")?,Some(id))?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::state::train(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos inválidos")?,
+                    Some(id)
+                )?
+            );
             Ok(())
         }
         [command, steps] if command == "transformer-xl" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::train_xl(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::train_xl(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos inválidos")?
+                )?
+            );
             Ok(())
         }
         [command, steps] if command == "transformer-amplio" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::train_wide(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::train_wide(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos inválidos")?
+                )?
+            );
             Ok(())
         }
         [command, id] if command == "transformer-generar-final" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::generate_final(root(),id)?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::generate_final(root(), id)?
+            );
             Ok(())
         }
         [command, id] if command == "transformer-generar" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::generate_exam(root(),id)?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::generate_exam(root(), id)?
+            );
             Ok(())
         }
         [command, steps] if command == "transformer-entrenar" => {
-            println!("{}",boddy_lab::bpe_school::multilayer::train(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::multilayer::train(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos inválidos")?
+                )?
+            );
             Ok(())
         }
         [command] if command == "cuda-lenguaje-paridad" => {
-            println!("{}",boddy_lab::bpe_school::cuda_parity(root())?);
+            println!("{}", boddy_lab::bpe_school::cuda_parity(root())?);
             Ok(())
         }
         [command, parent, steps] if command == "bpe-continuar-cuda" => {
-            println!("{}",boddy_lab::bpe_school::resume_cuda(root(),parent,steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::resume_cuda(
+                    root(),
+                    parent,
+                    steps.parse().map_err(|_| "Pasos inválidos")?
+                )?
+            );
             Ok(())
         }
         [command, steps] if command == "bpe-entrenar-cuda" => {
-            println!("{}",boddy_lab::bpe_school::train_cuda(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::train_cuda(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos inválidos")?
+                )?
+            );
             Ok(())
         }
         [command, steps] if command == "bpe-entrenar" => {
-            println!("{}",boddy_lab::bpe_school::train(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            println!(
+                "{}",
+                boddy_lab::bpe_school::train(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos inválidos")?
+                )?
+            );
             Ok(())
         }
         [command] if command == "codigo-examen" => {
-            println!("{}",boddy_lab::code_school::exam(root())?);
+            println!("{}", boddy_lab::code_school::exam(root())?);
             Ok(())
         }
         [command, id] if command == "parrafo-examen" => {
-            println!("{}", boddy_lab::lexical_chat::paragraph::evaluate_model(root(),id)?);
+            println!(
+                "{}",
+                boddy_lab::lexical_chat::paragraph::evaluate_model(root(), id)?
+            );
             Ok(())
         }
         [command, steps] if command == "parrafo-entrenar" => {
-            println!("{}", boddy_lab::lexical_chat::paragraph::train(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
+            println!(
+                "{}",
+                boddy_lab::lexical_chat::paragraph::train(
+                    root(),
+                    steps.parse().map_err(|_| "Pasos inválidos")?
+                )?
+            );
             Ok(())
         }
         [command, steps] if command == "lenguaje-entrenar" => {

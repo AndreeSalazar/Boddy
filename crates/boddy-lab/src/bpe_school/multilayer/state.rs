@@ -166,6 +166,35 @@ fn metrics(out: &Report, samples: &[gpu::Sample]) -> Value {
     json!({"windows":samples.len(),"tokens":total,"cross_entropy":loss,"perplexity":loss.exp(),"next_token_accuracy":accuracy,"kernel_ms":out.kernel_ms,"elapsed_ms":out.elapsed_ms})
 }
 pub fn train(root: &Path, steps: usize, parent: Option<&str>) -> Result<Value, String> {
+    train_profile(root, steps, parent, false)
+}
+pub fn train_300(root: &Path, steps: usize) -> Result<Value, String> {
+    train_profile(root, steps, None, true)
+}
+fn profile(vocab: usize, large: bool) -> (cpu::Config, f32) {
+    let (dim, heads, layers, ff, rate) = if large {
+        (1024, 16, 24, 4096, 0.0001)
+    } else {
+        (768, 12, 16, 3072, 0.00015)
+    };
+    (
+        cpu::Config {
+            vocab,
+            dim,
+            heads,
+            layers,
+            ff,
+            context: 96,
+        },
+        rate,
+    )
+}
+fn train_profile(
+    root: &Path,
+    steps: usize,
+    parent: Option<&str>,
+    large: bool,
+) -> Result<Value, String> {
     if !(1..=20000).contains(&steps) {
         return Err("Pasos 1..20000".into());
     }
@@ -178,14 +207,7 @@ pub fn train(root: &Path, steps: usize, parent: Option<&str>) -> Result<Value, S
     let rows = curriculum(true)?;
     let bpe = tokenizer(&rows, 2400)?;
     let e = Encoding::new(bpe, &rows);
-    let c = cpu::Config {
-        vocab: e.config().vocab,
-        dim: 768,
-        heads: 12,
-        layers: 16,
-        ff: 3072,
-        context: 96,
-    };
+    let (mut c, mut rate) = profile(e.config().vocab, large);
     c.validate().map_err(str::to_owned)?;
     let corpus = serde_json::to_vec(
         &rows
@@ -198,7 +220,6 @@ pub fn train(root: &Path, steps: usize, parent: Option<&str>) -> Result<Value, S
     let labels = serde_json::to_vec(&e.kinds).map_err(|e| e.to_string())?;
     let mut offset = 0usize;
     let schedule = 6000usize;
-    let rate = 0.00015f32;
     let mut prior = None;
     if let Some(id) = parent {
         if !id.strip_prefix("multi-").is_some_and(|s| {
@@ -219,6 +240,12 @@ pub fn train(root: &Path, steps: usize, parent: Option<&str>) -> Result<Value, S
         )?;
         let m: Value = serde_json::from_slice(&fs::read(meta_path).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
+        (c, rate) = match (m["dim"].as_u64(), m["layers"].as_u64()) {
+            (Some(768), Some(16)) => profile(e.config().vocab, false),
+            (Some(1024), Some(24)) => profile(e.config().vocab, true),
+            _ => return Err("Perfil desconocido".into()),
+        };
+        c.validate().map_err(str::to_owned)?;
         offset = m["total_steps"]
             .as_u64()
             .and_then(|x| usize::try_from(x).ok())
@@ -227,6 +254,12 @@ pub fn train(root: &Path, steps: usize, parent: Option<&str>) -> Result<Value, S
             || m["state_format"] != "adam-fp32-stream-v1"
             || m["architecture"] != "causal-multihead-rms-ffn-v1"
             || m["parameters"] != c.parameters()
+            || m["vocab"] != c.vocab
+            || m["dim"] != c.dim
+            || m["heads"] != c.heads
+            || m["layers"] != c.layers
+            || m["ff"] != c.ff
+            || m["context"] != c.context
             || m["schedule"] != schedule
             || m["seed"] != 2027
             || m["sampler"] != "lcg404-hi24"
@@ -359,6 +392,12 @@ pub fn train(root: &Path, steps: usize, parent: Option<&str>) -> Result<Value, S
 
 /// Pilot: free greedy generation with the large model, no answers in the prompt.
 pub fn generate_pilot(root: &Path, id: &str) -> Result<Value, String> {
+    generate_evaluation(root, id, false)
+}
+pub fn generate_full(root: &Path, id: &str) -> Result<Value, String> {
+    generate_evaluation(root, id, true)
+}
+fn generate_evaluation(root: &Path, id: &str, full: bool) -> Result<Value, String> {
     if !id
         .strip_prefix("multi-")
         .is_some_and(|s| !s.is_empty() && s.len() <= 30 && s.bytes().all(|b| b.is_ascii_digit()))
@@ -418,14 +457,19 @@ pub fn generate_pilot(root: &Path, id: &str) -> Result<Value, String> {
     }
     let old = exam_rows();
     let extra = extra_rows(super::EXPANDED_HELD)?;
-    let cases = [
-        &old[0],
-        &old[7],
-        &old[12],
-        &extra[0],
-        &extra[20],
-        &extra[extra.len() - 1],
-    ];
+    let reserved = final_rows();
+    let cases: Vec<_> = if full {
+        reserved.iter().chain(extra.iter()).collect()
+    } else {
+        vec![
+            &old[0],
+            &old[7],
+            &old[12],
+            &extra[0],
+            &extra[20],
+            &extra[extra.len() - 1],
+        ]
+    };
     let prompts = cases
         .iter()
         .map(|r| {
@@ -434,12 +478,38 @@ pub fn generate_pilot(root: &Path, id: &str) -> Result<Value, String> {
             Ok(p[p.len().saturating_sub(c.context)..].to_vec())
         })
         .collect::<Result<Vec<_>, String>>()?;
-    let result = gpu::state::generate_file(root, shape(c), &state.weights, &prompts, e.eos, 128)?;
-    let items:Vec<_>=cases.iter().zip(result.items).map(|(r,g)|{
-   let text=e.bpe.decode(&g.tokens).ok();let exact=g.ended&&text.as_deref()==Some(&r.a);
-   json!({"question":r.q,"expected":r.a,"text":text,"ended":g.ended,"tokens":g.tokens.len(),"unexpected_special":g.unexpected_special,"exact":exact})
- }).collect();
+    let mut generated = Vec::new();
+    let mut kernel_ms = 0.0;
+    let mut elapsed_ms = 0;
+    let mut allocated_mib = 0;
+    for batch in prompts.chunks(32) {
+        let result = gpu::state::generate_file(root, shape(c), &state.weights, batch, e.eos, 128)?;
+        kernel_ms += result.kernel_ms;
+        elapsed_ms += result.elapsed_ms;
+        allocated_mib = allocated_mib.max(result.allocated_mib);
+        generated.extend(result.items);
+    }
+    let items: Vec<_> = cases.iter().zip(generated).map(|(r,g)| {
+        let text = e.bpe.decode(&g.tokens).ok();
+        let exact = g.ended && text.as_deref() == Some(&r.a);
+        json!({"kind":r.kind,"question":r.q,"expected":r.a,"text":text,"ended":g.ended,"tokens":g.tokens.len(),"unexpected_special":g.unexpected_special,"exact":exact})
+    }).collect();
     Ok(
-        json!({"id":id,"parameters":c.parameters(),"total":items.len(),"exact":items.iter().filter(|r|r["exact"]==true).count(),"items":items,"kernel_ms":result.kernel_ms,"elapsed_ms":result.elapsed_ms,"allocated_mib":result.allocated_mib,"method":"generación libre de seis preguntas de prueba; pesos residentes y streaming desde disco"}),
+        json!({"id":id,"parameters":c.parameters(),"total":items.len(),"exact":items.iter().filter(|r|r["exact"]==true).count(),"items":items,"kernel_ms":kernel_ms,"elapsed_ms":elapsed_ms,"allocated_mib":allocated_mib,"method":if full {"generacion libre de todas las preguntas reservadas y de transferencia; sin respuestas en el prompt"} else {"generacion libre de seis preguntas de prueba"}}),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn profiles_are_real_and_bounded() {
+        let (small, _) = profile(2131, false);
+        let (large, _) = profile(2131, true);
+        assert_eq!(small.parameters(), 114_981_888);
+        assert_eq!(large.parameters(), 304_320_512);
+        assert!(small.validate().is_ok() && large.validate().is_ok());
+        assert!(large.parameters() < 350_000_000);
+    }
 }
