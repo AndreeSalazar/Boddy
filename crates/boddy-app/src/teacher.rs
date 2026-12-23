@@ -128,15 +128,24 @@ fn response(data: &[u8]) -> Result<Value, String> {
     let (document, status) = data.split_at(data.len() - 5);
     let code = std::str::from_utf8(&status[1..4])
         .ok()
-        .filter(|s| status[0] == b'\n' && status[4] == b'\n' && s.bytes().all(|b| b.is_ascii_digit()))
+        .filter(|s| {
+            status[0] == b'\n' && status[4] == b'\n' && s.bytes().all(|b| b.is_ascii_digit())
+        })
         .ok_or("El transporte no devolvió un estado HTTP válido.")?;
     match code {
         "200" => {}
         "401" => return Err("NVIDIA (HTTP 401): la clave no fue aceptada.".into()),
-        "403" => return Err("NVIDIA (HTTP 403): comprueba que tu cuenta tenga acceso al modelo.".into()),
+        "403" => {
+            return Err("NVIDIA (HTTP 403): comprueba que tu cuenta tenga acceso al modelo.".into())
+        }
         "404" => return Err("NVIDIA (HTTP 404): no se encontró el modelo o endpoint.".into()),
-        "429" => return Err("NVIDIA (HTTP 429): se alcanzó un límite de consultas o cuota.".into()),
-        "202" => return Err("NVIDIA (HTTP 202): solicitud pendiente; Boddy no volverá a consultar automáticamente.".into()),
+        "429" => {
+            return Err("NVIDIA (HTTP 429): se alcanzó un límite de consultas o cuota.".into())
+        }
+        "202" => return Err(
+            "NVIDIA (HTTP 202): solicitud pendiente; Boddy no volverá a consultar automáticamente."
+                .into(),
+        ),
         "400" if function_degraded(document) => {
             return Err("NVIDIA (HTTP 400): Nemotron Ultra está temporalmente indisponible en el servidor (DEGRADED). No cambies la clave por este aviso.".into());
         }
@@ -313,9 +322,12 @@ mod tests {
         let notice = error(&degraded, 400);
         assert!(notice.contains("temporalmente indisponible") && !notice.contains(private));
         assert!(response(b"DEGRADED function cannot be invoked\n400\n")
-            .unwrap_err().contains("indisponible"));
-        assert!(!error(&json!({"detail":"The quality of the sample degraded"}), 400)
+            .unwrap_err()
             .contains("indisponible"));
+        assert!(
+            !error(&json!({"detail":"The quality of the sample degraded"}), 400)
+                .contains("indisponible")
+        );
         let http400 = error(&provider, 400);
         assert!(http400.contains("HTTP 400") && http400.contains("reasoning_effort"));
         let http422 = error(&detail, 422);

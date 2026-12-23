@@ -1,5 +1,5 @@
 //! Boddy pide a SUPER GRAFO validar el plan, y opcionalmente redacta en local.
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 use std::{collections::HashSet, path::Path};
 
 pub fn run(root: &Path, request: &Value, draft: bool) -> Result<Value, String> {

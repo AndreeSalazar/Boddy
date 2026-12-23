@@ -1,6 +1,6 @@
 //! Auditoría local de un arco. El plan editorial y el canon son proyecciones distintas.
 use serde::Deserialize;
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const INPUT_LIMIT: usize = 256 * 1024;
@@ -271,12 +271,10 @@ mod tests {
         assert!(check(v.to_string().as_bytes()).is_err());
         v["escenas"][0]["depende_de"] = json!([]);
         v["escenas"][0]["movimientos"] = json!([]);
-        assert!(
-            run(&v)["conflictos"]
-                .as_array()
-                .unwrap()
-                .iter()
-                .any(|w| w["codigo"] == "resolucion_sin_siembra")
-        );
+        assert!(run(&v)["conflictos"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|w| w["codigo"] == "resolucion_sin_siembra"));
     }
 }

@@ -17,7 +17,9 @@ const CONFIG: Config = Config {
 };
 const BATCH: usize = 32;
 pub mod attention;
+pub mod bpe_school;
 pub mod checkpoints;
+pub mod code_school;
 pub mod curriculum;
 pub mod dialogue_curriculum;
 pub mod distillation;
@@ -25,8 +27,6 @@ pub mod lexical_chat;
 pub mod natural;
 pub mod pc_curriculum;
 pub mod position_student;
-pub mod bpe_school;
-pub mod code_school;
 pub mod program_composer;
 pub mod repair;
 const CONTROL: &str = include_str!("../../../training/evals/tiny-language-v1.txt");

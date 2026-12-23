@@ -1,6 +1,6 @@
 //! Comparación de ramas dramáticas: reglas del grafo y referencias selectivas.
 use serde::Deserialize;
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 use std::{collections::BTreeSet, path::Path};
 
 #[derive(Deserialize)]

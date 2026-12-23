@@ -3,9 +3,9 @@
 //! La cinta escalar es referencia verificable; no es un kernel optimizado.
 extern crate alloc;
 pub mod bpe;
-pub mod scale;
-pub mod multilayer;
 pub mod lexical;
+pub mod multilayer;
+pub mod scale;
 use alloc::{string::String, vec, vec::Vec};
 pub const VOCAB: usize = 256;
 #[derive(Clone, Copy, Debug)]

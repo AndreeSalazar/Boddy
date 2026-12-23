@@ -210,7 +210,7 @@ fn read_command_with_timeout(
     root: &Path,
     max: Duration,
 ) -> Result<Vec<u8>, String> {
-    read_command_input(command,root,max,None)
+    read_command_input(command, root, max, None)
 }
 
 fn read_command_input(
@@ -221,7 +221,11 @@ fn read_command_input(
 ) -> Result<Vec<u8>, String> {
     let mut child = command
         .current_dir(root)
-        .stdin(if input.is_some() {Stdio::piped()} else {Stdio::null()})
+        .stdin(if input.is_some() {
+            Stdio::piped()
+        } else {
+            Stdio::null()
+        })
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
@@ -258,8 +262,10 @@ fn read_command_input(
                         String::from_utf8_lossy(err)
                     ));
                 }
-                if let Some(writer)=writer {
-                    writer.join().map_err(|_| "Falló la entrada de SUPER GRAFO")?
+                if let Some(writer) = writer {
+                    writer
+                        .join()
+                        .map_err(|_| "Falló la entrada de SUPER GRAFO")?
                         .map_err(|err| err.to_string())?;
                 }
                 return Ok(out.clone());
