@@ -22,7 +22,7 @@ const descriptions = {
  'boddy-transformer':'Decoder no_std con embeddings, atencion causal, RMSNorm y autodiferenciacion de referencia',
  'boddy-rust-tasks':'Curriculo Rust y ejercicios tipados no_std con verificador finito de expresiones cerradas',
  'boddy-wgpu':'Entrenamiento MLP y cinta Transformer con shaders propios y tipos WGPU privados',
- 'boddy-lab':'Experimentos Tiny y Attention: corpus, entrenamiento, evaluacion, registro y checkpoints propios'
+ 'boddy-lab':'Experimentos Tiny y Attention: destilacion verificada, corpus, entrenamiento, evaluacion y checkpoints propios'
 };
 const result = cp.spawnSync('cargo', ['metadata','--offline','--no-deps','--format-version','1'], {cwd:root,encoding:'utf8'});
 if(result.status !== 0) throw Error(result.stderr);

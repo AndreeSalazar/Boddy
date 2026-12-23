@@ -132,6 +132,29 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{result}");
             Ok(())
         }
+        [command, flags @ ..] if command == "destilar-rust" => {
+            let result = match flags {
+                [flag] if flag == "--reunir" => {
+                    let reply=boddy_inference::distillation_teacher(&boddy_lab::distillation::prompt())?;
+                    boddy_lab::distillation::save(root(),&reply)?
+                }
+                [flag,id,epochs] if flag == "--posicional" => {
+                    boddy_lab::position_student::train(root(),id,epochs.parse().map_err(|_| "Épocas inválidas")?)?
+                }
+                [flag,id,prompt] if flag == "--generar" => boddy_lab::position_student::generate(root(),id,prompt)?,
+                [flag,id,steps] if flag == "--entrenar" => {
+                    let steps=steps.parse::<u64>().map_err(|_| "Pasos inválidos")?;
+                    boddy_lab::distillation::train(root(),id,steps,None)?
+                }
+                [flag,id,steps,parent] if flag == "--entrenar" => {
+                    let steps=steps.parse::<u64>().map_err(|_| "Pasos inválidos")?;
+                    boddy_lab::distillation::train(root(),id,steps,Some(parent))?
+                }
+                _ => return Err("Uso: destilar-rust --reunir | --entrenar ID PASOS [PADRE] | --posicional ID EPOCAS | --generar ID PROMPT".into()),
+            };
+            println!("{result}");
+            Ok(())
+        }
         [command, flags @ ..] if command == "autoescuela-web" => {
             let (refresh, source) = match flags {
                 [] => (false, None),
@@ -362,7 +385,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         [] => {
-            println!("Boddy — IA personal local\n\nComandos:\n  autoescuela-web [--actualizar [fuente]] (capturas oficiales y comprobación de citas)\n  autoescuela-rust --estado|--ciclo (aprendizaje acotado y transferencia con SUPER GRAFO)\n  practica hola-mundo|hola-rust (genera y verifica un archivo de práctica)\n  practica saludo-rust [--registrar] (compila y prueba dos planes cerrados)\n  practica suma-segura-rust (examen local de formato y desbordamiento)\n  practica guardar-reglas-rust (verifica y guarda en SUPER GRAFO)\n  practica transferencia-rust [--desde-memoria] (reutiliza correcciones con control de contrato)\n  guion [--borrador-local|--simular|--arco] (continuidad de personajes, JSON por stdin)\n  profesor (JSON: estado o consultar pregunta pública a NVIDIA)\n  web-rust (JSON: catalogo, actualizar, consultar, historial, valorar)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
+            println!("Boddy — IA personal local\n\nComandos:\n  destilar-rust --reunir | --entrenar ID PASOS [PADRE] | --posicional ID EPOCAS | --generar ID PROMPT (Qwen profesor y Attention propio)\n  autoescuela-web [--actualizar [fuente]] (capturas oficiales y comprobación de citas)\n  autoescuela-rust --estado|--ciclo (aprendizaje acotado y transferencia con SUPER GRAFO)\n  practica hola-mundo|hola-rust (genera y verifica un archivo de práctica)\n  practica saludo-rust [--registrar] (compila y prueba dos planes cerrados)\n  practica suma-segura-rust (examen local de formato y desbordamiento)\n  practica guardar-reglas-rust (verifica y guarda en SUPER GRAFO)\n  practica transferencia-rust [--desde-memoria] (reutiliza correcciones con control de contrato)\n  guion [--borrador-local|--simular|--arco] (continuidad de personajes, JSON por stdin)\n  profesor (JSON: estado o consultar pregunta pública a NVIDIA)\n  web-rust (JSON: catalogo, actualizar, consultar, historial, valorar)\n  decision (JSON por stdin: pregunta, clave opcional; sin LLM)\n  catalogo-modelos (JSON por stdin: list o continue)\n  chat (JSON por stdin; use_library opcional, library_scope: project/private)\n  investigar (JSON por stdin)\n  pc (JSON por stdin)\n  biblioteca (JSON por stdin: categories, search, context, remember, recall, export, languages)\n  escuela-rust (JSON por stdin: tasks, run)\n  atencion (JSON por stdin: train, list, inspect, generate)\n  modelo (JSON por stdin: list, inspect, generate)\n  entrenar (JSON por stdin: steps 1..2000, parent_id opcional)\n  proposito\n  fuentes [texto]\n  demo\n  grafo [resumen|fallos|ciclos]\n\nChat local y laboratorio Tiny reanudable; ejecucion autonoma y sandbox pendientes.");
             Ok(())
         }
         [command] if command == "proposito" => {

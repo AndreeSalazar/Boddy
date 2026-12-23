@@ -1,0 +1,274 @@
+//! Decoder posicional: conserva el objetivo completo en cada predicción.
+//! No es un LLM general. Aprende bytes con entropía cruzada; no contiene plantillas de salida.
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::{
+    fs,
+    io::Read,
+    path::Path,
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+const FEATURES: usize = 256;
+const VOCAB: usize = 96;
+const POSITIONS: usize = 12;
+const PARAMETERS: usize = FEATURES * VOCAB * POSITIONS;
+const SCOPE: &str = "data/distillation";
+
+fn symbol(b: u8) -> Option<usize> {
+    match b {
+        b'\n' => Some(0),
+        32..=126 => Some(usize::from(b - 31)),
+        _ => None,
+    }
+}
+fn byte(id: usize) -> u8 {
+    if id == 0 {
+        b'\n'
+    } else {
+        (id + 31) as u8
+    }
+}
+fn features(prompt: &str) -> Result<Vec<usize>, String> {
+    if prompt.is_empty() || prompt.len() > 128 || !prompt.bytes().all(|b| (32..=126).contains(&b)) {
+        return Err("Prompt ASCII de 1 a 128 bytes requerido.".into());
+    }
+    let lower = prompt.to_ascii_lowercase();
+    let mut indices = vec![0];
+    for gram in lower.as_bytes().windows(3) {
+        let mut hash = 2166136261u32;
+        for b in gram {
+            hash = (hash ^ u32::from(*b)).wrapping_mul(16777619);
+        }
+        indices.push(1 + hash as usize % (FEATURES - 1));
+    }
+    indices.sort_unstable();
+    indices.dedup();
+    Ok(indices)
+}
+fn distribution(weights: &[f32], position: usize, x: &[usize]) -> [f32; VOCAB] {
+    let scale = 1.0 / (x.len() as f32).sqrt();
+    let mut p = [0.0; VOCAB];
+    for (t, v) in p.iter_mut().enumerate() {
+        let base = (position * VOCAB + t) * FEATURES;
+        *v = x.iter().map(|f| weights[base + f]).sum::<f32>() * scale;
+    }
+    let max = p.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+    for v in &mut p {
+        *v = (*v - max).exp();
+    }
+    let sum = p.iter().sum::<f32>();
+    for v in &mut p {
+        *v /= sum;
+    }
+    p
+}
+fn predict(weights: &[f32], prompt: &str) -> Result<(String, bool), String> {
+    let x = features(prompt)?;
+    let mut out = String::new();
+    for pos in 0..POSITIONS {
+        let p = distribution(weights, pos, &x);
+        let token = p
+            .iter()
+            .enumerate()
+            .max_by(|a, b| a.1.total_cmp(b.1))
+            .ok_or("Predicción ausente")?
+            .0;
+        if token == 0 {
+            return Ok((out, true));
+        }
+        out.push(char::from(byte(token)));
+    }
+    Ok((out, false))
+}
+struct Row {
+    features: Vec<usize>,
+    targets: Vec<usize>,
+}
+fn rows(text: &str) -> Result<Vec<Row>, String> {
+    let mut rows = Vec::new();
+    for line in text.lines() {
+        let (prefix, answer) = line.split_once(": ").ok_or("Fila no válida")?;
+        let targets = answer
+            .bytes()
+            .chain(std::iter::once(b'\n'))
+            .map(|b| symbol(b).ok_or("Símbolo fuera de vocabulario"))
+            .collect::<Result<Vec<_>, _>>()?;
+        if targets.len() > POSITIONS {
+            return Err("Respuesta demasiado larga.".into());
+        }
+        rows.push(Row {
+            features: features(&format!("{prefix}: "))?,
+            targets,
+        });
+    }
+    if rows.is_empty() || rows.len() > 128 {
+        return Err("Corpus fuera de límites.".into());
+    }
+    Ok(rows)
+}
+fn loss(weights: &[f32], rows: &[Row]) -> f32 {
+    let mut sum = 0.0;
+    let mut n = 0;
+    for row in rows {
+        for (pos, target) in row.targets.iter().enumerate() {
+            let p = distribution(weights, pos, &row.features);
+            sum -= p[*target].max(1e-20).ln();
+            n += 1;
+        }
+    }
+    sum / n as f32
+}
+fn fit(weights: &mut [f32], rows: &[Row], epochs: u64) {
+    for _ in 0..epochs {
+        for row in rows {
+            let scale = 1.0 / (row.features.len() as f32).sqrt();
+            for (pos, target) in row.targets.iter().enumerate() {
+                let p = distribution(weights, pos, &row.features);
+                for (token, probability) in p.iter().enumerate() {
+                    let gradient = (probability - f32::from(token == *target)) * scale;
+                    let base = (pos * VOCAB + token) * FEATURES;
+                    for feature in &row.features {
+                        weights[base + feature] -= 0.7 * gradient;
+                    }
+                }
+            }
+        }
+    }
+}
+fn exam(weights: &[f32]) -> Result<Value, String> {
+    let mut items = Vec::new();
+    for (prompt, expected) in super::distillation::HELD {
+        let (text, end) = predict(weights, prompt)?;
+        items.push(json!({"prompt":prompt,"expected":expected,"generated":text,"passed":end&&text==expected}));
+        let second = prompt.replace("prueba ", "necesito ");
+        let (text, end) = predict(weights, &second)?;
+        items.push(json!({"prompt":second,"expected":expected,"generated":text,"passed":end&&text==expected}));
+    }
+    Ok(
+        json!({"passed":items.iter().filter(|x|x["passed"]==true).count(),"total":items.len(),"items":items}),
+    )
+}
+fn hash(bytes: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(bytes))
+}
+fn valid(id: &str) -> bool {
+    id.strip_prefix("pos-")
+        .is_some_and(|s| !s.is_empty() && s.len() <= 30 && s.bytes().all(|b| b.is_ascii_digit()))
+}
+fn load(root: &Path, id: &str) -> Result<(Value, Vec<f32>), String> {
+    if !valid(id) {
+        return Err("ID posicional inválido".into());
+    }
+    let path = format!("{SCOPE}/{id}");
+    let read = |name: &str, limit: u64| -> Result<Vec<u8>, String> {
+        let rel = format!("{path}/{name}");
+        boddy_reader::plain_path(root, Path::new(&rel))?;
+        let mut b = Vec::new();
+        fs::File::open(root.join(rel))
+            .map_err(|e| e.to_string())?
+            .take(limit + 1)
+            .read_to_end(&mut b)
+            .map_err(|e| e.to_string())?;
+        if b.len() as u64 > limit {
+            return Err("Checkpoint fuera del límite".into());
+        }
+        Ok(b)
+    };
+    let m: Value =
+        serde_json::from_slice(&read("checkpoint.json", 4096)?).map_err(|e| e.to_string())?;
+    let bytes = read("weights.f32le", (PARAMETERS * 4) as u64)?;
+    if m["schema"] != 1
+        || m["architecture"] != "boddy-positional-trigram-v1"
+        || m["parameters"] != PARAMETERS
+        || m["weights_sha256"] != hash(&bytes)
+        || bytes.len() != PARAMETERS * 4
+    {
+        return Err("Checkpoint incompatible o corrupto".into());
+    }
+    let w = bytes
+        .chunks_exact(4)
+        .map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+        .collect::<Vec<_>>();
+    if w.iter().any(|v| !v.is_finite()) {
+        return Err("Pesos no finitos".into());
+    }
+    Ok((m, w))
+}
+pub fn generate(root: &Path, id: &str, prompt: &str) -> Result<Value, String> {
+    let (_, weights) = load(root, id)?;
+    let (text, ended) = predict(&weights, prompt)?;
+    Ok(
+        json!({"model":id,"text":text,"ended":ended,"backend":"CPU","llm_calls":0,"verified":false,"scope":"expresiones educativas conocidas; no ejecutar"}),
+    )
+}
+pub fn train(root: &Path, dataset_id: &str, epochs: u64) -> Result<Value, String> {
+    if !(1..=100).contains(&epochs) {
+        return Err("Épocas: 1..100".into());
+    }
+    let data = super::distillation::read(root, dataset_id)?;
+    let corpus = data["training_text"].as_str().ok_or("Corpus ausente")?;
+    let rows = rows(corpus)?;
+    let mut weights = vec![0.0; PARAMETERS];
+    let before = exam(&weights)?;
+    let loss_before = loss(&weights, &rows);
+    fit(&mut weights, &rows, epochs);
+    let after = exam(&weights)?;
+    let loss_after = loss(&weights, &rows);
+    let id = format!(
+        "pos-{}",
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_err(|e| e.to_string())?
+            .as_nanos()
+    );
+    let rel = format!("{SCOPE}/{id}");
+    boddy_reader::plain_path(root, Path::new(&rel))?;
+    fs::create_dir(root.join(&rel)).map_err(|e| e.to_string())?;
+    let bytes = weights
+        .iter()
+        .flat_map(|x| x.to_le_bytes())
+        .collect::<Vec<_>>();
+    let manifest = json!({"schema":1,"architecture":"boddy-positional-trigram-v1","id":id,"parameters":PARAMETERS,
+        "weights_sha256":hash(&bytes),"dataset":dataset_id,"training_sha256":data["training_sha256"],"teacher_model":data["teacher_model"],
+        "epochs":epochs,"pretrained_weights":null});
+    super::write_new(&root.join(&rel).join("weights.f32le"), &bytes)?;
+    super::write_new(
+        &root.join(&rel).join("checkpoint.json"),
+        &serde_json::to_vec(&manifest).map_err(|e| e.to_string())?,
+    )?;
+    let (_, reloaded) = load(root, &id)?;
+    if weights
+        .iter()
+        .zip(&reloaded)
+        .any(|(a, b)| a.to_bits() != b.to_bits())
+        || exam(&reloaded)? != after
+    {
+        return Err("Recuperación posicional no exacta".into());
+    }
+    let report = json!({"id":id,"parameters":PARAMETERS,"backend":"CPU sparse features + learned positional decoder","weights_bytes":bytes.len(),
+        "corpus":dataset_id,"epochs":epochs,"loss":{"before":loss_before,"after":loss_after},"exam":{"before":before,"after":after},"checkpoint_roundtrip":true,
+        "llm_calls":0,"production_model_changed":false});
+    super::write_new(
+        &root.join(rel).join("metrics.json"),
+        &serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?,
+    )?;
+    Ok(report)
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn decoder_learns_bytes_instead_of_replaying_answer() {
+        let rows =
+            rows("objetivo suma: a+b\nrust suma: a+b\nobjetivo resta: a-b\nrust resta: a-b\n")
+                .unwrap();
+        let mut w = vec![0.0; PARAMETERS];
+        let before = loss(&w, &rows);
+        fit(&mut w, &rows, 30);
+        assert!(loss(&w, &rows) < before);
+        assert_eq!(predict(&w, "prueba suma: ").unwrap(), ("a+b".into(), true));
+        assert_eq!(predict(&w, "prueba resta: ").unwrap(), ("a-b".into(), true));
+        assert!(predict(&w, "").is_err());
+    }
+}

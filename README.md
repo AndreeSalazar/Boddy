@@ -115,6 +115,11 @@ La capacidad real del motor se consulta antes de preparar el chat; si
 pides 8K con el perfil de 4K, Boddy aplica el presupuesto menor.
 El lanzador no reinicia una instancia que ya esté atendiendo.
 
+## Destilación del generador propio
+
+El laboratorio [Destilación Rust](docs/DESTILACION.md) reúne ejemplos de Qwen
+verificados y entrena Attention independiente con examen de generación.
+
 ## Autoescuela Rust
 
 `autoescuela-rust --estado` diagnostica una habilidad vigente o ausente;

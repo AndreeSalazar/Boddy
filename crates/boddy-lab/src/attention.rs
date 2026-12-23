@@ -66,12 +66,44 @@ fn load(root: &Path, id: &str) -> Result<(Value, Vec<f32>), String> {
     }
     Ok((m, w))
 }
-fn evaluate(graph: &Graph, w: &[f32], tokens: &[u32]) -> Result<Value, String> {
-    let count = (tokens.len() - C.context).min(64);
+fn windows(text: &str, response_only: bool) -> Result<(Vec<u32>, Vec<usize>), String> {
+    if !response_only {
+        let tokens = encode(text);
+        let starts = (0..tokens.len().saturating_sub(C.context)).collect::<Vec<_>>();
+        if starts.is_empty() {
+            return Err("Corpus sin contextos".into());
+        }
+        return Ok((tokens, starts));
+    }
+    let mut tokens = Vec::new();
+    let mut starts = Vec::new();
+    for line in text.lines() {
+        let (prefix, answer) = line
+            .split_once(": ")
+            .ok_or("Fila sin separación prompt/respuesta")?;
+        if prefix.is_empty() || answer.is_empty() {
+            return Err("Fila vacía".into());
+        }
+        tokens.extend(std::iter::repeat(32).take(C.context));
+        tokens.extend(encode(prefix));
+        tokens.extend(encode(": "));
+        for b in answer.bytes().chain(std::iter::once(b'\n')) {
+            starts.push(tokens.len() - C.context);
+            tokens.push(u32::from(b));
+        }
+    }
+    if starts.is_empty() {
+        return Err("Corpus sin respuestas".into());
+    }
+    Ok((tokens, starts))
+}
+
+fn evaluate(graph: &Graph, w: &[f32], tokens: &[u32], starts: &[usize]) -> Result<Value, String> {
+    let count = starts.len().min(64);
     let mut loss = 0.0;
     let mut correct = 0;
     for i in 0..count {
-        let p = i * (tokens.len() - C.context) / count;
+        let p = starts[i * starts.len() / count];
         let e = graph
             .evaluate(w, &tokens[p..p + C.context], tokens[p + C.context], false)
             .map_err(str::to_string)?;
@@ -112,7 +144,7 @@ fn utf8_allowed(bytes: &[u8], b: u8) -> bool {
         }
     }
 }
-fn generate(w: &[f32], prefix: &str, count: usize) -> Result<String, String> {
+pub(super) fn generate(w: &[f32], prefix: &str, count: usize) -> Result<String, String> {
     if prefix.len() > 512 || !(1..=128).contains(&count) {
         return Err("Attention: prefijo hasta 512 bytes; salida 1..128 bytes".into());
     }
@@ -161,10 +193,6 @@ pub fn train_profile(
     parent: Option<&str>,
     profile: &str,
 ) -> Result<Value, String> {
-    if !(1..=1000).contains(&steps) {
-        return Err("Attention: 1 a 1000 pasos".into());
-    }
-    let started = Instant::now();
     let (training_text, validation_text, corpus_hash) = match profile {
         "general-v1" => {
             let lines: Vec<_> = CORPUS.split_inclusive('\n').collect();
@@ -182,8 +210,54 @@ pub fn train_profile(
         ),
         _ => return Err("Perfil de aprendizaje desconocido".into()),
     };
-    let training = encode(&training_text);
-    let validation = encode(&validation_text);
+    train_texts(
+        root,
+        steps,
+        parent,
+        profile,
+        (training_text, validation_text, corpus_hash),
+        Value::Null,
+    )
+}
+
+pub(super) fn train_distillation(
+    root: &Path,
+    steps: u64,
+    parent: Option<&str>,
+    training: String,
+    validation: String,
+    provenance: Value,
+) -> Result<Value, String> {
+    let corpus_hash = hash(training.as_bytes());
+    train_texts(
+        root,
+        steps,
+        parent,
+        "distill-rust-v1",
+        (training, validation, corpus_hash),
+        provenance,
+    )
+}
+
+fn train_texts(
+    root: &Path,
+    steps: u64,
+    parent: Option<&str>,
+    profile: &str,
+    texts: (String, String, String),
+    teacher: Value,
+) -> Result<Value, String> {
+    if !(1..=1000).contains(&steps) {
+        return Err("Attention: 1 a 1000 pasos".into());
+    }
+    let started = Instant::now();
+    let (training_text, validation_text, corpus_hash) = texts;
+    if training_text.len() <= C.context || validation_text.len() <= C.context {
+        return Err("Corpus demasiado corto".into());
+    }
+    let response_only = !teacher.is_null();
+    let (training, train_starts) = windows(&training_text, response_only)?;
+    let (validation, valid_starts) = windows(&validation_text, response_only)?;
     let graph = Graph::build(C).map_err(str::to_string)?;
     let mut sampler = Rng(42);
     let mut completed = 0;
@@ -191,8 +265,17 @@ pub fn train_profile(
     let initial = if let Some(id) = parent {
         let (m, w) = load(root, id)?;
         let same_profile = m["training_profile"].as_str().unwrap_or("general-v1") == profile;
+        let protocol = if response_only {
+            "distillation-response-sgd-clip1-v1"
+        } else {
+            "attention-sgd-clip1-v1"
+        };
         if (same_profile && m["corpus_sha256"] != corpus_hash)
-            || m["training_protocol"] != "attention-sgd-clip1-v1"
+            || m["training_protocol"] != protocol
+            || (response_only
+                && (!same_profile
+                    || m["teacher_provenance"] != teacher
+                    || m["validation_sha256"] != hash(validation_text.as_bytes())))
         {
             return Err("Corpus o protocolo Attention incompatible".into());
         }
@@ -211,9 +294,14 @@ pub fn train_profile(
         initialize(C, 1337).map_err(str::to_string)?
     };
     let total = completed.checked_add(steps).ok_or("Pasos fuera de rango")?;
-    let before_train = evaluate(&graph, &initial, &training)?;
-    let before_valid = evaluate(&graph, &initial, &validation)?;
-    let start = sampler.next_u32() as usize % (training.len() - C.context);
+    let generation_before = if teacher.is_null() {
+        Value::Null
+    } else {
+        super::distillation::generation_exam(&initial)?
+    };
+    let before_train = evaluate(&graph, &initial, &training, &train_starts)?;
+    let before_valid = evaluate(&graph, &initial, &validation, &valid_starts)?;
+    let start = train_starts[sampler.next_u32() as usize % train_starts.len()];
     let input = &training[start..start + C.context];
     let target = training[start + C.context];
     let reference = graph
@@ -250,17 +338,17 @@ pub fn train_profile(
     let mut curve = vec![json!({"step":0,"train_loss":before_train["loss"]})];
     for step in 1..=steps {
         if step > 1 {
-            let p = sampler.next_u32() as usize % (training.len() - C.context);
+            let p = train_starts[sampler.next_u32() as usize % train_starts.len()];
             gpu.step(&training[p..p + C.context], training[p + C.context], 0.03)?;
         }
         if step % 100 == 0 || step == steps {
             let w = gpu.weights()?;
-            curve.push(json!({"step":step,"train_loss":evaluate(&graph,&w,&training)?["loss"]}));
+            curve.push(json!({"step":step,"train_loss":evaluate(&graph,&w,&training,&train_starts)?["loss"]}));
         }
     }
     let w = gpu.weights()?;
-    let after_train = evaluate(&graph, &w, &training)?;
-    let after_valid = evaluate(&graph, &w, &validation)?;
+    let after_train = evaluate(&graph, &w, &training, &train_starts)?;
+    let after_valid = evaluate(&graph, &w, &validation, &valid_starts)?;
     let sample_prefix = if profile == "rust-v1" {
         "fn completar(a: i32, b: i32) -> i32 {\n// objetivo: suma\n"
     } else {
@@ -279,7 +367,11 @@ pub fn train_profile(
     let dir = root.join(&relative);
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let bytes: Vec<u8> = w.iter().flat_map(|v| v.to_le_bytes()).collect();
-    let manifest = json!({"schema":1,"model":NAME,"architecture":"boddy-causal-byte-transformer-v1","context":C.context,"dimension":C.dimension,"feed_forward":C.feed_forward,"tokenizer":"utf8-bytes-256-v1","weights_bytes":bytes.len(),"weights_sha256":hash(&bytes),"seed":1337,"sampler_state":sampler.0,"completed_steps":total,"parent_id":parent,"corpus_sha256":corpus_hash,"validation_sha256":hash(validation_text.as_bytes()),"training_profile":profile,"training_protocol":"attention-sgd-clip1-v1","pretrained_weights":null});
+    let mut manifest = json!({"schema":1,"model":NAME,"architecture":"boddy-causal-byte-transformer-v1","context":C.context,"dimension":C.dimension,"feed_forward":C.feed_forward,"tokenizer":"utf8-bytes-256-v1","weights_bytes":bytes.len(),"weights_sha256":hash(&bytes),"seed":1337,"sampler_state":sampler.0,"completed_steps":total,"parent_id":parent,"corpus_sha256":corpus_hash,"validation_sha256":hash(validation_text.as_bytes()),"training_profile":profile,"training_protocol":"attention-sgd-clip1-v1","pretrained_weights":null});
+    if !teacher.is_null() {
+        manifest["teacher_provenance"] = teacher.clone();
+        manifest["training_protocol"] = json!("distillation-response-sgd-clip1-v1");
+    }
     let metadata = serde_json::to_vec(&manifest).map_err(|e| e.to_string())?;
     super::write_new(&dir.join("weights.f32le"), &bytes)?;
     super::write_new(&dir.join("checkpoint.json"), &metadata)?;
@@ -298,6 +390,12 @@ pub fn train_profile(
     report["validation_sha256"] = json!(hash(validation_text.as_bytes()));
     report["training_profile"] = json!(profile);
     report["resume_kind"] = json!(resume_kind);
+    if !teacher.is_null() {
+        report["provenance"] = teacher;
+        report["objective"] = json!("response_only_next_byte");
+        report["train_response_contexts"] = json!(train_starts.len());
+        report["generation_exam"] = json!({"before":generation_before,"after":super::distillation::generation_exam(&restored)?});
+    }
     super::write_new(
         &dir.join("metrics.json"),
         &serde_json::to_vec(&report).map_err(|e| e.to_string())?,
@@ -432,6 +530,24 @@ impl Ranker {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn response_windows_exclude_prompt_and_previous_rows() {
+        let (tokens, starts) = windows("uno: a + b\ndos: a - b\n", true).unwrap();
+        let targets = starts
+            .iter()
+            .map(|p| tokens[p + C.context] as u8)
+            .collect::<Vec<_>>();
+        assert_eq!(targets, b"a + b\na - b\n");
+        assert_eq!(
+            &tokens[starts[0]..starts[0] + C.context],
+            &encode("           uno: ")
+        );
+        assert_eq!(
+            &tokens[starts[6]..starts[6] + C.context],
+            &encode("           dos: ")
+        );
+        assert!(windows("sin separador", true).is_err());
+    }
     #[test]
     fn utf8_mask_rejects_overlong_and_surrogates() {
         assert!(!utf8_allowed(&[224], 128));

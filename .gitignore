@@ -8,6 +8,7 @@
 /data/evaluations/
 /data/lab/
 /data/attention/
+/data/distillation/
 /data/rust-school/
 /data/library/
 /.super-grafo-cache*

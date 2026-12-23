@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "teacher": "qwen2.5-coder-7b",
+  "teacher_usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 213,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 278
+  },
+  "dataset": "distill-1798028672598175200",
+  "training_sha256": "8610bfd6399b5eb2eabb5d4271d5a15f073b73ffccb494c9b283e28537002546",
+  "answers_verified": 6,
+  "training_rows": 24,
+  "attention": {
+    "id": "attn-1798028870865699100",
+    "parameters": 10544,
+    "steps": 4000,
+    "validation_loss_after": 0.6194601655006409,
+    "generated": 0,
+    "total": 6
+  },
+  "positional": {
+    "id": "pos-1798028939124613700",
+    "parameters": 294912,
+    "weights_bytes": 1179648,
+    "epochs": 50,
+    "loss": {
+      "after": 0.010295417159795761,
+      "before": 4.564345836639404
+    },
+    "generation_exam": {
+      "after": {
+        "items": [
+          {
+            "expected": "a + b",
+            "generated": "a + b",
+            "passed": true,
+            "prompt": "prueba suma: "
+          },
+          {
+            "expected": "a + b",
+            "generated": "a + b",
+            "passed": true,
+            "prompt": "necesito suma: "
+          },
+          {
+            "expected": "a - b",
+            "generated": "a - b",
+            "passed": true,
+            "prompt": "prueba resta: "
+          },
+          {
+            "expected": "a - b",
+            "generated": "a - b",
+            "passed": true,
+            "prompt": "necesito resta: "
+          },
+          {
+            "expected": "a * b",
+            "generated": "a * b",
+            "passed": true,
+            "prompt": "prueba producto: "
+          },
+          {
+            "expected": "a * b",
+            "generated": "a * b",
+            "passed": true,
+            "prompt": "necesito producto: "
+          },
+          {
+            "expected": "a.max(b)",
+            "generated": "a.max(b)",
+            "passed": true,
+            "prompt": "prueba mayor: "
+          },
+          {
+            "expected": "a.max(b)",
+            "generated": "a.max(b)",
+            "passed": true,
+            "prompt": "necesito mayor: "
+          },
+          {
+            "expected": "a.min(b)",
+            "generated": "a.min(b)",
+            "passed": true,
+            "prompt": "prueba menor: "
+          },
+          {
+            "expected": "a.min(b)",
+            "generated": "a.min(b)",
+            "passed": true,
+            "prompt": "necesito menor: "
+          },
+          {
+            "expected": "a.abs()",
+            "generated": "a.abs()",
+            "passed": true,
+            "prompt": "prueba absoluto: "
+          },
+          {
+            "expected": "a.abs()",
+            "generated": "a.abs()",
+            "passed": true,
+            "prompt": "necesito absoluto: "
+          }
+        ],
+        "passed": 12,
+        "total": 12
+      },
+      "before": {
+        "items": [
+          {
+            "expected": "a + b",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "prueba suma: "
+          },
+          {
+            "expected": "a + b",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "necesito suma: "
+          },
+          {
+            "expected": "a - b",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "prueba resta: "
+          },
+          {
+            "expected": "a - b",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "necesito resta: "
+          },
+          {
+            "expected": "a * b",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "prueba producto: "
+          },
+          {
+            "expected": "a * b",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "necesito producto: "
+          },
+          {
+            "expected": "a.max(b)",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "prueba mayor: "
+          },
+          {
+            "expected": "a.max(b)",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "necesito mayor: "
+          },
+          {
+            "expected": "a.min(b)",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "prueba menor: "
+          },
+          {
+            "expected": "a.min(b)",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "necesito menor: "
+          },
+          {
+            "expected": "a.abs()",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "prueba absoluto: "
+          },
+          {
+            "expected": "a.abs()",
+            "generated": "~~~~~~~~~~~~",
+            "passed": false,
+            "prompt": "necesito absoluto: "
+          }
+        ],
+        "passed": 0,
+        "total": 12
+      }
+    },
+    "checkpoint_roundtrip": true
+  },
+  "limits": "Known operations, held-out prompt forms only; no general programming; no production activation"
+}

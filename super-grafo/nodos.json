@@ -138,7 +138,7 @@
     {
       "id": "boddy-lab",
       "path": "crates/boddy-lab",
-      "purpose": "Experimentos Tiny y Attention: corpus, entrenamiento, evaluacion, registro y checkpoints propios",
+      "purpose": "Experimentos Tiny y Attention: destilacion verificada, corpus, entrenamiento, evaluacion y checkpoints propios",
       "status": "implemented",
       "no_std": false,
       "dependencies": [

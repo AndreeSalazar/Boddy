@@ -26,7 +26,7 @@ de la herramienta `guardar`: el ejecutable disponible aÃºn no la implementa.
 | `crates/boddy-app` | Casos de uso de la aplicacion (implemented) | boddy-agent, boddy-catalog, boddy-core, boddy-desktop, boddy-inference, boddy-lab, boddy-library, boddy-reader, boddy-supergrafo, boddy-telemetry |
 | `crates/boddy-catalog` | Catalogo documental local (implemented) |  |
 | `crates/boddy-desktop` | Acciones manuales de escritorio registradas y auditadas (implemented) | boddy-reader |
-| `crates/boddy-lab` | Experimentos Tiny y Attention: corpus, entrenamiento, evaluacion, registro y checkpoints propios (implemented) | boddy-neural, boddy-reader, boddy-rust-tasks, boddy-transformer, boddy-wgpu |
+| `crates/boddy-lab` | Experimentos Tiny y Attention: destilacion verificada, corpus, entrenamiento, evaluacion y checkpoints propios (implemented) | boddy-neural, boddy-reader, boddy-rust-tasks, boddy-transformer, boddy-wgpu |
 | `crates/boddy-neural` | MLP no_std de siguiente caracter y gradientes CPU de referencia (implemented) |  |
 | `crates/boddy-transformer` | Decoder no_std con embeddings, atencion causal, RMSNorm y autodiferenciacion de referencia (implemented) |  |
 | `gpu/wgpu` | Entrenamiento MLP y cinta Transformer con shaders propios y tipos WGPU privados (implemented) | boddy-neural, boddy-transformer |

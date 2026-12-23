@@ -37,7 +37,7 @@ Catalogo documental local. Estado: implemented. Dependencias: ninguna.
 Acciones manuales de escritorio registradas y auditadas. Estado: implemented. Dependencias: boddy-reader.
 
 ## crates/boddy-lab
-Experimentos Tiny y Attention: corpus, entrenamiento, evaluacion, registro y checkpoints propios. Estado: implemented. Dependencias: boddy-neural, boddy-reader, boddy-rust-tasks, boddy-transformer, boddy-wgpu.
+Experimentos Tiny y Attention: destilacion verificada, corpus, entrenamiento, evaluacion y checkpoints propios. Estado: implemented. Dependencias: boddy-neural, boddy-reader, boddy-rust-tasks, boddy-transformer, boddy-wgpu.
 
 ## crates/boddy-neural
 MLP no_std de siguiente caracter y gradientes CPU de referencia. Estado: implemented. Dependencias: ninguna.
