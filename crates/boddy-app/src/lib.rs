@@ -1,6 +1,7 @@
 mod calculator;
 mod chat_library;
 mod dialogue;
+mod session_context;
 mod self_model;
 mod knowledge_chat;
 mod knowledge_flow;
@@ -442,7 +443,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     root(),
                     question,
                     r["confirmed"].as_str(),
-                    r["model"].as_str()
+                    r["model"].as_str(),
+                    &session_context::validate(r.get("history"))?
                 )?
             );
             Ok(())

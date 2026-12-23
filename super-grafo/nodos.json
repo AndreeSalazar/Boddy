@@ -285,6 +285,22 @@
       "layer": 0
     },
     {
+      "id": "session-context",
+      "path": "crates/boddy-app/src/session_context.rs",
+      "purpose": "Historial efimero acotado; contexto de dialogo y consulta de evidencia, nunca autoridad de acciones",
+      "status": "implemented",
+      "dependencies": [],
+      "layer": 1
+    },
+    {
+      "id": "python-library-bridge",
+      "path": "crates/boddy-supergrafo/src/lib.rs",
+      "purpose": "Consulta de biblioteca CPython local de SUPER GRAFO: citas vigentes y FTS5, no generacion",
+      "status": "implemented",
+      "dependencies": [],
+      "layer": 1
+    },
+    {
       "id": "formal-logic",
       "path": "crates/boddy-app/src/logic.rs",
       "purpose": "Prueba proposicional Rust acotada y contraejemplos; doble formalizacion local opcional, no prueba del significado natural",

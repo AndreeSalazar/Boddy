@@ -137,6 +137,7 @@ pub fn run(
     question: &str,
     confirmed: Option<&str>,
     model: Option<&str>,
+    history: &[Value],
 ) -> Result<Value, String> {
     if confirmed.is_none() && model.is_none() {
         if let Some(code)=question.strip_prefix("/rastrea-python ").or_else(||question.strip_prefix("/trace-python ")){
@@ -156,6 +157,20 @@ pub fn run(
             return Ok(super::logic::natural(input));
         }
     }
+    if confirmed.is_none() && model.is_none() {
+        if let Some(q)=question.strip_prefix("/python-biblioteca ").or_else(||question.strip_prefix("/python-library ")) {
+            let pack = boddy_supergrafo::python_library(root,q)?;
+            let rows = pack["matches"].as_array().ok_or("Catalogo Python invalido")?;
+            let mut text=String::from("SUPER GRAFO: coincidencias en CPython instalado. No son conclusiones verificadas sobre tu pregunta.");
+            if rows.is_empty(){text.push_str("\nNo hay coincidencias vigentes.");}
+            for row in rows.iter().take(5) {
+                if let (Some(module),Some(symbol),Some(line),Some(doc),Some(quote))=(row["module"].as_str(),row["symbol"].as_str(),row["line"].as_u64(),row["doc_excerpt"].as_str(),row["quote"].as_str()){
+                    text.push_str(&format!("\n\n{module}.py:{line} · {symbol}\n{quote}\n{doc}"));
+                }
+            }
+            return Ok(json!({"status":"reply","intent":"python_library","model":"super-grafo-python-biblioteca","content":text,"executed":false,"free_form_model_generation":false,"source_catalog":pack}));
+        }
+    }
     const HOST_INTENT: &str = "boddy-host-intent-v1";
     if let (Some(action),Some(HOST_INTENT))=(confirmed,model){
         let q=neural::normalize(question)?;
@@ -170,13 +185,13 @@ pub fn run(
     }
     if confirmed.is_none() && model.is_none() {
         if let Some(q)=question.strip_prefix("/razona-memoria ").or_else(||question.strip_prefix("/reason-memory ")) {
-            return super::reason::respond_grounded(root,q);
+            return super::reason::respond_grounded(root,q,history);
         }
     }
     // Explicit reasoning mode uses local inference, never PC actions.
     if confirmed.is_none() && model.is_none() {
         if let Some(q) = question.strip_prefix("/razona ").or_else(|| question.strip_prefix("/reason ")).or_else(|| question.strip_prefix("razona ")) {
-            return super::reason::respond(root, q, true);
+            return super::reason::respond(root, q, true, history);
         }
     }
     // Creative mode is a preference, not a forced intent. Never pass generated text to tools.
@@ -245,7 +260,7 @@ pub fn run(
             (q.contains("rust")&&!t.source.starts_with("python")||q.contains("python")&&t.source.starts_with("python"))){
             return lookup(root,HOST_INTENT,if topic.source.starts_with("python"){"web_python"}else{"web_rust"},&q);
         }
-        return super::reason::respond(root,question,false);
+        return super::reason::respond(root,question,false,history);
     }
     let id = match (confirmed, model) {
         (Some(_), Some(m)) => m.to_owned(),
@@ -273,14 +288,14 @@ pub fn run(
             let state=boddy_resident::status(root)?;
             Ok(reply(format!("La escuela está {}. Estoy reuniendo evidencia de tus proyectos y corrigiendo lo que puedo verificar. Si termino el material, esperaré nuevas lecciones; no fingiré aprender por repetir.",state["last_event"]["state"].as_str().unwrap_or("sin verificar")),&id,intent))
         }
-        "creative" if confirmed.is_none() && model.is_none()=>super::reason::respond(root,question,false),
+        "creative" if confirmed.is_none() && model.is_none()=>super::reason::respond(root,question,false,history),
         "creative"=>Ok(reply("Mi idea: elijamos una tarea pequeña y real, construyamos un prototipo y midamos si funciona. Después buscamos mejoras. Si quieres ideas abiertas de una historia o un juego, todavía necesito el motor generativo de Studio.",&id,intent)),
         "web_rust"|"web_python"=>lookup(root,&id,intent,q),
         "resident_status"|"resources"|"source_list"|"open_project"|"open_graph"=>{
             if question.contains([';','&','|','>','<','/','\\',':']){return Ok(reply("No ejecutaré una acción con separadores de comandos.",&id,"abstain"));}
             super::pc_plan::route(root,&id,q,intent,confirmed)
         }
-        _ if confirmed.is_none() && model.is_none() => super::reason::respond(root,question,false),
+        _ if confirmed.is_none() && model.is_none() => super::reason::respond(root,question,false,history),
         _=>Ok(reply("No tengo evidencia o una capacidad local suficiente para eso. Reformúlalo o explícame qué quieres lograr.",&id,"abstain")),
     }
 }

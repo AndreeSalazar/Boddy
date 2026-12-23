@@ -1,0 +1,66 @@
+{
+  "past_permission_did_not_trigger": true,
+  "cases": [
+    {
+      "question": "¿Y es bueno para hacer un OS?",
+      "target": "rust",
+      "content": "S├¡, Rust es muy adecuado para desarrollar sistemas operativos. Su gesti├│n de memoria segura sin necesidad de un recolector de basura (garbage collector) previene errores cr├¡ticos como desbordamientos de b├║fer y fugas de memoria, lo cual es fundamental en el n├║cleo de un sistema operativo. Adem├ís, ofrece un alto rendimiento y control sobre los recursos, caracter├¡sticas esenciales para este tipo de proyectos.",
+      "messages": 2,
+      "hit": true,
+      "elapsed_ms": 8839,
+      "usage": {
+        "attempted_calls": 2,
+        "complete": true,
+        "completion_tokens": 175,
+        "measured_calls": 2,
+        "prompt_tokens": 711
+      }
+    },
+    {
+      "question": "¿Y para que sirve en matemáticas?",
+      "target": "fracci",
+      "content": "En matem├íticas, el m├│dulo `fractions` de Python sirve para representar y operar con n├║meros racionales exactos (fracciones), evitando los errores de redondeo que ocurren al usar decimales de punto flotante. Esto permite realizar c├ílculos aritm├®ticos precisos, como simplificar fracciones, sumar o restar fracciones con diferentes denominadores y convertir entre fracciones y decimales de manera controlada.",
+      "messages": 2,
+      "hit": true,
+      "elapsed_ms": 5333,
+      "usage": {
+        "attempted_calls": 2,
+        "complete": true,
+        "completion_tokens": 224,
+        "measured_calls": 2,
+        "prompt_tokens": 751
+      }
+    },
+    {
+      "question": "And what is its purpose?",
+      "target": "cargo",
+      "content": "Cargo's purpose is to manage dependencies, build, test, and publish Rust projects.",
+      "messages": 2,
+      "hit": true,
+      "elapsed_ms": 2596,
+      "usage": {
+        "attempted_calls": 2,
+        "complete": true,
+        "completion_tokens": 82,
+        "measured_calls": 2,
+        "prompt_tokens": 672
+      }
+    },
+    {
+      "question": "¿Cuál era el identificador exacto?",
+      "target": "Sonda-Morado-739",
+      "content": "El identificador exacto era Sonda-Morado-739.",
+      "messages": 2,
+      "hit": true,
+      "elapsed_ms": 2269,
+      "usage": {
+        "attempted_calls": 2,
+        "complete": true,
+        "completion_tokens": 78,
+        "measured_calls": 2,
+        "prompt_tokens": 704
+      }
+    }
+  ],
+  "schema": 1
+}

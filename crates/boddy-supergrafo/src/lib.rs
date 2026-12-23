@@ -145,6 +145,15 @@ pub fn web_rust(root: &Path, request: &serde_json::Value) -> Result<serde_json::
     serde_json::from_slice(&read_command(command, root)?).map_err(|e| e.to_string())
 }
 
+/// Local CPython catalog, fixed executable and bounded read-only query.
+pub fn python_library(root: &Path, query: &str) -> Result<serde_json::Value, String> {
+    if query.trim().is_empty() || query.len() > 180 || query.chars().any(char::is_control) {
+        return Err("Consulta Python fuera del presupuesto".into());
+    }
+    let mut command = Command::new(binary()?);
+    command.arg("--python-biblioteca").arg(query);
+    serde_json::from_slice(&read_command(command, root)?).map_err(|e| e.to_string())
+}
 pub fn knowledge(
     root: &Path,
     save: bool,

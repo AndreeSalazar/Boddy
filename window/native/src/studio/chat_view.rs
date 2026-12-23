@@ -19,13 +19,57 @@ impl Mode {
     }
 }
 
+fn local_history(q: &str, history: &[(bool, String, Mode)]) -> Vec<serde_json::Value> {
+    // Studio has just appended the current question. Take only prior complete
+    // contiguous Local pairs, not other modes, open requests or approvals.
+    let Some((true, last, Mode::Local)) = history.last() else {
+        return Vec::new();
+    };
+    if last != q {
+        return Vec::new();
+    }
+    let mut tail = Vec::new();
+    let mut previous = &history[..history.len() - 1];
+    while previous.len() >= 2 && tail.len() < 6 {
+        let end = previous.len();
+        let ((true, user, Mode::Local), (false, assistant, Mode::Local)) =
+            (&previous[end - 2], &previous[end - 1])
+        else {
+            break;
+        };
+        if user.len() > 1000
+            || assistant.len() > 1000
+            || user.trim().is_empty()
+            || assistant.trim().is_empty()
+        {
+            break;
+        }
+        let mut candidate = vec![
+            json!({"role":"user","content":user}),
+            json!({"role":"assistant","content":assistant}),
+        ];
+        candidate.extend(tail.iter().cloned());
+        if serde_json::to_vec(&candidate).map_or(true, |b| b.len() > 2300)
+            || serde_json::to_vec(&json!({"question":q,"history":candidate}))
+                .map_or(true, |b| b.len() > 4096)
+        {
+            break;
+        }
+        tail = candidate;
+        previous = &previous[..end - 2];
+    }
+    tail
+}
 fn chat_request(
     mode: Mode,
     q: &str,
     history: &[(bool, String, Mode)],
 ) -> (&'static str, serde_json::Value) {
     match mode {
-        Mode::Local => ("dialogo", json!({"question":q})),
+        Mode::Local => (
+            "dialogo",
+            json!({"question":q,"history":local_history(q,history)}),
+        ),
         Mode::Creative => ("dialogo", json!({"question":format!("/crear {q}")})),
         Mode::Cpu => ("decision", json!({"pregunta":q})),
         Mode::Qwen => {
@@ -522,7 +566,7 @@ impl Studio {
 
 #[cfg(test)]
 mod tests {
-    use super::{chat_request, Mode};
+    use super::{Mode, chat_request};
     use serde_json::json;
     #[test]
     fn modes_route_to_distinct_services_and_never_confirm_automatically() {
@@ -532,7 +576,7 @@ mod tests {
         ];
         assert_eq!(
             chat_request(Mode::Local, "hola", &history),
-            ("dialogo", json!({"question":"hola"}))
+            ("dialogo", json!({"question":"hola","history":[]}))
         );
         assert_eq!(
             chat_request(Mode::Creative, "imagine a garden", &history).1["question"],
@@ -545,6 +589,32 @@ mod tests {
                 .unwrap()
                 .len(),
             1
+        );
+    }
+    #[test]
+    fn context_is_recent_complete_local_pairs_only() {
+        let h = vec![
+            (true, "private other mode".into(), Mode::Qwen),
+            (false, "never sent".into(), Mode::Qwen),
+            (true, "Rust".into(), Mode::Local),
+            (false, "Systems language".into(), Mode::Local),
+            (true, "¿Y para OS?".into(), Mode::Local),
+        ];
+        let p = chat_request(Mode::Local, "¿Y para OS?", &h).1;
+        assert_eq!(
+            p["history"],
+            json!([{"role":"user","content":"Rust"},{"role":"assistant","content":"Systems language"}])
+        );
+        assert!(p.get("confirmed").is_none());
+        assert_eq!(
+            chat_request(Mode::Local, "new", &[(true, "new".into(), Mode::Local)]).1["history"],
+            json!([])
+        );
+        let mut big = h;
+        big[3].1 = "x".repeat(1001);
+        assert_eq!(
+            chat_request(Mode::Local, "¿Y para OS?", &big).1["history"],
+            json!([])
         );
     }
 }
