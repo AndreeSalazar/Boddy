@@ -14,6 +14,12 @@ pub struct Memory {
     pub attempted_corpora: Vec<String>,
     #[serde(default)]
     pub correction_round: usize,
+    #[serde(default)]
+    pub pc_project: usize,
+    #[serde(default)]
+    pub pc_after: [usize; 3],
+    #[serde(default)]
+    pub pc_review_at: [u64; 3],
 }
 #[derive(Debug, PartialEq, Eq)]
 pub enum Action {

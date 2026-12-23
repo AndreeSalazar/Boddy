@@ -1,7 +1,7 @@
 {
   "teacher_calls": 0,
   "final_exam_reserved": true,
-  "follow_up": "pending",
+  "follow_up": "3 rounds evaluated; 2 trained CUDA, middle round no errors requiring training",
   "initial": {
     "memory": {
       "attempted_corpora": [
@@ -84,5 +84,482 @@
   "cuda_build": "13.3.73",
   "clippy": "pass",
   "schema": 1,
-  "interval_seconds": 120
+  "interval_seconds": 120,
+  "rounds": [
+    {
+      "memory": {
+        "attempted_corpora": [
+          "b29b053d7efe08edd342c07834deedd872999251d7d2a1a640975449566639ab",
+          "d169a0f0cf38d58cbf0396a64e9087ffb7029ca0f750358e75f327dc34eb6e31"
+        ],
+        "attempted_missing": false,
+        "attempted_revision": 2,
+        "correction_round": 1,
+        "verified_revision": 2,
+        "web_cursor": 0,
+        "web_refresh_at": 1798635398,
+        "web_retry_at": 0
+      },
+      "pid": 4852,
+      "result": {
+        "corrected": 2,
+        "development": [
+          {
+            "expected": "a.checked_add(b)",
+            "passed": true,
+            "prompt": "rust adiciona ambos operandos y devuelve Option si cabe",
+            "selected": "a.checked_add(b)"
+          },
+          {
+            "expected": "a.checked_sub(b)",
+            "passed": false,
+            "prompt": "rust sustrae el segundo entero con verificacion de limites",
+            "selected": "a.checked_add(b)"
+          },
+          {
+            "expected": "a.checked_div(b)",
+            "passed": true,
+            "prompt": "rust cociente entero con divisor nulo controlado",
+            "selected": "a.checked_div(b)"
+          },
+          {
+            "expected": "a.checked_rem(b)",
+            "passed": true,
+            "prompt": "rust residuo modulo seguro de dos operandos",
+            "selected": "a.checked_rem(b)"
+          },
+          {
+            "expected": "a.checked_abs()",
+            "passed": false,
+            "prompt": "rust magnitud positiva con comprobacion de i32 minimo",
+            "selected": "a.checked_mul(b)"
+          },
+          {
+            "expected": "gcd(a, b)",
+            "passed": true,
+            "prompt": "python calcula el divisor comun mas grande",
+            "selected": "gcd(a, b)"
+          },
+          {
+            "expected": "lcm(a, b)",
+            "passed": true,
+            "prompt": "python calcula el multiplo comun mas pequeno",
+            "selected": "lcm(a, b)"
+          },
+          {
+            "expected": "abs(a - b)",
+            "passed": true,
+            "prompt": "python diferencia en magnitud sin importar orden",
+            "selected": "abs(a - b)"
+          }
+        ],
+        "id": "distill4-1798031983721282400",
+        "new_corpus": true,
+        "round": 1,
+        "rows": 122,
+        "student": "pos-1798031709368175800",
+        "training_sha256": "c73e5d94e79aac627e9ccef675bc92ddd2f49ff39cf32efde5529a43398a933f"
+      },
+      "schema": 1,
+      "state": "self_correction",
+      "time_unix": 1798031983
+    },
+    {
+      "memory": {
+        "attempted_corpora": [
+          "b29b053d7efe08edd342c07834deedd872999251d7d2a1a640975449566639ab",
+          "d169a0f0cf38d58cbf0396a64e9087ffb7029ca0f750358e75f327dc34eb6e31",
+          "c73e5d94e79aac627e9ccef675bc92ddd2f49ff39cf32efde5529a43398a933f"
+        ],
+        "attempted_missing": false,
+        "attempted_revision": 2,
+        "correction_round": 1,
+        "verified_revision": 2,
+        "web_cursor": 0,
+        "web_refresh_at": 1798635398,
+        "web_retry_at": 0
+      },
+      "pid": 4852,
+      "result": {
+        "active_model_changed": false,
+        "dataset": "distill4-1798031983721282400",
+        "model": "pos-1798032233904498400",
+        "natural_exam": {
+          "items": [
+            {
+              "expected": "a.checked_add(b)",
+              "generated": "a.checked_sub(b)",
+              "passed": false,
+              "prompt": "rust agrega b a a y devuelve None si no cabe",
+              "selected": "a.checked_sub(b)",
+              "selection_passed": false
+            },
+            {
+              "expected": "a.checked_sub(b)",
+              "generated": "a.checked_aub(b)",
+              "passed": false,
+              "prompt": "rust quita b de a y detecta el limite negativo",
+              "selected": "a.checked_sub(b)",
+              "selection_passed": true
+            },
+            {
+              "expected": "a.checked_mul(b)",
+              "generated": "a.checked_mul(b)",
+              "passed": true,
+              "prompt": "rust obtiene el producto y None si no cabe",
+              "selected": "a.checked_mul(b)",
+              "selection_passed": true
+            },
+            {
+              "expected": "a.checked_div(b)",
+              "generated": "a.checked_rum(b)",
+              "passed": false,
+              "prompt": "rust reparte a en grupos de b sin panico",
+              "selected": "a.checked_rem(b)",
+              "selection_passed": false
+            },
+            {
+              "expected": "a.checked_rem(b)",
+              "generated": "a.checked_div(b)",
+              "passed": false,
+              "prompt": "rust calcula lo que sobra de dividir enteros sin excepcion",
+              "selected": "a.checked_div(b)",
+              "selection_passed": false
+            },
+            {
+              "expected": "a.checked_abs()",
+              "generated": "a.checked_abs()",
+              "passed": true,
+              "prompt": "rust valor sin signo de a con deteccion del minimo i32",
+              "selected": "a.checked_abs()",
+              "selection_passed": true
+            },
+            {
+              "expected": "gcd(a, b)",
+              "generated": "acd(a, b)",
+              "passed": false,
+              "prompt": "python mayor factor que divide ambos numeros",
+              "selected": "gcd(a, b)",
+              "selection_passed": true
+            },
+            {
+              "expected": "lcm(a, b)",
+              "generated": "acm(a, b)",
+              "passed": false,
+              "prompt": "python menor entero divisible por ambos numeros",
+              "selected": "lcm(a, b)",
+              "selection_passed": true
+            },
+            {
+              "expected": "isqrt(a)",
+              "generated": "isqrt(a)",
+              "passed": true,
+              "prompt": "python parte entera de la raiz de a",
+              "selected": "isqrt(a)",
+              "selection_passed": true
+            },
+            {
+              "expected": "abs(a - b)",
+              "generated": "a.c(a, b)",
+              "passed": false,
+              "prompt": "python separacion no negativa entre dos puntos a y b",
+              "selected": "pow(a, b)",
+              "selection_passed": false
+            },
+            {
+              "expected": "a * a",
+              "generated": "a * a",
+              "passed": true,
+              "prompt": "python area de un cuadrado de lado a",
+              "selected": "a * a",
+              "selection_passed": true
+            },
+            {
+              "expected": "pow(a, b)",
+              "generated": "pow(a, b)",
+              "passed": true,
+              "prompt": "python calcula el resultado de elevar la base a con exponente b",
+              "selected": "pow(a, b)",
+              "selection_passed": true
+            }
+          ],
+          "passed": 5,
+          "selection_passed": 8,
+          "total": 12
+        },
+        "parity": {
+          "compute_capability": "8.6",
+          "cpu_fit_ms": 2243.1485000000002,
+          "cuda_process_ms": 221,
+          "exam_identical": true,
+          "gpu_kernel_ms": 66.01433563232422,
+          "loss_abs": 0.0,
+          "vram_mib": 12287,
+          "weight_max_abs": 3.814697265625E-06
+        },
+        "passed": 36,
+        "total": 36
+      },
+      "schema": 1,
+      "state": "trained_cuda",
+      "time_unix": 1798032234
+    },
+    {
+      "memory": {
+        "attempted_corpora": [
+          "b29b053d7efe08edd342c07834deedd872999251d7d2a1a640975449566639ab",
+          "d169a0f0cf38d58cbf0396a64e9087ffb7029ca0f750358e75f327dc34eb6e31",
+          "c73e5d94e79aac627e9ccef675bc92ddd2f49ff39cf32efde5529a43398a933f"
+        ],
+        "attempted_missing": false,
+        "attempted_revision": 2,
+        "correction_round": 2,
+        "verified_revision": 2,
+        "web_cursor": 0,
+        "web_refresh_at": 1798635398,
+        "web_retry_at": 0
+      },
+      "pid": 4852,
+      "result": {
+        "corrected": 0,
+        "new_corpus": false,
+        "round": 2,
+        "student": "pos-1798032233904498400"
+      },
+      "schema": 1,
+      "state": "self_correction",
+      "time_unix": 1798032356
+    },
+    {
+      "memory": {
+        "attempted_corpora": [
+          "b29b053d7efe08edd342c07834deedd872999251d7d2a1a640975449566639ab",
+          "d169a0f0cf38d58cbf0396a64e9087ffb7029ca0f750358e75f327dc34eb6e31",
+          "c73e5d94e79aac627e9ccef675bc92ddd2f49ff39cf32efde5529a43398a933f"
+        ],
+        "attempted_missing": false,
+        "attempted_revision": 2,
+        "correction_round": 3,
+        "verified_revision": 2,
+        "web_cursor": 0,
+        "web_refresh_at": 1798635398,
+        "web_retry_at": 0
+      },
+      "pid": 4852,
+      "result": {
+        "corrected": 4,
+        "development": [
+          {
+            "expected": "a.checked_add(b)",
+            "passed": false,
+            "prompt": "rust comprueba si agregar dos i32 es representable",
+            "selected": "a.checked_rem(b)"
+          },
+          {
+            "expected": "a.checked_sub(b)",
+            "passed": false,
+            "prompt": "rust subtractor seguro de enteros con Option",
+            "selected": "a.checked_div(b)"
+          },
+          {
+            "expected": "a.checked_mul(b)",
+            "passed": true,
+            "prompt": "rust opera multiplicacion con resultado opcional",
+            "selected": "a.checked_mul(b)"
+          },
+          {
+            "expected": "a.checked_abs()",
+            "passed": true,
+            "prompt": "rust valor absoluto del signed i32 con error None",
+            "selected": "a.checked_abs()"
+          },
+          {
+            "expected": "lcm(a, b)",
+            "passed": true,
+            "prompt": "python menor multiplo de ambos enteros positivos",
+            "selected": "lcm(a, b)"
+          },
+          {
+            "expected": "abs(a - b)",
+            "passed": false,
+            "prompt": "python calcula magnitud de la resta de a y b",
+            "selected": "gcd(a, b)"
+          },
+          {
+            "expected": "a * a",
+            "passed": false,
+            "prompt": "python a elevado a dos usando multiplicacion",
+            "selected": "lcm(a, b)"
+          },
+          {
+            "expected": "pow(a, b)",
+            "passed": true,
+            "prompt": "python exponente b aplicado al entero a",
+            "selected": "pow(a, b)"
+          }
+        ],
+        "id": "distill4-1798032479319449600",
+        "new_corpus": true,
+        "round": 3,
+        "rows": 126,
+        "student": "pos-1798032233904498400",
+        "training_sha256": "6fefa0e78a5f2354a8b26ce93b96ad84caa759bf5dea6f9c5f840887dbb0eade"
+      },
+      "schema": 1,
+      "state": "self_correction",
+      "time_unix": 1798032479
+    },
+    {
+      "memory": {
+        "attempted_corpora": [
+          "b29b053d7efe08edd342c07834deedd872999251d7d2a1a640975449566639ab",
+          "d169a0f0cf38d58cbf0396a64e9087ffb7029ca0f750358e75f327dc34eb6e31",
+          "c73e5d94e79aac627e9ccef675bc92ddd2f49ff39cf32efde5529a43398a933f",
+          "6fefa0e78a5f2354a8b26ce93b96ad84caa759bf5dea6f9c5f840887dbb0eade"
+        ],
+        "attempted_missing": false,
+        "attempted_revision": 2,
+        "correction_round": 3,
+        "pc_after": [
+          0,
+          0,
+          0
+        ],
+        "pc_project": 0,
+        "pc_review_at": [
+          0,
+          0,
+          0
+        ],
+        "verified_revision": 2,
+        "web_cursor": 0,
+        "web_refresh_at": 1798635398,
+        "web_retry_at": 0
+      },
+      "pid": 13464,
+      "result": {
+        "active_model_changed": false,
+        "dataset": "distill4-1798032479319449600",
+        "model": "pos-1798032503745331200",
+        "natural_exam": {
+          "items": [
+            {
+              "expected": "a.checked_add(b)",
+              "generated": "a.checked_aub(b)",
+              "passed": false,
+              "prompt": "rust agrega b a a y devuelve None si no cabe",
+              "selected": "a.checked_sub(b)",
+              "selection_passed": false
+            },
+            {
+              "expected": "a.checked_sub(b)",
+              "generated": "a.checked_aub(b)",
+              "passed": false,
+              "prompt": "rust quita b de a y detecta el limite negativo",
+              "selected": "a.checked_sub(b)",
+              "selection_passed": true
+            },
+            {
+              "expected": "a.checked_mul(b)",
+              "generated": "a.checked_mul(b)",
+              "passed": true,
+              "prompt": "rust obtiene el producto y None si no cabe",
+              "selected": "a.checked_mul(b)",
+              "selection_passed": true
+            },
+            {
+              "expected": "a.checked_div(b)",
+              "generated": "a.checked_rum(b)",
+              "passed": false,
+              "prompt": "rust reparte a en grupos de b sin panico",
+              "selected": "a.checked_rem(b)",
+              "selection_passed": false
+            },
+            {
+              "expected": "a.checked_rem(b)",
+              "generated": "a.checked_div(b)",
+              "passed": false,
+              "prompt": "rust calcula lo que sobra de dividir enteros sin excepcion",
+              "selected": "a.checked_div(b)",
+              "selection_passed": false
+            },
+            {
+              "expected": "a.checked_abs()",
+              "generated": "a.checked_abs()",
+              "passed": true,
+              "prompt": "rust valor sin signo de a con deteccion del minimo i32",
+              "selected": "a.checked_abs()",
+              "selection_passed": true
+            },
+            {
+              "expected": "gcd(a, b)",
+              "generated": "acd(a, b)",
+              "passed": false,
+              "prompt": "python mayor factor que divide ambos numeros",
+              "selected": "gcd(a, b)",
+              "selection_passed": true
+            },
+            {
+              "expected": "lcm(a, b)",
+              "generated": "acm(a, b)",
+              "passed": false,
+              "prompt": "python menor entero divisible por ambos numeros",
+              "selected": "lcm(a, b)",
+              "selection_passed": true
+            },
+            {
+              "expected": "isqrt(a)",
+              "generated": "isqrt(a)",
+              "passed": true,
+              "prompt": "python parte entera de la raiz de a",
+              "selected": "isqrt(a)",
+              "selection_passed": true
+            },
+            {
+              "expected": "abs(a - b)",
+              "generated": "abs(a, b)",
+              "passed": false,
+              "prompt": "python separacion no negativa entre dos puntos a y b",
+              "selected": "abs(a - b)",
+              "selection_passed": true
+            },
+            {
+              "expected": "a * a",
+              "generated": "a * a",
+              "passed": true,
+              "prompt": "python area de un cuadrado de lado a",
+              "selected": "a * a",
+              "selection_passed": true
+            },
+            {
+              "expected": "pow(a, b)",
+              "generated": "aow(a, b)",
+              "passed": false,
+              "prompt": "python calcula el resultado de elevar la base a con exponente b",
+              "selected": "pow(a, b)",
+              "selection_passed": true
+            }
+          ],
+          "passed": 4,
+          "selection_passed": 9,
+          "total": 12
+        },
+        "parity": {
+          "compute_capability": "8.6",
+          "cpu_fit_ms": 2382.4474,
+          "cuda_process_ms": 207,
+          "exam_identical": true,
+          "gpu_kernel_ms": 68.92825317382812,
+          "loss_abs": 2.7939677238464355E-09,
+          "vram_mib": 12287,
+          "weight_max_abs": 3.337860107421875E-06
+        },
+        "passed": 36,
+        "total": 36
+      },
+      "schema": 1,
+      "state": "trained_cuda",
+      "time_unix": 1798032503
+    }
+  ]
 }

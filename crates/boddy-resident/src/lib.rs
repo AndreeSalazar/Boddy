@@ -1,5 +1,6 @@
 //! Resident: una acción deliberada por ciclo. No acciona ratón, shell ni LLM.
 mod journal;
+mod pc_study;
 mod planner;
 mod resources;
 use planner::{Action, Memory};
@@ -13,7 +14,7 @@ use boddy_agent::auto_web::SOURCES;
 const WEEK: u64 = 7 * 24 * 3600;
 const RETRY: u64 = 6 * 3600;
 
-fn tick(root: &Path, memory: &mut Memory, web: bool, cuda: bool) -> Result<(), String> {
+fn tick(root: &Path, memory: &mut Memory, web: bool, cuda: bool, pc: bool) -> Result<(), String> {
     let sample = resources::sample();
     if sample["allow_light_study"] != true {
         return journal::append(root, memory, "deferred", sample);
@@ -137,6 +138,11 @@ fn tick(root: &Path, memory: &mut Memory, web: bool, cuda: bool) -> Result<(), S
                     memory.web_refresh_at = time.saturating_add(WEEK);
                 }
             }
+            if pc && !journal::flag(root, "pause.flag")? && !journal::flag(root, "stop.flag")? {
+                if let Some(study) = pc_study::next(root, memory, journal::now())? {
+                    return journal::append(root, memory, "pc_study", study);
+                }
+            }
             journal::append(
                 root,
                 memory,
@@ -149,7 +155,14 @@ fn tick(root: &Path, memory: &mut Memory, web: bool, cuda: bool) -> Result<(), S
     }
 }
 
-pub fn run(root: &Path, seconds: u64, web: bool, cuda: bool, once: bool) -> Result<(), String> {
+pub fn run(
+    root: &Path,
+    seconds: u64,
+    web: bool,
+    cuda: bool,
+    pc: bool,
+    once: bool,
+) -> Result<(), String> {
     if !(60..=86400).contains(&seconds) {
         return Err("Intervalo de 60 a 86400 segundos.".into());
     }
@@ -162,7 +175,7 @@ pub fn run(root: &Path, seconds: u64, web: bool, cuda: bool, once: bool) -> Resu
         &root,
         &memory,
         "started",
-        json!({"interval_seconds":seconds,"web_enabled":web,"cuda_enabled":cuda}),
+        json!({"interval_seconds":seconds,"web_enabled":web,"cuda_enabled":cuda,"pc_study_enabled":pc}),
     )?;
     loop {
         if journal::flag(&root, "stop.flag")? {
@@ -171,7 +184,7 @@ pub fn run(root: &Path, seconds: u64, web: bool, cuda: bool, once: bool) -> Resu
         let paused = journal::flag(&root, "pause.flag")?;
         if paused {
             journal::append(&root, &memory, "paused", Value::Null)?;
-        } else if let Err(error) = tick(&root, &mut memory, web, cuda) {
+        } else if let Err(error) = tick(&root, &mut memory, web, cuda, pc) {
             // Conserva el intento previo; no insiste con la misma habilidad o fuente.
             journal::append(
                 &root,

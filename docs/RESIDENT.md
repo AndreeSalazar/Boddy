@@ -49,3 +49,23 @@ aprendizaje, resultados y fecha. Tiene un archivo anterior rotado a 512 KiB;
 no crece sin límite. El bloqueo excluye dos residentes y se recupera al salir
 normalmente. Respeta la pausa entre reinicios. No hay acceso libre al ratón,
 teclado, shell, credenciales ni autoedición de código. No es un sandbox.
+
+## Estudio local de proyectos (optativo)
+
+Activa el reconocimiento de fuentes al iniciar Resident:
+
+    pwsh -NoProfile -ExecutionPolicy Bypass -File tools/Resident.ps1 -Accion iniciar -IntervaloSegundos 120 -Web -Cuda -PC
+
+El modo PC recorre únicamente código Rust/Python en directorios de fuentes
+de Boddy, SUPER GRAFO y Game Engine PlusD, hermanos en Documents.
+No lee documentos personales, navegador, correo, credenciales, AppData,
+discos completos, archivos ocultos, enlaces, proyectos privados o binarios.
+Por ciclo revisa hasta cuatro archivos regulares UTF-8 de máximo 256 KiB;
+registra solo ruta, bytes, SHA-256 y nombres de declaraciones en el diario
+local rotativo. No ejecuta ni modifica fuentes, no envía nada al profesor
+y no cambia pesos. Es una primera cartografía, no comprensión semántica.
+Retoma por cursor, revisita un catálogo terminado al día siguiente y
+se aplaza cuando faltan recursos. No es un rastreador global del sistema.
+
+Las rondas de autocorrección y las fuentes web tienen prioridad; un
+proyecto no se estudia si Resident está en pausa.

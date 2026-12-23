@@ -2,7 +2,8 @@ param(
     [ValidateSet('iniciar','estado','pausa','reanudar','detener')][string]$Accion='estado',
     [ValidateRange(60,86400)][int]$IntervaloSegundos=900,
     [switch]$Web,
-    [switch]$Cuda
+    [switch]$Cuda,
+    [switch]$PC
 )
 $ErrorActionPreference='Stop'
 $OutputEncoding=[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
@@ -32,6 +33,7 @@ switch($Accion){
         $args2=@('resident','--run',[string]$IntervaloSegundos)
         if($Web){$args2+='--web'}
         if($Cuda){$args2+='--cuda'}
+        if($PC){$args2+='--pc'}
         $logDir=Join-Path $root 'runtime/resident'
         [IO.Directory]::CreateDirectory($logDir)|Out-Null
         $p=Start-Process -FilePath $cli -ArgumentList $args2 -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardError (Join-Path $logDir 'stderr.log') -RedirectStandardOutput (Join-Path $logDir 'stdout.log') -PassThru
