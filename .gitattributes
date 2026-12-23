@@ -3,3 +3,7 @@ training/evals/*.txt text eol=lf
 biblioteca/** text eol=lf
 # TSV conserva celdas vacias finales: los tabuladores son separadores de columnas.
 biblioteca/**/*.tsv whitespace=-blank-at-eol
+
+# Corpus Python versionado: el SHA256 corresponde a bytes LF tambien en Windows.
+training/corpora/boddy-python-lab*.jsonl text eol=lf
+evals/python-lab-v1-proof.json text eol=lf
