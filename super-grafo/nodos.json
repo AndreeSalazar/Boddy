@@ -287,7 +287,7 @@
     {
       "id": "python-restricted-trace",
       "path": "python/boddy_lab/verification/python_trace.py",
-      "purpose": "Interprete acotado de AST Python con resultados verificables sin ejecutar codigo nativo",
+      "purpose": "Interprete AST Python acotado, ruta automatica de preguntas de salida, CRUXEval externo y trazas",
       "status": "implemented",
       "dependencies": [],
       "layer": 1

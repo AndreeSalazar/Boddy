@@ -143,6 +143,11 @@ pub fn run(
             return super::python_trace::run(root,code);
         }
     }
+    if confirmed.is_none() && model.is_none() {
+        if let Some(code)=super::python_trace::extract(question) {
+            return super::python_trace::run(root,code);
+        }
+    }
     const HOST_INTENT: &str = "boddy-host-intent-v1";
     if let (Some(action),Some(HOST_INTENT))=(confirmed,model){
         let q=neural::normalize(question)?;

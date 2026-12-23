@@ -1,0 +1,7 @@
+{
+  "train": 224,
+  "held": 19,
+  "events": 639,
+  "verified": 243,
+  "scope": "original traced code only, deterministic states, not model CoT"
+}

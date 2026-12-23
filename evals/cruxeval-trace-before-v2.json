@@ -1,0 +1,4838 @@
+{
+  "label": "trace-before-v2",
+  "rows": 800,
+  "covered": 80,
+  "correct": 80,
+  "wrong": 0,
+  "abstained": 720,
+  "unsupported_reasons": {
+    "method not allowed": 403,
+    "unknown name": 19,
+    "call not allowed": 90,
+    "call syntax": 12,
+    "While": 55,
+    "IfExp": 8,
+    "comparison": 35,
+    "Attribute": 3,
+    "BoolOp": 29,
+    "binary operation": 19,
+    "Try": 8,
+    "value type": 6,
+    "dict unpack": 1,
+    "lazy generator": 7,
+    "loop iterable": 1,
+    "range limit": 1,
+    "Lambda": 4,
+    "private name": 6,
+    "Slice": 4,
+    "JoinedStr": 2,
+    "Global": 1,
+    "Delete": 2,
+    "DictComp": 2,
+    "Assign": 1,
+    "NamedExpr": 1
+  },
+  "scope": "external CRUXEval-O; restricted interpreter coverage, literal/value comparison; no native execution or training",
+  "items": [
+    {
+      "id": "sample_0",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_1",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_2",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_3",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_4",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_5",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_6",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_7",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_8",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_9",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_10",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_11",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_12",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_13",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_14",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_15",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_16",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_17",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_18",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_19",
+      "status": "unsupported",
+      "reason": "IfExp",
+      "correct": false
+    },
+    {
+      "id": "sample_20",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_21",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_22",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_23",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_24",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_25",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_26",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_27",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_28",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_29",
+      "status": "unsupported",
+      "reason": "Attribute",
+      "correct": false
+    },
+    {
+      "id": "sample_30",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_31",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_32",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_33",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_34",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_35",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_36",
+      "status": "unsupported",
+      "reason": "IfExp",
+      "correct": false
+    },
+    {
+      "id": "sample_37",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_38",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_39",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_40",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_41",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_42",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_43",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_44",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_45",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_46",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_47",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_48",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_49",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_50",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_51",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_52",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_53",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_54",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_55",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_56",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_57",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_58",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_59",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_60",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_61",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_62",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_63",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_64",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_65",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_66",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_67",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_68",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_69",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_70",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_71",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_72",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_73",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_74",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_75",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_76",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_77",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_78",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_79",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_80",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_81",
+      "status": "unsupported",
+      "reason": "Try",
+      "correct": false
+    },
+    {
+      "id": "sample_82",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_83",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_84",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_85",
+      "status": "unsupported",
+      "reason": "value type",
+      "correct": false
+    },
+    {
+      "id": "sample_86",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_87",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_88",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_89",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_90",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_91",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_92",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_93",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_94",
+      "status": "unsupported",
+      "reason": "dict unpack",
+      "correct": false
+    },
+    {
+      "id": "sample_95",
+      "status": "unsupported",
+      "reason": "lazy generator",
+      "correct": false
+    },
+    {
+      "id": "sample_96",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_97",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_98",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_99",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_100",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_101",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_102",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_103",
+      "status": "unsupported",
+      "reason": "lazy generator",
+      "correct": false
+    },
+    {
+      "id": "sample_104",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_105",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_106",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_107",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_108",
+      "status": "unsupported",
+      "reason": "IfExp",
+      "correct": false
+    },
+    {
+      "id": "sample_109",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_110",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_111",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_112",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_113",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_114",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_115",
+      "status": "unsupported",
+      "reason": "loop iterable",
+      "correct": false
+    },
+    {
+      "id": "sample_116",
+      "status": "unsupported",
+      "reason": "range limit",
+      "correct": false
+    },
+    {
+      "id": "sample_117",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_118",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_119",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_120",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_121",
+      "status": "unsupported",
+      "reason": "Lambda",
+      "correct": false
+    },
+    {
+      "id": "sample_122",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_123",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_124",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_125",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_126",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_127",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_128",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_129",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_130",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_131",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_132",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_133",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_134",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_135",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_136",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_137",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_138",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_139",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_140",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_141",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_142",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_143",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_144",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_145",
+      "status": "unsupported",
+      "reason": "value type",
+      "correct": false
+    },
+    {
+      "id": "sample_146",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_147",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_148",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_149",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_150",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_151",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_152",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_153",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_154",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_155",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_156",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_157",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_158",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_159",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_160",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_161",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_162",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_163",
+      "status": "unsupported",
+      "reason": "lazy generator",
+      "correct": false
+    },
+    {
+      "id": "sample_164",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_165",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_166",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_167",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_168",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_169",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_170",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_171",
+      "status": "unsupported",
+      "reason": "private name",
+      "correct": false
+    },
+    {
+      "id": "sample_172",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_173",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_174",
+      "status": "unsupported",
+      "reason": "Slice",
+      "correct": false
+    },
+    {
+      "id": "sample_175",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_176",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_177",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_178",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_179",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_180",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_181",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_182",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_183",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_184",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_185",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_186",
+      "status": "unsupported",
+      "reason": "Attribute",
+      "correct": false
+    },
+    {
+      "id": "sample_187",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_188",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_189",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_190",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_191",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_192",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_193",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_194",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_195",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_196",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_197",
+      "status": "unsupported",
+      "reason": "JoinedStr",
+      "correct": false
+    },
+    {
+      "id": "sample_198",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_199",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_200",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_201",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_202",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_203",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_204",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_205",
+      "status": "unsupported",
+      "reason": "private name",
+      "correct": false
+    },
+    {
+      "id": "sample_206",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_207",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_208",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_209",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_210",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_211",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_212",
+      "status": "unsupported",
+      "reason": "private name",
+      "correct": false
+    },
+    {
+      "id": "sample_213",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_214",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_215",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_216",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_217",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_218",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_219",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_220",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_221",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_222",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_223",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_224",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_225",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_226",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_227",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_228",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_229",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_230",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_231",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_232",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_233",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_234",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_235",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_236",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_237",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_238",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_239",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_240",
+      "status": "unsupported",
+      "reason": "value type",
+      "correct": false
+    },
+    {
+      "id": "sample_241",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_242",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_243",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_244",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_245",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_246",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_247",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_248",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_249",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_250",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_251",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_252",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_253",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_254",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_255",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_256",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_257",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_258",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_259",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_260",
+      "status": "unsupported",
+      "reason": "Slice",
+      "correct": false
+    },
+    {
+      "id": "sample_261",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_262",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_263",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_264",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_265",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_266",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_267",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_268",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_269",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_270",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_271",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_272",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_273",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_274",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_275",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_276",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_277",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_278",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_279",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_280",
+      "status": "unsupported",
+      "reason": "Global",
+      "correct": false
+    },
+    {
+      "id": "sample_281",
+      "status": "unsupported",
+      "reason": "Delete",
+      "correct": false
+    },
+    {
+      "id": "sample_282",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_283",
+      "status": "unsupported",
+      "reason": "Delete",
+      "correct": false
+    },
+    {
+      "id": "sample_284",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_285",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_286",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_287",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_288",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_289",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_290",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_291",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_292",
+      "status": "unsupported",
+      "reason": "IfExp",
+      "correct": false
+    },
+    {
+      "id": "sample_293",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_294",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_295",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_296",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_297",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_298",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_299",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_300",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_301",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_302",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_303",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_304",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_305",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_306",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_307",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_308",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_309",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_310",
+      "status": "unsupported",
+      "reason": "private name",
+      "correct": false
+    },
+    {
+      "id": "sample_311",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_312",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_313",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_314",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_315",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_316",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_317",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_318",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_319",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_320",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_321",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_322",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_323",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_324",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_325",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_326",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_327",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_328",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_329",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_330",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_331",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_332",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_333",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_334",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_335",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_336",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_337",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_338",
+      "status": "unsupported",
+      "reason": "DictComp",
+      "correct": false
+    },
+    {
+      "id": "sample_339",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_340",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_341",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_342",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_343",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_344",
+      "status": "unsupported",
+      "reason": "Lambda",
+      "correct": false
+    },
+    {
+      "id": "sample_345",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_346",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_347",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_348",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_349",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_350",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_351",
+      "status": "unsupported",
+      "reason": "Try",
+      "correct": false
+    },
+    {
+      "id": "sample_352",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_353",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_354",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_355",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_356",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_357",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_358",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_359",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_360",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_361",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_362",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_363",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_364",
+      "status": "unsupported",
+      "reason": "Lambda",
+      "correct": false
+    },
+    {
+      "id": "sample_365",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_366",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_367",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_368",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_369",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_370",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_371",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_372",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_373",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_374",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_375",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_376",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_377",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_378",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_379",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_380",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_381",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_382",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_383",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_384",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_385",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_386",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_387",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_388",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_389",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_390",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_391",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_392",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_393",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_394",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_395",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_396",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_397",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_398",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_399",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_400",
+      "status": "unsupported",
+      "reason": "Attribute",
+      "correct": false
+    },
+    {
+      "id": "sample_401",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_402",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_403",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_404",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_405",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_406",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_407",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_408",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_409",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_410",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_411",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_412",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_413",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_414",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_415",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_416",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_417",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_418",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_419",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_420",
+      "status": "unsupported",
+      "reason": "Try",
+      "correct": false
+    },
+    {
+      "id": "sample_421",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_422",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_423",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_424",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_425",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_426",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_427",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_428",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_429",
+      "status": "unsupported",
+      "reason": "value type",
+      "correct": false
+    },
+    {
+      "id": "sample_430",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_431",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_432",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_433",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_434",
+      "status": "unsupported",
+      "reason": "Try",
+      "correct": false
+    },
+    {
+      "id": "sample_435",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_436",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_437",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_438",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_439",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_440",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_441",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_442",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_443",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_444",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_445",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_446",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_447",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_448",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_449",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_450",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_451",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_452",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_453",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_454",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_455",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_456",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_457",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_458",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_459",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_460",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_461",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_462",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_463",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_464",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_465",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_466",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_467",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_468",
+      "status": "unsupported",
+      "reason": "Assign",
+      "correct": false
+    },
+    {
+      "id": "sample_469",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_470",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_471",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_472",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_473",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_474",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_475",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_476",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_477",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_478",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_479",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_480",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_481",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_482",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_483",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_484",
+      "status": "unsupported",
+      "reason": "Try",
+      "correct": false
+    },
+    {
+      "id": "sample_485",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_486",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_487",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_488",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_489",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_490",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_491",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_492",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_493",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_494",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_495",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_496",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_497",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_498",
+      "status": "unsupported",
+      "reason": "Slice",
+      "correct": false
+    },
+    {
+      "id": "sample_499",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_500",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_501",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_502",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_503",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_504",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_505",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_506",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_507",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_508",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_509",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_510",
+      "status": "unsupported",
+      "reason": "value type",
+      "correct": false
+    },
+    {
+      "id": "sample_511",
+      "status": "unsupported",
+      "reason": "lazy generator",
+      "correct": false
+    },
+    {
+      "id": "sample_512",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_513",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_514",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_515",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_516",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_517",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_518",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_519",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_520",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_521",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_522",
+      "status": "unsupported",
+      "reason": "IfExp",
+      "correct": false
+    },
+    {
+      "id": "sample_523",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_524",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_525",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_526",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_527",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_528",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_529",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_530",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_531",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_532",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_533",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_534",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_535",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_536",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_537",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_538",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_539",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_540",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_541",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_542",
+      "status": "unsupported",
+      "reason": "Try",
+      "correct": false
+    },
+    {
+      "id": "sample_543",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_544",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_545",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_546",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_547",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_548",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_549",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_550",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_551",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_552",
+      "status": "unsupported",
+      "reason": "value type",
+      "correct": false
+    },
+    {
+      "id": "sample_553",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_554",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_555",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_556",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_557",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_558",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_559",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_560",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_561",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_562",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_563",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_564",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_565",
+      "status": "unsupported",
+      "reason": "lazy generator",
+      "correct": false
+    },
+    {
+      "id": "sample_566",
+      "status": "unsupported",
+      "reason": "Try",
+      "correct": false
+    },
+    {
+      "id": "sample_567",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_568",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_569",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_570",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_571",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_572",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_573",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_574",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_575",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_576",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_577",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_578",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_579",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_580",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_581",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_582",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_583",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_584",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_585",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_586",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_587",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_588",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_589",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_590",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_591",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_592",
+      "status": "unsupported",
+      "reason": "private name",
+      "correct": false
+    },
+    {
+      "id": "sample_593",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_594",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_595",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_596",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_597",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_598",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_599",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_600",
+      "status": "unsupported",
+      "reason": "Lambda",
+      "correct": false
+    },
+    {
+      "id": "sample_601",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_602",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_603",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_604",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_605",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_606",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_607",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_608",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_609",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_610",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_611",
+      "status": "unsupported",
+      "reason": "Slice",
+      "correct": false
+    },
+    {
+      "id": "sample_612",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_613",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_614",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_615",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_616",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_617",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_618",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_619",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_620",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_621",
+      "status": "unsupported",
+      "reason": "Try",
+      "correct": false
+    },
+    {
+      "id": "sample_622",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_623",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_624",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_625",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_626",
+      "status": "unsupported",
+      "reason": "DictComp",
+      "correct": false
+    },
+    {
+      "id": "sample_627",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_628",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_629",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_630",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_631",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_632",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_633",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_634",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_635",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_636",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_637",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_638",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_639",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_640",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_641",
+      "status": "unsupported",
+      "reason": "IfExp",
+      "correct": false
+    },
+    {
+      "id": "sample_642",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_643",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_644",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_645",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_646",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_647",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_648",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_649",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_650",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_651",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_652",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_653",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_654",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_655",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_656",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_657",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_658",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_659",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_660",
+      "status": "unsupported",
+      "reason": "private name",
+      "correct": false
+    },
+    {
+      "id": "sample_661",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_662",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_663",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_664",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_665",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_666",
+      "status": "unsupported",
+      "reason": "NamedExpr",
+      "correct": false
+    },
+    {
+      "id": "sample_667",
+      "status": "unsupported",
+      "reason": "JoinedStr",
+      "correct": false
+    },
+    {
+      "id": "sample_668",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_669",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_670",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_671",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_672",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_673",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_674",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_675",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_676",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_677",
+      "status": "unsupported",
+      "reason": "IfExp",
+      "correct": false
+    },
+    {
+      "id": "sample_678",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_679",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_680",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_681",
+      "status": "unsupported",
+      "reason": "IfExp",
+      "correct": false
+    },
+    {
+      "id": "sample_682",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_683",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_684",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_685",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_686",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_687",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_688",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_689",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_690",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_691",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_692",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_693",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_694",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_695",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_696",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_697",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_698",
+      "status": "unsupported",
+      "reason": "lazy generator",
+      "correct": false
+    },
+    {
+      "id": "sample_699",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_700",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_701",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_702",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_703",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_704",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_705",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_706",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_707",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_708",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_709",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_710",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_711",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_712",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_713",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_714",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_715",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_716",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_717",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_718",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_719",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_720",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_721",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_722",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_723",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_724",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_725",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_726",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_727",
+      "status": "unsupported",
+      "reason": "lazy generator",
+      "correct": false
+    },
+    {
+      "id": "sample_728",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_729",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_730",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_731",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_732",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_733",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_734",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_735",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_736",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_737",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_738",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_739",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_740",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_741",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_742",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_743",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_744",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_745",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_746",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_747",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_748",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_749",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_750",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_751",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_752",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_753",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_754",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_755",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_756",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_757",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_758",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_759",
+      "status": "unsupported",
+      "reason": "While",
+      "correct": false
+    },
+    {
+      "id": "sample_760",
+      "status": "unsupported",
+      "reason": "call syntax",
+      "correct": false
+    },
+    {
+      "id": "sample_761",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_762",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_763",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_764",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_765",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_766",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_767",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_768",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_769",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_770",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_771",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_772",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_773",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_774",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_775",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_776",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_777",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_778",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_779",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_780",
+      "status": "unsupported",
+      "reason": "binary operation",
+      "correct": false
+    },
+    {
+      "id": "sample_781",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_782",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_783",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_784",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_785",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_786",
+      "status": "unsupported",
+      "reason": "comparison",
+      "correct": false
+    },
+    {
+      "id": "sample_787",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_788",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_789",
+      "status": "unsupported",
+      "reason": "BoolOp",
+      "correct": false
+    },
+    {
+      "id": "sample_790",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_791",
+      "status": "unsupported",
+      "reason": "call not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_792",
+      "status": "unsupported",
+      "reason": "unknown name",
+      "correct": false
+    },
+    {
+      "id": "sample_793",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_794",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_795",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_796",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_797",
+      "status": "verified_subset",
+      "reason": null,
+      "correct": true
+    },
+    {
+      "id": "sample_798",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    },
+    {
+      "id": "sample_799",
+      "status": "unsupported",
+      "reason": "method not allowed",
+      "correct": false
+    }
+  ]
+}

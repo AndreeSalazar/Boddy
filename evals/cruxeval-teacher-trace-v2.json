@@ -1,0 +1,297 @@
+{
+  "rows": 32,
+  "teacher_correct": 14,
+  "trace_correct": 22,
+  "trace_covered": 22,
+  "scope": "same 32 CRUXEval-O samples; normal Qwen9B text vs restricted interpreter, not comparable neural architectures",
+  "items": [
+    {
+      "id": "sample_103",
+      "expected": "'abcdefghij'",
+      "teacher": "\"abcdefghij\"",
+      "teacher_correct": true,
+      "trace_status": "unsupported",
+      "trace_correct": false,
+      "seconds": 5.871454899999662
+    },
+    {
+      "id": "sample_515",
+      "expected": "[10, 8, 6, 4, 2]",
+      "teacher": "[10, 8, 6, 4, 2]",
+      "teacher_correct": true,
+      "trace_status": "unsupported",
+      "trace_correct": false,
+      "seconds": 0.6180112000001827
+    },
+    {
+      "id": "sample_488",
+      "expected": "'5ezmgvn 651h'",
+      "teacher": "\"tezmgvn 651h\"",
+      "teacher_correct": false,
+      "trace_status": "unsupported",
+      "trace_correct": false,
+      "seconds": 0.4733656999997038
+    },
+    {
+      "id": "sample_307",
+      "expected": "'px|||||cznyf'",
+      "teacher": "'px|cz|ny|f'",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.4565373000004911
+    },
+    {
+      "id": "sample_316",
+      "expected": "'| i am your father |'",
+      "teacher": "'| i am your father |'",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.3755697999986296
+    },
+    {
+      "id": "sample_401",
+      "expected": "'mathematics'",
+      "teacher": "'mathematics'",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.3337939000011829
+    },
+    {
+      "id": "sample_730",
+      "expected": "2",
+      "teacher": "1",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.2778008999994199
+    },
+    {
+      "id": "sample_475",
+      "expected": "1",
+      "teacher": "1",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.29238059999988764
+    },
+    {
+      "id": "sample_762",
+      "expected": "'this and cpanel'",
+      "teacher": "\"this and cpanel\"",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.37323619999733637
+    },
+    {
+      "id": "sample_489",
+      "expected": "'cifysu'",
+      "teacher": "'cisfysu'",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.3651834999982384
+    },
+    {
+      "id": "sample_647",
+      "expected": "['/alcm@ an)t//eprw)/e!/d', 'ujv']",
+      "teacher": "['/alcm@ an)t//eprw)/e!/d\\nujv']",
+      "teacher_correct": false,
+      "trace_status": "unsupported",
+      "trace_correct": false,
+      "seconds": 0.5764477999982773
+    },
+    {
+      "id": "sample_460",
+      "expected": "'GENERAL NAGOOR'",
+      "teacher": "'GENERAL NAGOOR'",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.39170650000232854
+    },
+    {
+      "id": "sample_318",
+      "expected": "1",
+      "teacher": "1",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.2554836000017531
+    },
+    {
+      "id": "sample_136",
+      "expected": "'  a  \\n  bc \\n     \\n  d  \\n  ef '",
+      "teacher": "'  a  \\n bc  \\n    \\n d   \\n ef  '",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.660961400000815
+    },
+    {
+      "id": "sample_539",
+      "expected": "['']",
+      "teacher": "[]",
+      "teacher_correct": false,
+      "trace_status": "unsupported",
+      "trace_correct": false,
+      "seconds": 0.2745004999997036
+    },
+    {
+      "id": "sample_337",
+      "expected": "'LL'",
+      "teacher": "LL",
+      "teacher_correct": false,
+      "trace_status": "unsupported",
+      "trace_correct": false,
+      "seconds": 0.2954437999978836
+    },
+    {
+      "id": "sample_229",
+      "expected": "['9', 'm', 'm', 'A', '1', '0', 'L', 'k']",
+      "teacher": "['9m', 2, 'mA', 1, '10K', 2, 'Lk', 2]",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.8632193999983429
+    },
+    {
+      "id": "sample_179",
+      "expected": "[2, 0, 6, 2, 1, 7, 1, 2, 6, 0, 2]",
+      "teacher": "[7, 7, 1, 2, 6, 0, 2]",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.6925588999984029
+    },
+    {
+      "id": "sample_604",
+      "expected": "True",
+      "teacher": "True",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.2516647999982524
+    },
+    {
+      "id": "sample_734",
+      "expected": "[5, 3, 3, 7]",
+      "teacher": "[5, 3, 3, 7]",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.44336830000247573
+    },
+    {
+      "id": "sample_455",
+      "expected": "'?XyZ'",
+      "teacher": "'?XYZ'",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.3166162000015902
+    },
+    {
+      "id": "sample_305",
+      "expected": "'o hoseto'",
+      "teacher": "o horetose",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.3631223000011232
+    },
+    {
+      "id": "sample_341",
+      "expected": "{}",
+      "teacher": "{}",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.24281110000083572
+    },
+    {
+      "id": "sample_294",
+      "expected": "'2$z&5H3*1a@#a*1hris'",
+      "teacher": "\"2x$&5H3*1a@#$a*1hris\"",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.6387285000018892
+    },
+    {
+      "id": "sample_434",
+      "expected": "8",
+      "teacher": "7",
+      "teacher_correct": false,
+      "trace_status": "unsupported",
+      "trace_correct": false,
+      "seconds": 0.29877699999997276
+    },
+    {
+      "id": "sample_366",
+      "expected": "''",
+      "teacher": "\"\"",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.31181890000152634
+    },
+    {
+      "id": "sample_632",
+      "expected": "[0, 0, 1, 4, 5, 7, 9, 25, 63, 87]",
+      "teacher": "[0, 0, 1, 4, 5, 7, 25, 63, 87, 9]",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 1.0513403999975708
+    },
+    {
+      "id": "sample_22",
+      "expected": "[0]",
+      "teacher": "0",
+      "teacher_correct": false,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.3155403999990085
+    },
+    {
+      "id": "sample_525",
+      "expected": "('TEXT', 'CODE')",
+      "teacher": "(7, 3)",
+      "teacher_correct": false,
+      "trace_status": "unsupported",
+      "trace_correct": false,
+      "seconds": 0.42114330000185873
+    },
+    {
+      "id": "sample_420",
+      "expected": "True",
+      "teacher": "True",
+      "teacher_correct": true,
+      "trace_status": "unsupported",
+      "trace_correct": false,
+      "seconds": 0.3356196999993699
+    },
+    {
+      "id": "sample_660",
+      "expected": "4",
+      "teacher": "14",
+      "teacher_correct": false,
+      "trace_status": "unsupported",
+      "trace_correct": false,
+      "seconds": 0.23766799999793875
+    },
+    {
+      "id": "sample_360",
+      "expected": "'g'",
+      "teacher": "'g'",
+      "teacher_correct": true,
+      "trace_status": "verified_subset",
+      "trace_correct": true,
+      "seconds": 0.3648682999992161
+    }
+  ]
+}

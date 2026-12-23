@@ -2,6 +2,7 @@
 This is an interpreter for a deliberately small AST subset, not a Python sandbox."""
 import ast
 import json
+import math
 import sys
 
 class Unsupported(Exception): pass
@@ -13,6 +14,8 @@ def bounded(v,depth=0):
     if isinstance(v,bool) or v is None:return v
     if type(v) is int:
         if abs(v)>10**12:raise Unsupported("integer limit")
+    elif type(v) is float:
+        if not math.isfinite(v) or abs(v)>10**12:raise Unsupported("float limit")
     elif type(v) in (str,bytes):
         if len(v)>256:raise Unsupported("string limit")
     elif type(v) in (list,tuple,set):
@@ -25,8 +28,8 @@ def bounded(v,depth=0):
     return v
 
 class Machine:
-    def __init__(self):
-        self.steps=0;self.lines=[];self.functions={};self.depth=0
+    def __init__(self,record=False):
+        self.steps=0;self.lines=[];self.functions={};self.depth=0;self.record=record;self.events=[]
     def tick(self):
         self.steps+=1
         if self.steps>4096:raise Unsupported("step limit")
@@ -47,7 +50,14 @@ class Machine:
         else:raise Unsupported("assignment target")
     def binop(self,op,a,b):
         if isinstance(op,ast.Add) and (type(a)==type(b) and type(a) in (int,list,tuple,str)):return bounded(a+b)
-        if type(a) is int and type(b) is int:
+        if isinstance(op,ast.Mult):
+            if type(a) is int and type(b) in (str,list,tuple):a,b=b,a
+            if type(a) in (str,list,tuple) and type(b) is int:
+                if max(0,b)*len(a)>(256 if type(a) is str else 128):raise Unsupported("repeat limit")
+                return bounded(a*b)
+        if type(a) in (int,float) and type(b) in (int,float):
+            if isinstance(op,ast.Add):return bounded(a+b)
+            if isinstance(op,ast.Div):return bounded(a/b)
             if isinstance(op,ast.Sub):return bounded(a-b)
             if isinstance(op,ast.Mult):return bounded(a*b)
             if isinstance(op,ast.FloorDiv):return bounded(a//b)
@@ -76,6 +86,9 @@ class Machine:
             if type(seq) not in (list,tuple,str,set,dict):raise Unsupported("loop iterable")
             for value in seq:
                 self.tick();self.store(n.target,value,env);self.block(n.body,env)
+        elif isinstance(n,ast.While) and not n.orelse:
+            while self.expression(n.test,env):
+                self.tick();self.block(n.body,env)
         elif isinstance(n,ast.If):self.block(n.body if self.expression(n.test,env) else n.orelse,env)
         elif isinstance(n,ast.FunctionDef):
             a=n.args
@@ -83,6 +96,8 @@ class Machine:
             self.functions[n.name]=n
         elif isinstance(n,ast.Return) and self.depth:raise ReturnValue(self.expression(n.value,env) if n.value else None)
         else:raise Unsupported(type(n).__name__)
+        if self.record and len(self.events)<48:
+            self.events.append({"line":getattr(n,"lineno",0),"op":type(n).__name__,"state":{k:repr(v)[:96] for k,v in sorted(env.items())[:8]},"printed":self.lines[-1] if self.lines else None})
     def expression(self,n,env):
         self.tick()
         if isinstance(n,ast.Constant):return bounded(n.value)
@@ -96,6 +111,14 @@ class Machine:
             if any(k is None for k in n.keys):raise Unsupported("dict unpack")
             return bounded({self.expression(k,env):self.expression(v,env) for k,v in zip(n.keys,n.values)})
         if isinstance(n,ast.BinOp):return self.binop(n.op,self.expression(n.left,env),self.expression(n.right,env))
+        if isinstance(n,ast.IfExp):return self.expression(n.body if self.expression(n.test,env) else n.orelse,env)
+        if isinstance(n,ast.BoolOp):
+            v=None
+            for e in n.values:
+                v=self.expression(e,env)
+                if isinstance(n.op,ast.And) and not v:return v
+                if isinstance(n.op,ast.Or) and v:return v
+            return v
         if isinstance(n,ast.UnaryOp):
             v=self.expression(n.operand,env)
             if isinstance(n.op,ast.Not):return not v
@@ -120,6 +143,10 @@ class Machine:
                 elif isinstance(op,ast.Lt):ok=a<b
                 elif isinstance(op,ast.GtE):ok=a>=b
                 elif isinstance(op,ast.LtE):ok=a<=b
+                elif isinstance(op,ast.In):ok=a in b
+                elif isinstance(op,ast.NotIn):ok=a not in b
+                elif isinstance(op,ast.Is) and (a is None or b is None):ok=a is b
+                elif isinstance(op,ast.IsNot) and (a is None or b is None):ok=a is not b
                 else:raise Unsupported("comparison")
                 if not ok:return False
                 a=b
@@ -154,6 +181,29 @@ class Machine:
             if type(value) is dict and method=="pop" and 1<=len(args)<=2:return bounded(value.pop(*args))
             if type(value) is str and method=="encode" and args==["utf-8"]:return bounded(value.encode("utf-8"))
             if type(value) is str and method=="split" and len(args)<=1:return bounded(value.split(*args))
+            if type(value) is str:
+                zero={"lower","upper","title","capitalize","swapcase","casefold","isdecimal","isdigit","isnumeric","isalpha","isalnum","isupper","islower","istitle","isspace"}
+                if method in zero and not args:return bounded(getattr(value,method)())
+                one={"startswith","endswith","count","find","rfind","index","rindex","strip","lstrip","rstrip","removeprefix","removesuffix","join","zfill","center","ljust","rjust"}
+                if method in one and len(args)<=1:
+                    if method in {"zfill","center","ljust","rjust"} and (len(args)!=1 or type(args[0]) is not int or abs(args[0])>256):raise Unsupported("padding limit")
+                    return bounded(getattr(value,method)(*args))
+                if method=="replace" and 2<=len(args)<=3:return bounded(value.replace(*args))
+                if method in {"split","rsplit","partition","rpartition"} and len(args)<=2:return bounded(getattr(value,method)(*args))
+            if type(value) is list:
+                if method=="insert" and len(args)==2:
+                    if len(value)>=128:raise Unsupported("collection limit")
+                    value.insert(*args);bounded(value);return None
+                if method=="extend" and len(args)==1 and type(args[0]) in (list,tuple,str):
+                    if len(value)+len(args[0])>128:raise Unsupported("collection limit")
+                    value.extend(args[0]);bounded(value);return None
+                if method=="remove" and len(args)==1:value.remove(args[0]);return None
+                if method in {"reverse","sort","clear"} and not args:getattr(value,method)();return None
+                if method in {"count","index"} and len(args)==1:return bounded(getattr(value,method)(*args))
+                if method=="copy" and not args:return bounded(value.copy())
+            if type(value) is tuple and method in {"count","index"} and len(args)==1:return bounded(getattr(value,method)(*args))
+            if type(value) is dict and method=="copy" and not args:return bounded(value.copy())
+            if type(value) is set and method in {"union","intersection","difference","symmetric_difference"} and len(args)==1 and type(args[0]) in (set,list,tuple,str):return bounded(getattr(value,method)(args[0]))
             raise Unsupported("method not allowed")
         if not isinstance(n.func,ast.Name):raise Unsupported("call target")
         name=n.func.id
@@ -178,25 +228,40 @@ class Machine:
             r=range(*args)
             if len(r)>128:raise Unsupported("range limit")
             return list(r)
+        if not args and name in {"list","dict","set","tuple","str"}:
+            return {"list":[],"dict":{},"set":set(),"tuple":(),"str":""}[name]
+        if name=="zip" and 1<=len(args)<=4 and all(type(a) in (list,tuple,str) for a in args):return bounded(list(zip(*args)))
+        if name=="round" and 1<=len(args)<=2 and type(args[0]) in (float,int) and (len(args)==1 or type(args[1]) is int and abs(args[1])<=12):return bounded(round(*args))
         if len(args)==1:
             a=args[0]
             if name=="len" and type(a) in (list,tuple,str,bytes,set,dict):return len(a)
             if name=="sum" and type(a) in (list,tuple) and all(type(v) is int for v in a):return bounded(sum(a))
             if name=="sorted" and type(a) in (list,tuple,set,dict,str):return bounded(sorted(a))
             if name=="enumerate" and type(a) in (list,tuple,str):return bounded(list(enumerate(a)))
+            if name in {"min","max"} and type(a) in (list,tuple,set,str,dict):return bounded((min if name=="min" else max)(a))
+            if name in {"list","tuple","set","reversed"} and type(a) in (list,tuple,str,set,dict):return bounded({"list":lambda:list(a),"tuple":lambda:tuple(a),"set":lambda:set(a),"reversed":lambda:list(reversed(a))}[name]())
+            if name=="dict" and type(a) in (list,tuple,dict):return bounded(dict(a))
+            if name=="abs" and type(a) in (int,float):return bounded(abs(a))
+            if name=="int" and type(a) in (int,float,str,bool):return bounded(int(a))
+            if name=="float" and type(a) in (int,float,str,bool):return bounded(float(a))
+            if name=="str":return bounded(str(a))
+            if name=="bool":return bool(a)
+            if name=="ord" and type(a) is str:return bounded(ord(a))
+            if name=="chr" and type(a) is int:return bounded(chr(a))
         raise Unsupported("call not allowed")
 
-def trace(source):
+def trace(source,record=False):
     if not isinstance(source,str) or len(source.encode("utf8"))>4096:return {"status":"unsupported","reason":"source limit"}
-    m=Machine()
+    m=Machine(record)
     try:
         tree=ast.parse(source)
         if sum(1 for _ in ast.walk(tree))>256:return {"status":"unsupported","reason":"syntax tree limit"}
         m.block(tree.body,{})
-        return {"status":"verified_subset","output":"\n".join(m.lines),"steps":m.steps}
+        return {"status":"verified_subset","output":"\n".join(m.lines),"steps":m.steps,**({"events":m.events} if record else {})}
     except Unsupported as e:return {"status":"unsupported","reason":str(e),"steps":m.steps}
+    except RecursionError:return {"status":"unsupported","reason":"recursion limit"}
     except (SyntaxError,ZeroDivisionError,IndexError,KeyError,TypeError,ValueError,OverflowError,RuntimeError):
-        return {"status":"verified_subset","output":"ERROR","steps":m.steps}
+        return {"status":"verified_subset","output":"ERROR","steps":m.steps,"runtime_error":True}
     except RecursionError:return {"status":"unsupported","reason":"recursion limit"}
 if __name__=="__main__":
     raw=sys.stdin.buffer.read(16385)

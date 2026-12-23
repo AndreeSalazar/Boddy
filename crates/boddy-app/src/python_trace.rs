@@ -58,3 +58,62 @@ pub fn run(root: &Path, source: &str) -> Result<Value, String> {
         "local_usage":{"prompt_tokens":0,"completion_tokens":0},"trace":report}),
     )
 }
+
+/// Route only an explicit question about the output of a supplied Python block.
+/// Never treat a request to generate, edit, or execute code as a trace request.
+pub fn extract(question: &str) -> Option<&str> {
+    let asks_output = |head: &str| {
+        let h = head.to_lowercase();
+        [
+            "que imprime",
+            "qué imprime",
+            "cual es la salida",
+            "cuál es la salida",
+            "what prints",
+            "what is the output",
+            "predice la salida",
+            "predict the output",
+        ]
+        .iter()
+        .any(|p| h.contains(p))
+            || h.contains("what does") && (h.contains("print") || h.contains("output"))
+    };
+    let ticks = char::from(96).to_string().repeat(3);
+    let fence = format!("{ticks}python");
+    if let Some(index) = question.find(&fence) {
+        if !asks_output(&question[..index]) {
+            return None;
+        }
+        let rest = &question[index + fence.len()..];
+        let rest = rest
+            .strip_prefix("\r\n")
+            .or_else(|| rest.strip_prefix('\n'))?;
+        let end = rest.find(&ticks)?;
+        let suffix = rest[end + 3..].trim();
+        if !suffix.is_empty() && suffix != "?" {
+            return None;
+        }
+        return Some(rest[..end].trim());
+    }
+    let (head, code) = question.split_once('\n')?;
+    if asks_output(head) && head.to_lowercase().contains("python") {
+        Some(code.trim())
+    } else {
+        None
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn only_output_questions_enter_trace() {
+        let q = format!(
+            "¿Qué imprime en Python?\n{}python\nprint(2+2)\n{}",
+            char::from(96).to_string().repeat(3),
+            char::from(96).to_string().repeat(3)
+        );
+        assert_eq!(extract(&q), Some("print(2+2)"));
+        assert!(extract("crea codigo python\nprint(2+2)").is_none());
+        assert!(extract("qué imprime este programa rust\nfn main() {}").is_none());
+    }
+}

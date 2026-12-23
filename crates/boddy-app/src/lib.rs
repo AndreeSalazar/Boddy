@@ -14,6 +14,7 @@ mod story;
 mod story_arc;
 mod story_sim;
 mod teacher;
+mod study_evidence;
 
 use boddy_catalog as catalog;
 use boddy_supergrafo as graph;
@@ -185,6 +186,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
         [command, id] if command == "bpe-examen" => {
             println!("{}", boddy_lab::bpe_school::evaluate_model(root(), id)?);
+            Ok(())
+        }
+        [command] if command == "aprendizaje-encolar" => {
+            println!("{}", study_evidence::queue(root())?);
             Ok(())
         }
         [command] if command == "identidad-operativa" => {
