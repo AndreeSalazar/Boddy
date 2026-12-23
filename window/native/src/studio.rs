@@ -1,3 +1,4 @@
+mod chat_view;
 use crate::host::{Services, append_log};
 use gpui_kit::{base::Disableable, prelude::FluentBuilder};
 use gpui_kit::{
@@ -10,15 +11,15 @@ use gpui_kit::{
 };
 use serde_json::json;
 
-const BG: u32 = 0x101119;
-const RAIL: u32 = 0x141520;
-const PANEL: u32 = 0x191b28;
-const RAISED: u32 = 0x222439;
-const LINE: u32 = 0x303147;
-const INK: u32 = 0xf1effa;
-const MUTED: u32 = 0xa5aac1;
-const VIOLET: u32 = 0xb5a8ff;
-const SOFT: u32 = 0x30284d;
+const BG: u32 = 0x151517;
+const RAIL: u32 = 0x1a1a1e;
+const PANEL: u32 = 0x202025;
+const RAISED: u32 = 0x2a2931;
+const LINE: u32 = 0x34343d;
+const INK: u32 = 0xf4f3f6;
+const MUTED: u32 = 0xa9a8b3;
+const VIOLET: u32 = 0xb9a9ff;
+const SOFT: u32 = 0x302942;
 const MINT: u32 = 0x8edac3;
 const AMBER: u32 = 0xf1c88c;
 
@@ -31,6 +32,8 @@ enum Page {
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Mode {
+    Local,
+    Creative,
     Qwen,
     Cpu,
 }
@@ -48,7 +51,8 @@ struct Studio {
     page: Page,
     mode: Mode,
     pending: bool,
-    messages: Vec<(bool, String)>,
+    messages: Vec<(bool, String, Mode)>,
+    pending_pc: Option<(String, String, String)>,
     web_question: String,
     web_citations: Vec<Citation>,
     web_state: Option<bool>,
@@ -100,9 +104,10 @@ impl Studio {
             graph,
             engine_ready: false,
             page: Page::Chat,
-            mode: Mode::Qwen,
+            mode: Mode::Local,
             pending: false,
             messages: Vec::new(),
+            pending_pc: None,
             web_question: String::new(),
             web_citations: Vec::new(),
             web_state: None,
@@ -122,6 +127,7 @@ impl Studio {
 
     fn select(&mut self, page: Page, cx: &mut Context<Self>) {
         self.page = page;
+        self.pending_pc = None;
         self.error = None;
         self.notice = None;
         cx.notify();
@@ -138,80 +144,8 @@ impl Studio {
         }
         self.chat_input
             .update(cx, |i, cx| i.set_value("", window, cx));
+        self.pending_pc = None;
         self.ask(q, cx);
-    }
-    fn ask(&mut self, q: String, cx: &mut Context<Self>) {
-        self.messages.push((true, q.clone()));
-        let mode = self.mode;
-        let (command, request) = if mode == Mode::Cpu {
-            ("decision", json!({"pregunta":q}))
-        } else {
-            let mut tail: Vec<_> = self
-                .messages
-                .iter()
-                .rev()
-                .take(17)
-                .map(|(u, t)| {
-                    json!({
-                        "role":if *u {"user"}else{"assistant"}, "content":t
-                    })
-                })
-                .collect();
-            tail.reverse();
-            if tail.first().is_some_and(|m| m["role"] == "assistant") {
-                tail.remove(0);
-            }
-            (
-                "chat",
-                json!({"messages":tail,"context_tokens":4096,"max_tokens":256}),
-            )
-        };
-        self.pending = true;
-        self.error = None;
-        self.notice = None;
-        cx.notify();
-        let services = self.services.clone();
-        let task = cx
-            .background_executor()
-            .spawn(async move { services.call(command, &request) });
-        cx.spawn(async move |weak, cx| {
-            let result = task.await;
-            let _ = weak.update(cx, |this, cx| {
-                this.pending = false;
-                match result {
-                    Ok(v) => {
-                        let reply = v["content"].as_str().unwrap_or("Sin respuesta de Boddy.");
-                        let mut text = reply.to_owned();
-                        if let Some(sources) = v["knowledge"]["fuentes"].as_array() {
-                            for source in sources {
-                                if let (Some(path), Some(line)) =
-                                    (source["ruta"].as_str(), source["linea"].as_u64())
-                                {
-                                    text.push_str(&format!("\nFuente: {path}:{line}"));
-                                }
-                            }
-                        }
-                        this.messages.push((false, text));
-                        if mode == Mode::Qwen {
-                            this.engine_ready = true;
-                        }
-                        append_log(if mode == Mode::Qwen {
-                            "chat ok"
-                        } else {
-                            "decision ok"
-                        });
-                    }
-                    Err(e) => {
-                        this.messages.pop();
-                        this.error = Some(e);
-                        append_log("chat error");
-                    }
-                }
-                this.scroll.scroll_to_bottom();
-                cx.notify();
-            });
-        })
-        .detach();
     }
     fn send_web(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let q = self.web_input.read(cx).value().trim().to_string();
@@ -343,14 +277,14 @@ impl Studio {
         div()
             .flex()
             .flex_col()
-            .w(px(218.))
+            .w(px(204.))
             .flex_shrink_0()
             .h_full()
             .bg(rgb(RAIL))
             .border_r_1()
             .border_color(rgb(LINE))
             .px_4()
-            .pt_6()
+            .pt_4()
             .pb_4()
             .gap_2()
             .child(
@@ -386,7 +320,7 @@ impl Studio {
                                 div()
                                     .text_xs()
                                     .text_color(rgb(MUTED))
-                                    .child("ESTUDIO LOCAL"),
+                                    .child("ASISTENTE PERSONAL"),
                             ),
                     ),
             )
@@ -395,9 +329,9 @@ impl Studio {
                     .px_2()
                     .text_xs()
                     .text_color(rgb(MUTED))
-                    .child("ESPACIO DE TRABAJO"),
+                    .child("TU ESPACIO"),
             )
-            .child(self.navigation(Page::Chat, "nav-chat", "Conversar", cx))
+            .child(self.navigation(Page::Chat, "nav-chat", "Chat", cx))
             .child(self.navigation(Page::Web, "nav-web", "Escuela web", cx))
             .child(self.navigation(Page::Teacher, "nav-teacher", "Profesor", cx))
             .child(self.navigation(Page::System, "nav-system", "Ajustes", cx))
@@ -413,7 +347,7 @@ impl Studio {
                         div()
                             .text_xs()
                             .text_color(rgb(MUTED))
-                            .child("MEMORIA DEL PROYECTO"),
+                            .child("MEMORIA LOCAL"),
                     )
                     .child(div().pt_1().text_sm().child("SUPER GRAFO"))
                     .child(
@@ -427,184 +361,6 @@ impl Studio {
                                 "○ No encontrado"
                             }),
                     ),
-            )
-    }
-    fn toggle(
-        &self,
-        m: Mode,
-        label: &'static str,
-        id: &'static str,
-        cx: &mut Context<Self>,
-    ) -> impl IntoElement {
-        let active = self.mode == m;
-        div()
-            .id(id)
-            .rounded(px(8.))
-            .px_3()
-            .py_1()
-            .text_sm()
-            .cursor_pointer()
-            .bg(rgb(if active { SOFT } else { PANEL }))
-            .text_color(rgb(if active { VIOLET } else { MUTED }))
-            .hover(|s| s.bg(rgb(RAISED)))
-            .child(label)
-            .on_click(cx.listener(move |this, _, _, cx| {
-                if !this.pending && (m != Mode::Cpu || this.graph) {
-                    this.mode = m;
-                    this.messages.clear();
-                    this.error = None;
-                    cx.notify();
-                }
-            }))
-    }
-    fn chat(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        let mut timeline = div()
-            .id("timeline")
-            .track_scroll(&self.scroll)
-            .overflow_y_scroll()
-            .min_h_0()
-            .flex_1()
-            .px_7()
-            .pt_5()
-            .pb_4();
-        if self.messages.is_empty() {
-            timeline =
-                timeline.child(
-                    div()
-                        .w_full()
-                        .h_full()
-                        .flex()
-                        .items_center()
-                        .justify_center()
-                        .child(
-                            div()
-                                .px_6()
-                                .py_5()
-                                .flex()
-                                .flex_col()
-                                .gap_3()
-                                .child(
-                                    div()
-                                        .text_xs()
-                                        .text_color(rgb(VIOLET))
-                                        .child("TU ESPACIO DE TRABAJO"),
-                                )
-                                .child(
-                                    div()
-                                        .text_size(px(35.))
-                                        .font_weight(FontWeight::SEMIBOLD)
-                                        .child("¿En qué trabajamos?"),
-                                )
-                                .child(
-                                    div().text_color(rgb(MUTED)).child(
-                                        "Explora una idea o consulta tu documentación local.",
-                                    ),
-                                )
-                                .child(
-                                    div().pt_2().child(
-                                        Button::new("open-school")
-                                            .outline()
-                                            .label("Abrir Escuela web")
-                                            .on_click(cx.listener(|this, _, _, cx| {
-                                                this.select(Page::Web, cx)
-                                            })),
-                                    ),
-                                ),
-                        ),
-                );
-        } else {
-            timeline = timeline.children(self.messages.iter().map(|(user, t)| {
-                div()
-                    .pb_5()
-                    .flex()
-                    .flex_col()
-                    .items_start()
-                    .gap_2()
-                    .child(
-                        div()
-                            .text_xs()
-                            .text_color(rgb(if *user { VIOLET } else { MINT }))
-                            .child(if *user { "TÚ" } else { "BODDY" }),
-                    )
-                    .child(
-                        div()
-                            .w_full()
-                            .rounded(px(12.))
-                            .p_4()
-                            .bg(rgb(if *user { RAISED } else { PANEL }))
-                            .child(t.clone()),
-                    )
-            }));
-        }
-        div()
-            .flex()
-            .flex_col()
-            .flex_1()
-            .min_h_0()
-            .child(
-                div()
-                    .flex()
-                    .items_center()
-                    .gap_2()
-                    .px_7()
-                    .pt_2()
-                    .child(self.toggle(Mode::Qwen, "Qwen local", "mode-qwen", cx))
-                    .child(self.toggle(Mode::Cpu, "Decisión CPU", "mode-cpu", cx))
-                    .child(div().flex_1())
-                    .child(
-                        Button::new("new-chat")
-                            .ghost()
-                            .label("Nuevo chat")
-                            .disabled(self.pending)
-                            .on_click(cx.listener(|this, _, _, cx| {
-                                this.messages.clear();
-                                this.error = None;
-                                cx.notify();
-                            })),
-                    ),
-            )
-            .child(timeline)
-            .child(
-                div().px_7().pb_5().pt_1().child(
-                    div()
-                        .rounded(px(15.))
-                        .border_1()
-                        .border_color(rgb(LINE))
-                        .bg(rgb(PANEL))
-                        .p_3()
-                        .child(
-                            Textarea::new(&self.chat_input)
-                                .appearance(false)
-                                .disabled(self.pending),
-                        )
-                        .child(
-                            div()
-                                .flex()
-                                .items_center()
-                                .justify_between()
-                                .pt_3()
-                                .child(div().text_xs().text_color(rgb(MUTED)).child(
-                                    if self.mode == Mode::Cpu {
-                                        "Sin LLM · consulta de evidencia"
-                                    } else {
-                                        "Enter para enviar · Mayús+Enter para otra línea"
-                                    },
-                                ))
-                                .child(
-                                    Button::new("send")
-                                        .primary()
-                                        .label(if self.pending {
-                                            "Consultando…"
-                                        } else {
-                                            "Enviar"
-                                        })
-                                        .disabled(self.pending)
-                                        .on_click(
-                                            cx.listener(|this, _, w, cx| this.send_chat(w, cx)),
-                                        ),
-                                ),
-                        ),
-                ),
             )
     }
     fn school(&self, cx: &mut Context<Self>) -> impl IntoElement {
@@ -874,7 +630,7 @@ impl Studio {
                     .on_click(cx.listener(|this,_,_,cx|{
                         this.services.retry_dependency();this.cli=this.services.cli.is_file();this.graph=this.services.graph_present();cx.notify();
                     })))))
-            .child(section("Motor de conversación","Qwen 2.5 Coder 7B · local · 7.610 millones de parámetros")
+            .child(section("Motor de conversación","Boddy local es el motor predeterminado. Creativo (experimental), evidencia y Qwen son modos separados.")
                 .child(div().pt_3().child(Button::new("engine").primary().label("Iniciar Qwen").disabled(self.pending || self.engine_ready)
                     .on_click(cx.listener(|this,_,_,cx|this.engine(cx))))))
             .child(section("Herramientas de Boddy","Laboratorio, Programar, Biblioteca y Práctica Rust siguen disponibles en la ventana anterior.")
@@ -935,7 +691,7 @@ impl Render for Studio {
                     .flex_1()
                     .min_w_0()
                     .min_h_0()
-                    .child(
+                    .when(self.page != Page::Chat, |base| base.child(
                         div()
                             .px_7()
                             .pt_6()
@@ -956,7 +712,7 @@ impl Render for Studio {
                                     .child(title),
                             )
                             .child(div().text_sm().text_color(rgb(MUTED)).child(sub)),
-                    )
+                    ))
                     .when_some(self.error.clone(), |v, m| {
                         v.child(
                             div()
@@ -1029,7 +785,11 @@ pub fn launch() {
                             app.query_web("¿Cuánta VRAM usa cargo test en mi RTX 3060?".into(), cx)
                         }
                         Some("--smoke-chat") => {
-                            app.ask("Responde solo esta frase: Hola desde Boddy.".into(), cx)
+                            app.ask("hola".into(), cx)
+                        }
+                        Some("--smoke-creative") => {
+                            app.mode = Mode::Creative;
+                            app.ask("imagina una escena con museo y sombras".into(), cx);
                         }
                         _ => {}
                     }

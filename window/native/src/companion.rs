@@ -445,7 +445,8 @@ impl Panel {
                         format!("{}: completado.\n{}",action_label(v["action"].as_str().unwrap_or("")).unwrap_or("PC"),
                             serde_json::to_string_pretty(&v["result"]).unwrap_or_default().chars().take(1600).collect::<String>())
                     }
-                    Ok(_)=>"No puedo realizar esa orden con el catálogo local permitido.".into(),
+                    Ok(v) if v["status"]=="reply"=>v["content"].as_str().unwrap_or("Sin respuesta de Boddy.").to_owned(),
+                    Ok(v)=>v["reason"].as_str().unwrap_or("No puedo realizar esa orden con el catálogo local permitido.").to_owned(),
                     Err(e)=>e,
                 };
                 cx.notify();

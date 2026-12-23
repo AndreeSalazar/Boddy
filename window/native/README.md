@@ -1,7 +1,7 @@
 # Boddy nativo (Windows)
 
 La ventana nueva está escrita en Rust con GPUI Kit. No usa WinForms ni
-WebView. Su espacio incluye Conversar, Decisión CPU, Escuela web y Ajustes.
+WebView. Su espacio incluye Chat, Escuela web, Profesor y Ajustes.
 La vista envía solicitudes al mismo boddy-cli que ya usa el proyecto.
 
 Desde la raíz del repositorio:
@@ -30,6 +30,18 @@ Una vez compilada, el lanzador habitual boddy-window también la abre. Usa
 cargo run -p boddy-window -- --legacy para forzar la ventana anterior,
 o ejecútala directamente mediante Start-Boddy.ps1.
 
+
+## Conversación
+
+- **Boddy** (predeterminado): diálogo operativo por el motor local, con protocolo social bilingüe del host. Las órdenes de PC requieren confirmación explícita y siguen limitadas al catálogo.
+- **Creativo**: modelo neuronal propio experimental; en este modo no hace falta escribir /crear. Admite español e inglés sencillos, no escritura general madura.
+- **Memoria**: consulta de evidencia en SUPER GRAFO; no es un chatbot.
+- **Qwen**: modelo local opcional, con historial acotado de su propio modo.
+
+La conversación y el compositor tienen un ancho máximo de 760 píxeles,
+las preguntas se alinean a la derecha y las respuestas indican el motor
+que las emitió. Cambiar modo conserva la conversación visible sin enviar
+el historial de otros modos a Qwen. No hay persistencia de chats todavía.
 ## Profesor remoto: Nemotron 3 Ultra
 
 La pestaña Profesor es opcional. Usa el [endpoint NVIDIA NIM] para

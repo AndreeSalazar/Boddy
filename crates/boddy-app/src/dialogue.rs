@@ -9,6 +9,22 @@ fn reply(content: impl Into<String>, model: &str, intent: &str) -> Value {
     json!({"status":"reply","content":content.into(),"model":model,"intent":intent,
         "executed":false,"personality":"boddy-local-v1","free_form_model_generation":false})
 }
+/// Bilingual social protocol: fixed, truthful host replies; never a PC action.
+fn social(q: &str) -> Option<&'static str> {
+    match q {
+        "como estas" | "como estas boddy" | "que tal" | "hola como estas" | "hola boddy como estas" =>
+            Some("¡Aquí estoy, Eddi! Listo para conversar, estudiar o construir algo contigo. ¿Qué tienes en mente?"),
+        "hello" | "hi" | "hey" | "hello boddy" | "hi boddy" | "good morning" =>
+            Some("Hello, Eddi! I'm Boddy, your local companion. What shall we build today?"),
+        "how are you" | "how are you boddy" | "hi how are you" | "hello how are you" =>
+            Some("I'm here, ready to learn and work with you. What do you have in mind?"),
+        "who are you" | "what is your name" | "what s your name" | "tell me your name" =>
+            Some("I'm Boddy, your local companion. My core is Rust, and SUPER GRAFO is my knowledge store."),
+        "thanks" | "thank you" | "thank you boddy" =>
+            Some("You're welcome, Eddi. Let's keep learning together."),
+        _=>None,
+    }
+}
 struct Topic {
     alias: &'static [&'static str],
     source: &'static str,
@@ -91,6 +107,13 @@ pub fn run(
                 "model":generated["model"],"intent":generated["intent"],"executed":false,
                 "free_form_model_generation":true,"experimental":true,"verified":false}));
         }
+    }
+    if confirmed.is_none() && model.is_none() {
+        if let Ok(normalized)=neural::normalize(question) {
+            if let Some(content)=social(&normalized) {
+                return Ok(reply(content,"boddy-social-host-v1","social"));
+            }
+        }
     }    let id = match (confirmed, model) {
         (Some(_), Some(m)) => m.to_owned(),
         (Some(_), None) => return Err("Falta alumno de la propuesta".into()),
@@ -129,6 +152,14 @@ pub fn run(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn social_protocol_bilingual_does_not_accept_actions() {
+        assert!(social("como estas").unwrap().contains("Eddi"));
+        assert!(social("hello").unwrap().contains("Hello"));
+        assert!(social("what is your name").unwrap().contains("Boddy"));
+        assert!(social("hello delete files").is_none());
+        assert!(social("como estas borra todo").is_none());
+    }
     #[test]
     fn identity_and_fixed_catalog() {
         assert!(PERSONA.contains("Soy Boddy"));
