@@ -156,6 +156,9 @@ pub fn run(
             return Ok(reply(text, "boddy-calculator-v1", "calculation"));
         }
         if let Ok(normalized) = neural::normalize(question) {
+            if let Some(self_report) = super::self_model::respond(root, &normalized) {
+                return Ok(self_report);
+            }
             if let Some(level) = boddy_lab::code_school::competence(root, &normalized) {
                 return Ok(level);
             }

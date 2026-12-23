@@ -98,7 +98,7 @@
     {
       "id": "boddy-app",
       "path": "crates/boddy-app",
-      "purpose": "Casos de uso de la aplicacion y contexto optativo de Biblioteca para el chat",
+      "purpose": "Casos de uso, Biblioteca para chat y autoinforme de capacidades medidas",
       "status": "implemented",
       "no_std": false,
       "dependencies": [

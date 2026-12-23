@@ -1,6 +1,7 @@
 mod calculator;
 mod chat_library;
 mod dialogue;
+mod self_model;
 mod knowledge_chat;
 mod knowledge_flow;
 mod knowledge_queue;
@@ -182,6 +183,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
         [command, id] if command == "bpe-examen" => {
             println!("{}", boddy_lab::bpe_school::evaluate_model(root(), id)?);
+            Ok(())
+        }
+        [command] if command == "identidad-operativa" => {
+            println!("{}", self_model::snapshot(root()));
             Ok(())
         }
         [command] if command == "metacognicion-examen" => {
