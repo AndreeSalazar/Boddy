@@ -1,0 +1,14 @@
+# Python lab, not deployed Rust dependencies.
+numpy
+scipy
+pyarrow
+datasets
+huggingface-hub
+tokenizers
+safetensors
+transformers
+sentencepiece
+accelerate
+peft
+trl
+evaluate

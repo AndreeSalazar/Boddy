@@ -17,3 +17,4 @@
 
 /python/**/__pycache__/
 /python/**/*.pyc
+/python/.venv/
