@@ -6,8 +6,9 @@ use std::{
     thread,
     time::{Duration, Instant},
 };
+pub mod state;
 const MAGIC: u32 = 0x42445431;
-const VERSION: u32 = 3;
+const VERSION: u32 = 4;
 #[derive(Clone, Copy, Debug)]
 pub struct Shape {
     pub vocab: usize,
@@ -20,11 +21,11 @@ pub struct Shape {
 impl Shape {
     pub fn parameters(self) -> Result<usize, String> {
         if !(8..=4096).contains(&self.vocab)
-            || !(8..=512).contains(&self.dim)
+            || !(8..=1024).contains(&self.dim)
             || self.heads == 0
             || self.dim % self.heads != 0
             || self.heads > 16
-            || !(1..=12).contains(&self.layers)
+            || !(1..=24).contains(&self.layers)
             || self.ff < self.dim
             || self.ff > 4 * self.dim
             || !(4..=128).contains(&self.context)
@@ -82,6 +83,8 @@ fn encode(
         samples.len() as u32,
         u32::from(grad),
         rate.to_bits(),
+        0,
+        samples.len() as u32,
     ] {
         put(n);
     }

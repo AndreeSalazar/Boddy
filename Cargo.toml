@@ -18,3 +18,10 @@ strip = true
 # Model core is numeric code; optimize its reference even in interactive debug builds.
 [profile.dev.package.boddy-transformer]
 opt-level = 3
+
+# Large streamed checkpoints require fast hashing and finite-value validation.
+[profile.dev.package.boddy-lab]
+opt-level = 2
+
+[profile.dev.package.sha2]
+opt-level = 3

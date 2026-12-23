@@ -1,0 +1,66 @@
+{
+  "allocated_mib": 513,
+  "elapsed_ms": 3298,
+  "exact": 3,
+  "id": "multi-1798039858927854200",
+  "items": [
+    {
+      "ended": true,
+      "exact": true,
+      "expected": "Al amanecer, Lía entra en el museo. Allí descubre que las sombras muestran recuerdos que Lía nunca vivió. En vez de huir, decide seguir la sombra más pequeña para investigar el misterio.",
+      "question": "escribe un párrafo con museo y sombras",
+      "text": "Al amanecer, Lía entra en el museo. Allí descubre que las sombras muestran recuerdos que Lía nunca vivió. En vez de huir, decide seguir la sombra más pequeña para investigar el misterio.",
+      "tokens": 68,
+      "unexpected_special": false
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "expected": "At dawn, Lia enters the garden. There she discovers that the clocks erase a minute whenever a bell rings. Instead of running away, she decides to listen quietly for the next bell to investigate the mystery.",
+      "question": "write a paragraph with garden and clocks",
+      "text": "At dawn, Lia enters the garden. There she discovers that the clocks erase a minute whenever a bell rings. Instead of running away, she decides to listen quietly for the next bell to investigate the mystery.",
+      "tokens": 76,
+      "unexpected_special": false
+    },
+    {
+      "ended": true,
+      "exact": false,
+      "expected": "fn main() {\n    println!(\"Hola mundo\");\n}\n",
+      "question": "¿cómo codifico un hola en rust?",
+      "text": "fn main() {\n    let resultado = 3, una resultado}\");\n",
+      "tokens": 21,
+      "unexpected_special": false
+    },
+    {
+      "ended": true,
+      "exact": false,
+      "expected": "fn main() {\n    println!(\"Hola Cora\");\n}\n",
+      "question": "escribe un programa en rust que salude a Cora",
+      "text": "fn println!(\"Hola println!(\"Hola Rosa\");\n}\n",
+      "tokens": 15,
+      "unexpected_special": false
+    },
+    {
+      "ended": true,
+      "exact": false,
+      "expected": "fn main() {\n    let resultado = 43 * 7;\n    println!(\"{resultado}\");\n}\n",
+      "question": "programa en rust el producto de 43 y 7",
+      "text": "fn main() {\n    let resultado = 37 * 43;\n    println!(\"{resultado}\");\n}\n",
+      "tokens": 27,
+      "unexpected_special": false
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "expected": "At dusk, Nora arrives at the tunnel. She discovers that a portrait changes when no one looks, so she sketches the face before looking again. In the end, she leaves a note so another person can investigate.",
+      "question": "tell a mystery in the tunnel with a portrait",
+      "text": "At dusk, Nora arrives at the tunnel. She discovers that a portrait changes when no one looks, so she sketches the face before looking again. In the end, she leaves a note so another person can investigate.",
+      "tokens": 79,
+      "unexpected_special": false
+    }
+  ],
+  "kernel_ms": 2435.018310546875,
+  "method": "generación libre de seis preguntas de prueba; pesos residentes y streaming desde disco",
+  "parameters": 114981888,
+  "total": 6
+}

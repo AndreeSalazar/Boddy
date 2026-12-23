@@ -1,4 +1,5 @@
 //! First full causal multilayer training experiment on the BPE school corpus.
+pub mod state;
 use super::{exam_rows, final_rows, hash, tokenizer, train_rows, Encoding, MERGES};
 use boddy_cuda::multilayer as gpu;
 use boddy_neural::Rng;
@@ -128,10 +129,39 @@ pub fn parity(root: &Path) -> Result<Value, String> {
     }
     let wide_loss = (wl - wo.losses[0]).abs();
     let wide_pass = wide_loss < 0.001 && wide_max < 0.002;
+    let large = cpu::Config {
+        vocab: 19,
+        dim: 768,
+        heads: 12,
+        layers: 1,
+        ff: 1536,
+        context: 4,
+    };
+    let mut lw = cpu::initialize(large, 109).map_err(str::to_owned)?;
+    let ls = gpu::Sample {
+        tokens: vec![1, 2, 3, 4],
+        targets: vec![-1, 3, 4, 5],
+    };
+    let lo = gpu::train(root, shape(large), &lw, std::slice::from_ref(&ls), 0., true)?;
+    let ll = cpu::loss(large, &lw, &ls.tokens, &ls.targets).map_err(str::to_owned)?;
+    let lg = lo.gradient.ok_or("Falta gradiente 768")?;
+    let mut large_error = 0.0f32;
+    for i in [large.layer(0).n1 + 700, large.final_norm() + 700] {
+        let x = lw[i];
+        let eps = 0.002;
+        lw[i] = x + eps;
+        let p = cpu::loss(large, &lw, &ls.tokens, &ls.targets).map_err(str::to_owned)?;
+        lw[i] = x - eps;
+        let m = cpu::loss(large, &lw, &ls.tokens, &ls.targets).map_err(str::to_owned)?;
+        lw[i] = x;
+        large_error = large_error.max(((p - m) / (2. * eps) - lg[i]).abs());
+    }
+    let large_loss = (ll - lo.losses[0]).abs();
+    let large_pass = large_loss < 0.001 && large_error < 0.002;
     let identical = gpu.weights == w;
     Ok(
         json!({"shape":{"parameters":c.parameters(),"layers":c.layers,"heads":c.heads,"dim":c.dim},"loss_cpu":oracle,"loss_cuda":gpu.losses[0],"loss_abs_error":loss_error,
- "causal_future_error":causal_error,"rate_zero_unchanged":identical,"gradients":gradients,"wide_strided":{"passed":wide_pass,"dimension":384,"loss_abs_error":wide_loss,"gradient_max_abs":wide_max},"passed":wide_pass&&loss_error<0.0001&&causal_error<0.000001&&identical&&gradients.iter().all(|g|g["passed"]==true),"sm":[gpu.sm.0,gpu.sm.1]}),
+ "causal_future_error":causal_error,"rate_zero_unchanged":identical,"gradients":gradients,"wide_strided":{"passed":wide_pass,"dimension":384,"loss_abs_error":wide_loss,"gradient_max_abs":wide_max},"large_strided":{"passed":large_pass,"dimension":768,"loss_abs_error":large_loss,"gradient_max_abs":large_error},"passed":large_pass&&wide_pass&&loss_error<0.0001&&causal_error<0.000001&&identical&&gradients.iter().all(|g|g["passed"]==true),"sm":[gpu.sm.0,gpu.sm.1]}),
     )
 }
 /// Convert full prompt + completion into overlapping causal windows; mask prompt

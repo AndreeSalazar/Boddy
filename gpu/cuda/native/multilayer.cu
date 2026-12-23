@@ -10,7 +10,7 @@
 #include <io.h>
 #include <vector>
 #include <algorithm>
-constexpr uint32_t MAGIC=0x42445431,VERSION=3,GEN_MAGIC=0x42444731,GEN_VERSION=1;
+constexpr uint32_t MAGIC=0x42445431,VERSION=4,GEN_MAGIC=0x42444731,GEN_VERSION=1;
 constexpr int B=256, MAX_T=128;
 struct Shape{int vocab,d,heads,layers,ff,t,params,final_norm;};
 struct Off{int n1,q,k,v,o,n2,f1,f2;};
@@ -24,7 +24,7 @@ static uint32_t word(){uint32_t n;if(fread(&n,4,1,stdin)!=1)fail("input truncate
 static float fp(){uint32_t n=word();float f;memcpy(&f,&n,4);return f;}
 template<class T> static T* alloc(size_t n,std::vector<void*>&p,size_t& bytes){T*x;cuda_ok(cudaMalloc(&x,n*sizeof(T)),"alloc");p.push_back(x);bytes+=n*sizeof(T);return x;}
 static int tiles(int n){return (n+B-1)/B;}
-static Off offset(Shape c,int i){
+static Off layer_offset(Shape c,int i){
  int d=c.d;int base=(c.vocab+c.t)*d+i*(2*d+4*d*d+2*d*c.ff);
  Off o{};o.n1=base;o.q=base+d;o.k=o.q+d*d;o.v=o.k+d*d;o.o=o.v+d*d;o.n2=o.o+d*d;o.f1=o.n2+d;o.f2=o.f1+d*c.ff;return o;
 }
@@ -107,12 +107,12 @@ __global__ void norm_partials(Shape c,Device a){
     for(int k=B/2;k;k>>=1){if(j<k)z[j]+=z[j+k];__syncthreads();}
     if(!j)a.partials[blockIdx.x]=z[0];
 }
-__global__ void adam_correction(Shape c,Device a,int total){
+__global__ void adam_correction(Shape c,Device a,int total,int offset){
     int j=threadIdx.x,n=(c.params+4095)/4096;__shared__ float z[B];float v=0;
     for(int i=j;i<n;i+=B)v+=a.partials[i];z[j]=v;__syncthreads();
     for(int k=B/2;k;k>>=1){if(j<k)z[j]+=z[j+k];__syncthreads();}
     if(!j){
-        float step=float(*a.step+1);a.correction[0]=1-powf(.9f,step);a.correction[1]=1-powf(.999f,step);
+        float step=float(offset+*a.step+1);a.correction[0]=1-powf(.9f,step);a.correction[1]=1-powf(.999f,step);
         float warm=fmaxf(1.f,fminf(1000.f,float(total)*.1f));
         float progress=fminf(1.f,fmaxf(0.f,(step-warm)/fmaxf(1.f,float(total)-warm)));
         a.correction[2]=fminf(1.f,step/warm)*(.1f+.9f*.5f*(1.f+cosf(3.14159265f*progress)));
@@ -157,7 +157,7 @@ static void forward_model(Shape c,Device a,std::vector<Act>&acts,cublasHandle_t 
  rms_forward<<<t,B,0,st>>>(c,a.last,a.w+c.final_norm,a.norm);
  forward_mm(h,t,d,c.vocab,a.norm,a.w,a.logits);
 }
-static void stage(Shape c,Device a,std::vector<Act>&acts,cublasHandle_t h,cudaStream_t st,float rate,bool backward,int total_steps){
+static void stage(Shape c,Device a,std::vector<Act>&acts,cublasHandle_t h,cudaStream_t st,float rate,bool backward,int total_steps,int offset){
  int d=c.d,t=c.t,f=c.ff,n=t*d,nf=t*f,na=c.heads*t*t;
  if(backward)cuda_ok(cudaMemsetAsync(a.g,0,size_t(c.params)*4,st),"clear");
  forward_model(c,a,acts,h,st);
@@ -184,7 +184,7 @@ static void stage(Shape c,Device a,std::vector<Act>&acts,cublasHandle_t h,cudaSt
   std::swap(cur,prev);
  }
  embed_back<<<tiles(c.d),B,0,st>>>(c,a,cur);
- if(rate>0){norm_partials<<<(c.params+4095)/4096,B,0,st>>>(c,a);adam_correction<<<1,B,0,st>>>(c,a,total_steps);adam<<<tiles(c.params),B,0,st>>>(c,a,rate);}
+ if(rate>0){norm_partials<<<(c.params+4095)/4096,B,0,st>>>(c,a);adam_correction<<<1,B,0,st>>>(c,a,total_steps,offset);adam<<<tiles(c.params),B,0,st>>>(c,a,rate);}
  advance<<<1,1,0,st>>>(a);cuda_ok(cudaPeekAtLastError(),"launch");
 }
 // Persistent greedy inference: same GPU weights stay resident across all tokens.
@@ -199,22 +199,39 @@ __global__ void generate_one(Shape c,Device a,int eos,int limit,int*counts,int*s
     output[i*limit+counts[i]++]=best;
     if(s.active<c.t)s.tokens[s.active++]=best;
     else{for(int j=1;j<c.t;j++)s.tokens[j-1]=s.tokens[j];s.tokens[c.t-1]=best;}
+}// Stream bounded little-endian float chunks directly between disk pipe and VRAM.
+static void read_device(float*dst,size_t count,bool nonnegative,const char*label){
+ std::vector<float> chunk(std::min(count,size_t(1<<20)));
+ for(size_t i=0;i<count;i+=chunk.size()){
+  size_t n=std::min(chunk.size(),count-i);
+  if(fread(chunk.data(),4,n,stdin)!=n)fail("truncated tensor");
+  for(size_t j=0;j<n;j++)if(!std::isfinite(chunk[j])||(nonnegative&&chunk[j]<0))fail("invalid tensor");
+  cuda_ok(cudaMemcpy(dst+i,chunk.data(),n*4,cudaMemcpyHostToDevice),label);
+ }
+}
+static void write_device(const float*src,size_t count,bool nonnegative,const char*label){
+ std::vector<float> chunk(std::min(count,size_t(1<<20)));
+ for(size_t i=0;i<count;i+=chunk.size()){
+  size_t n=std::min(chunk.size(),count-i);cuda_ok(cudaMemcpy(chunk.data(),src+i,n*4,cudaMemcpyDeviceToHost),label);
+  for(size_t j=0;j<n;j++)if(!std::isfinite(chunk[j])||(nonnegative&&chunk[j]<0))fail("invalid output tensor");
+  if(fwrite(chunk.data(),4,n,stdout)!=n)fail("tensor output");
+ }
 }int main(){
  if(_setmode(_fileno(stdin),_O_BINARY)==-1||_setmode(_fileno(stdout),_O_BINARY)==-1)fail("binary");
  uint32_t magic=word(),version=word();bool generation=magic==GEN_MAGIC;if((!generation&&(magic!=MAGIC||version!=VERSION))||(generation&&version!=GEN_VERSION))fail("protocol");
  Shape c{};c.vocab=int(word());c.d=int(word());c.heads=int(word());c.layers=int(word());c.ff=int(word());c.t=int(word());
- int steps=int(word()),grad=int(word());int limit=generation?grad:0;int eos=generation?int(word()):-1;float rate=generation?0.f:fp();if(generation)grad=0;
- if(c.vocab<8||c.vocab>4096||c.d<8||c.d>512||c.heads<1||c.heads>16||c.d%c.heads||
- c.layers<1||c.layers>12||c.ff<c.d||c.ff>4*c.d||c.t<4||c.t>MAX_T||steps<1||steps>20000||grad<0||grad>1||!(rate>=0&&rate<=.01f)||(generation&&(steps>32||limit<1||limit>256||eos<256||eos>=c.vocab)))fail("shape");
- c.final_norm=(c.vocab+c.t)*c.d+c.layers*(2*c.d+4*c.d*c.d+2*c.d*c.ff);c.params=c.final_norm+c.d;
+ int steps=int(word()),flags=int(word());int limit=generation?flags:0;int eos=generation?int(word()):-1;float rate=generation?0.f:fp();int offset=generation?0:int(word()),schedule=generation?0:int(word());if(generation)flags=0;bool grad=flags&1,save_state=flags&2,omit_weights=flags&4,resume=flags&8;
+ if(c.vocab<8||c.vocab>4096||c.d<8||c.d>1024||c.heads<1||c.heads>16||c.d%c.heads||
+ c.layers<1||c.layers>24||c.ff<c.d||c.ff>4*c.d||c.t<4||c.t>MAX_T||steps<1||steps>20000||flags<0||flags>15||!(rate>=0&&rate<=.01f)||(generation&&(steps>32||limit<1||limit>256||eos<256||eos>=c.vocab)))fail("shape");
+ if(!generation&&(offset<0||schedule<1||schedule>2000000||offset>schedule-steps||(resume!=(offset>0))||(resume&&rate<=0)||(save_state&&rate<=0)||(save_state&&omit_weights)))fail("optimizer contract");
+ c.final_norm=(c.vocab+c.t)*c.d+c.layers*(2*c.d+4*c.d*c.d+2*c.d*c.ff);c.params=c.final_norm+c.d;if(c.params<=0||c.params>350000000)fail("parameter budget");
  std::vector<Sample> rows(steps);
  for(auto& s:rows){
   s.active=generation?int(word()):0;if(generation&&(s.active<1||s.active>c.t))fail("prompt length");for(int i=0;i<c.t;i++){s.tokens[i]=int(word());if(s.tokens[i]<0||s.tokens[i]>=c.vocab)fail("token");}
   if(!generation)for(int i=0;i<c.t;i++){s.targets[i]=int32_t(word());if(s.targets[i]<-1||s.targets[i]>=c.vocab)fail("target");if(s.targets[i]>=0)s.active++;}
   if(!s.active)fail("masked sample");
  }
- std::vector<float>w(c.params);if(fread(w.data(),4,w.size(),stdin)!=w.size()||fgetc(stdin)!=EOF)fail("weights");
- for(float x:w)if(!std::isfinite(x))fail("nonfinite");
+
  cudaDeviceProp prop{};cuda_ok(cudaGetDeviceProperties(&prop,0),"device");
  size_t free,total;cuda_ok(cudaMemGetInfo(&free,&total),"memory");
  int n=c.t*c.d,nf=c.t*c.ff,na=c.heads*c.t*c.t,nlog=c.t*c.vocab;
@@ -226,10 +243,10 @@ __global__ void generate_one(Shape c,Device a,int eos,int limit,int*counts,int*s
  if(backward){a.dx1=F(n);a.dx2=F(n);a.dr=F(n);a.dn=F(n);a.dff=F(nf);a.dm=F(n);a.dq=F(n);a.dk=F(n);a.dv=F(n);a.dp=F(na);a.ds=F(na);a.rms_inv=F(c.t);}if(rate>0){a.correction=F(4);a.partials=F((c.params+4095)/4096);}
  a.prediction=alloc<int>(steps,ptrs,bytes);cuda_ok(cudaMemset(a.prediction,0xff,steps*4),"predictions");a.step=alloc<int>(1,ptrs,bytes);a.rows=alloc<Sample>(steps,ptrs,bytes);
  std::vector<Act> acts(c.layers);for(int i=0;i<c.layers;i++){
-  Act&x=acts[i];x.off=offset(c,i);x.x=F(n);x.n1=F(n);x.q=F(n);x.k=F(n);x.v=F(n);x.prob=F(na);x.mix=F(n);x.o=F(n);x.r=F(n);x.n2=F(n);x.ff=F(nf);x.fo=F(n);
+  Act&x=acts[i];x.off=layer_offset(c,i);x.x=F(n);x.n1=F(n);x.q=F(n);x.k=F(n);x.v=F(n);x.prob=F(na);x.mix=F(n);x.o=F(n);x.r=F(n);x.n2=F(n);x.ff=F(nf);x.fo=F(n);
  }
- cuda_ok(cudaMemcpy(a.w,w.data(),w.size()*4,cudaMemcpyHostToDevice),"upload weights");cuda_ok(cudaMemcpy(a.rows,rows.data(),rows.size()*sizeof(Sample),cudaMemcpyHostToDevice),"upload rows");
- if(rate>0){cuda_ok(cudaMemset(a.m,0,w.size()*4),"adam m");cuda_ok(cudaMemset(a.v,0,w.size()*4),"adam v");}cuda_ok(cudaMemset(a.step,0,4),"step");
+ read_device(a.w,c.params,false,"upload weights");if(resume){read_device(a.m,c.params,false,"restore Adam m");read_device(a.v,c.params,true,"restore Adam v");}if(fgetc(stdin)!=EOF)fail("trailing input");cuda_ok(cudaMemcpy(a.rows,rows.data(),rows.size()*sizeof(Sample),cudaMemcpyHostToDevice),"upload rows");
+ if(rate>0&&!resume){cuda_ok(cudaMemset(a.m,0,size_t(c.params)*4),"adam m");cuda_ok(cudaMemset(a.v,0,size_t(c.params)*4),"adam v");}cuda_ok(cudaMemset(a.step,0,4),"step");
  cudaStream_t st;cuda_ok(cudaStreamCreateWithFlags(&st,cudaStreamNonBlocking),"stream");
  cublasHandle_t h;blas_ok(cublasCreate(&h),"blas");blas_ok(cublasSetStream(h,st),"blas stream");blas_ok(cublasSetMathMode(h,CUBLAS_PEDANTIC_MATH),"strict FP32");
  void* work=alloc<uint8_t>(4*1024*1024,ptrs,bytes);blas_ok(cublasSetWorkspace(h,work,4*1024*1024),"workspace");
@@ -249,15 +266,15 @@ __global__ void generate_one(Shape c,Device a,int eos,int limit,int*counts,int*s
     for(int i=0;i<steps;i++){if(fwrite(&n[i],4,1,stdout)!=1||fwrite(&stopped[i],4,1,stdout)!=1||fwrite(tokens.data()+i*limit,4,limit,stdout)!=size_t(limit))fail("gen result");}
     fflush(stdout);cuda_ok(cudaGraphExecDestroy(exec),"gen exec");cuda_ok(cudaGraphDestroy(graph),"gen graph");cuda_ok(cudaEventDestroy(begin),"event");cuda_ok(cudaEventDestroy(end),"event");blas_ok(cublasDestroy(h),"blas");cuda_ok(cudaStreamDestroy(st),"stream");for(void*p:ptrs)cuda_ok(cudaFree(p),"free");return 0;
  }
- cudaGraph_t graph;cudaGraphExec_t exec;cuda_ok(cudaStreamBeginCapture(st,cudaStreamCaptureModeGlobal),"capture");stage(c,a,acts,h,st,rate,rate>0||grad,steps);cuda_ok(cudaStreamEndCapture(st,&graph),"graph");cuda_ok(cudaGraphInstantiate(&exec,graph,0),"instantiate");
+ cudaGraph_t graph;cudaGraphExec_t exec;cuda_ok(cudaStreamBeginCapture(st,cudaStreamCaptureModeGlobal),"capture");stage(c,a,acts,h,st,rate,rate>0||grad,schedule,offset);cuda_ok(cudaStreamEndCapture(st,&graph),"graph");cuda_ok(cudaGraphInstantiate(&exec,graph,0),"instantiate");
  cudaEvent_t begin,end;cuda_ok(cudaEventCreate(&begin),"event");cuda_ok(cudaEventCreate(&end),"event");
  cuda_ok(cudaEventRecord(begin,st),"start");for(int i=0;i<steps;i++){cuda_ok(cudaGraphLaunch(exec,st),"launch graph");if((i+1)%32==0)cuda_ok(cudaStreamSynchronize(st),"batch");}
  cuda_ok(cudaEventRecord(end,st),"end");cuda_ok(cudaEventSynchronize(end),"sync");
  float ms;cuda_ok(cudaEventElapsedTime(&ms,begin,end),"timing");std::vector<float>loss(steps),accuracy(steps);std::vector<int>prediction(steps);
- cuda_ok(cudaMemcpy(loss.data(),a.loss,steps*4,cudaMemcpyDeviceToHost),"loss");cuda_ok(cudaMemcpy(accuracy.data(),a.accuracy,steps*4,cudaMemcpyDeviceToHost),"accuracy");cuda_ok(cudaMemcpy(prediction.data(),a.prediction,steps*4,cudaMemcpyDeviceToHost),"prediction");cuda_ok(cudaMemcpy(w.data(),a.w,w.size()*4,cudaMemcpyDeviceToHost),"weights");for(float x:w)if(!std::isfinite(x))fail("bad weights");for(float x:loss)if(!std::isfinite(x))fail("bad loss");
- uint32_t hdr[]={MAGIC,VERSION,uint32_t(prop.major),uint32_t(prop.minor),uint32_t(prop.totalGlobalMem/(1024*1024)),uint32_t(c.params),uint32_t(steps),uint32_t(bytes/(1024*1024)),uint32_t(grad)};
- if(fwrite(hdr,4,9,stdout)!=9||fwrite(&ms,4,1,stdout)!=1||fwrite(loss.data(),4,steps,stdout)!=size_t(steps)||fwrite(accuracy.data(),4,steps,stdout)!=size_t(steps)||fwrite(prediction.data(),4,steps,stdout)!=size_t(steps)||fwrite(w.data(),4,w.size(),stdout)!=w.size())fail("output");
- if(grad){std::vector<float>g(w.size());cuda_ok(cudaMemcpy(g.data(),a.g,g.size()*4,cudaMemcpyDeviceToHost),"gradient");for(float x:g)if(!std::isfinite(x))fail("bad gradient");if(fwrite(g.data(),4,g.size(),stdout)!=g.size())fail("gradient output");}
+ cuda_ok(cudaMemcpy(loss.data(),a.loss,steps*4,cudaMemcpyDeviceToHost),"loss");cuda_ok(cudaMemcpy(accuracy.data(),a.accuracy,steps*4,cudaMemcpyDeviceToHost),"accuracy");cuda_ok(cudaMemcpy(prediction.data(),a.prediction,steps*4,cudaMemcpyDeviceToHost),"prediction");for(float x:loss)if(!std::isfinite(x))fail("bad loss");
+ uint32_t hdr[]={MAGIC,VERSION,uint32_t(prop.major),uint32_t(prop.minor),uint32_t(prop.totalGlobalMem/(1024*1024)),uint32_t(c.params),uint32_t(steps),uint32_t(bytes/(1024*1024)),uint32_t(flags)};
+ if(fwrite(hdr,4,9,stdout)!=9||fwrite(&ms,4,1,stdout)!=1||fwrite(loss.data(),4,steps,stdout)!=size_t(steps)||fwrite(accuracy.data(),4,steps,stdout)!=size_t(steps)||fwrite(prediction.data(),4,steps,stdout)!=size_t(steps))fail("output");
+ if(!omit_weights)write_device(a.w,c.params,false,"weights output");if(grad)write_device(a.g,c.params,false,"gradient output");if(save_state){write_device(a.m,c.params,false,"Adam m output");write_device(a.v,c.params,true,"Adam v output");}
  fflush(stdout);cuda_ok(cudaGraphExecDestroy(exec),"exec");cuda_ok(cudaGraphDestroy(graph),"graph");cuda_ok(cudaEventDestroy(begin),"event");cuda_ok(cudaEventDestroy(end),"event");
  blas_ok(cublasDestroy(h),"destroy blas");cuda_ok(cudaStreamDestroy(st),"stream");for(void*p:ptrs)cuda_ok(cudaFree(p),"free");
 }

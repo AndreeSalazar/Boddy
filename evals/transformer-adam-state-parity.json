@@ -1,0 +1,13 @@
+{
+  "adam_m_bit_exact": true,
+  "adam_v_bit_exact": true,
+  "losses_bit_exact": true,
+  "method": "streaming de pesos y momentos, mismo calendario LR y secuencia de muestras",
+  "passed": true,
+  "split": [
+    6,
+    6
+  ],
+  "steps": 12,
+  "weights_bit_exact": true
+}

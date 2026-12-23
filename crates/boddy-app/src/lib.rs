@@ -191,6 +191,22 @@ pub fn run(args: &[String]) -> Result<(), String> {
             println!("{}",boddy_lab::bpe_school::multilayer::train_expanded(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
             Ok(())
         }
+        [command] if command == "transformer-estado-paridad" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::state::adam_parity(root())?);
+            Ok(())
+        }
+        [command, id] if command == "transformer-generar-100m" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::state::generate_pilot(root(),id)?);
+            Ok(())
+        }
+        [command, steps] if command == "transformer-100m" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::state::train(root(),steps.parse().map_err(|_|"Pasos inválidos")?,None)?);
+            Ok(())
+        }
+        [command, id, steps] if command == "transformer-continuar" => {
+            println!("{}",boddy_lab::bpe_school::multilayer::state::train(root(),steps.parse().map_err(|_|"Pasos inválidos")?,Some(id))?);
+            Ok(())
+        }
         [command, steps] if command == "transformer-xl" => {
             println!("{}",boddy_lab::bpe_school::multilayer::train_xl(root(),steps.parse().map_err(|_|"Pasos inválidos")?)?);
             Ok(())

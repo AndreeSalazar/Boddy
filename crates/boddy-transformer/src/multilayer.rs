@@ -25,11 +25,11 @@ pub struct Layer {
 impl Config {
     pub fn validate(self) -> Result<(), &'static str> {
         if !(8..=4096).contains(&self.vocab)
-            || !(8..=512).contains(&self.dim)
+            || !(8..=1024).contains(&self.dim)
             || self.heads == 0
             || self.dim % self.heads != 0
             || self.heads > 16
-            || !(1..=12).contains(&self.layers)
+            || !(1..=24).contains(&self.layers)
             || self.ff < self.dim
             || self.ff > 4 * self.dim
             || !(4..=128).contains(&self.context)
@@ -86,6 +86,49 @@ pub fn initialize(c: Config, seed: u32) -> Result<Vec<f32>, &'static str> {
     }
     w[c.final_norm()..].fill(1.);
     Ok(w)
+}
+/// Initialize in bounded chunks without allocating a model-sized host vector.
+/// Identical seed, layout and RNG progression to initialize().
+pub fn initialize_chunks<E>(
+    c: Config,
+    seed: u32,
+    mut sink: impl FnMut(&[f32]) -> Result<(), E>,
+) -> Result<(), E>
+where
+    E: From<&'static str>,
+{
+    c.validate().map_err(E::from)?;
+    let mut ranges = Vec::with_capacity(c.layers * 2 + 1);
+    for i in 0..c.layers {
+        let l = c.layer(i);
+        ranges.push((l.n1, l.n1 + c.dim));
+        ranges.push((l.n2, l.n2 + c.dim));
+    }
+    ranges.push((c.final_norm(), c.parameters()));
+    let mut rng = seed;
+    let mut r = 0usize;
+    let scale = (1.0 / libm::sqrtf(c.dim as f32)) * 0.9;
+    let mut chunk = Vec::with_capacity(65536);
+    for i in 0..c.parameters() {
+        rng = rng.wrapping_mul(1664525).wrapping_add(1013904223);
+        while r < ranges.len() && i >= ranges[r].1 {
+            r += 1;
+        }
+        let v = if r < ranges.len() && i >= ranges[r].0 {
+            1.0
+        } else {
+            ((rng >> 8) as f32 / 16777216. - 0.5) * 2. * scale
+        };
+        chunk.push(v);
+        if chunk.len() == 65536 {
+            sink(&chunk)?;
+            chunk.clear();
+        }
+    }
+    if !chunk.is_empty() {
+        sink(&chunk)?;
+    }
+    Ok(())
 }
 fn norm(x: &[f32], gain: &[f32], d: usize) -> Vec<f32> {
     let mut y = Vec::with_capacity(x.len());
@@ -210,6 +253,25 @@ pub fn loss(c: Config, w: &[f32], tokens: &[usize], targets: &[i32]) -> Result<f
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn streamed_initializer_matches_exactly() {
+        let c = Config {
+            vocab: 19,
+            dim: 16,
+            heads: 4,
+            layers: 3,
+            ff: 64,
+            context: 8,
+        };
+        let expected = initialize(c, 17).unwrap();
+        let mut online = Vec::new();
+        initialize_chunks::<&str>(c, 17, |x| {
+            online.extend_from_slice(x);
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(expected, online);
+    }
     #[test]
     fn multiple_blocks_and_strict_causality() {
         let c = Config {
