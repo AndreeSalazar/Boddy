@@ -64,3 +64,22 @@ La CLI también permite consultar la configuración sin abrir la red:
 [NVIDIA NIM]: https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-ultra-550b-a55b-infer
 [endpoint NVIDIA NIM]: https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-ultra-550b-a55b-infer
 [NVIDIA Build]: https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b
+
+## Compañero de escritorio
+
+Desde la raíz, después de compilar la ventana nativa:
+
+    pwsh -NoProfile -ExecutionPolicy Bypass -File tools/Open-Companion.ps1 -Shortcut
+
+El comando abre una burbuja pequeña en la esquina inferior derecha y crea
+un acceso directo Boddy Companion con icono propio en Escritorio.
+Pulsar la burbuja abre un panel de conversación. El saludo usa SAPI de
+Windows en un hilo separado, elige voz española instalada si existe y
+no se conecta a una API externa. Las consultas de chat son decisiones
+locales, no escritura generativa independiente; Studio permite elegir Qwen.
+Escuchar lee la respuesta bajo petición. Pausar y Reanudar actúan sobre
+Resident. Cerrar el icono o la ventana no detiene su aprendizaje.
+No se añade el programa al arranque automático ni se modifica el volumen.
+
+El indicador verifica el PID y la ruta del ejecutable, no solo la presencia
+del archivo de bloqueo. El estado se consulta cada diez segundos.

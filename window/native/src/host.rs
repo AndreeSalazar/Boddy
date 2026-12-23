@@ -57,13 +57,32 @@ impl Services {
         payload: &Value,
         key: Option<&str>,
     ) -> Result<Value, String> {
-        if !matches!(command, "chat" | "decision" | "web-rust" | "profesor") {
+        if !matches!(
+            command,
+            "chat"
+                | "decision"
+                | "web-rust"
+                | "profesor"
+                | "resident-status"
+                | "resident-pause"
+                | "resident-resume"
+        ) {
             return Err("La interfaz no permite ese comando.".into());
         }
         if !self.cli.is_file() {
             return Err("Falta Boddy CLI. Compila boddy-cli en el proyecto.".into());
         }
-        let bytes = serde_json::to_vec(payload).map_err(|e| e.to_string())?;
+        let resident = match command {
+            "resident-status" => Some("--estado"),
+            "resident-pause" => Some("--pausa"),
+            "resident-resume" => Some("--reanudar"),
+            _ => None,
+        };
+        let bytes = if resident.is_some() {
+            Vec::new()
+        } else {
+            serde_json::to_vec(payload).map_err(|e| e.to_string())?
+        };
         if bytes.len() > 32 * 1024 {
             return Err("Consulta demasiado extensa. Abre una conversación nueva.".into());
         }
@@ -73,8 +92,12 @@ impl Services {
         } else if let Some(key) = key {
             process.env("NVIDIA_API_KEY", key);
         }
+        if let Some(flag) = resident {
+            process.args(["resident", flag]);
+        } else {
+            process.arg(command);
+        }
         let mut child = process
-            .arg(command)
             .current_dir(&self.root)
             .creation_flags(HIDDEN)
             .stdin(Stdio::piped())

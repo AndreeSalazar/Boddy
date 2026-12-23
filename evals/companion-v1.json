@@ -1,0 +1,23 @@
+{
+  "native_tests": 3,
+  "schema": 1,
+  "shortcut": "Boddy Companion.lnk",
+  "workspace_tests": 102,
+  "icon_process": {
+    "pid": 24440,
+    "responding": true,
+    "working_set_bytes": 93687808,
+    "window_handle": 3083056
+  },
+  "clippy": "pass (workspace plus resident)",
+  "visual_check": "Windows UI capture timed out; no screenshot verified",
+  "native_build": "pass",
+  "resident": {
+    "pid": 13464,
+    "catalogued": 57,
+    "pc_study": true,
+    "first_project": "Boddy",
+    "files_reviewed": 4
+  },
+  "greeting": "Windows SAPI success (smoke log)"
+}

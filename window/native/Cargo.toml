@@ -9,6 +9,7 @@ publish = false
 [target.'cfg(windows)'.dependencies]
 gpui-kit = { version = "=1.0.0", default-features = false, features = ["gpui-fast", "component", "assets"] }
 serde_json = "1"
+windows = { version = "=0.62.2", features = ["Win32_Media_Speech", "Win32_System_Com", "Win32_System_Threading", "Win32_Foundation"] }
 
 # Upstream 0.3.16 usa str::trim_prefix en un inspector de debug; la
 # copia local lo expresa con la API estable. No se toca el caché de Cargo.
